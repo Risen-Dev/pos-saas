@@ -89,7 +89,7 @@
                                             {{ substr($c->name, 0, 1) }}
                                         </div>
                                         <div class="min-w-0">
-                                            <span class="block font-semibold leading-tight truncate text-ink-900">{{ $c->name }}</span>
+                                            <a href="{{ route('customers.show', $c) }}" class="block font-semibold leading-tight truncate text-ink-900 hover:text-primary-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-600">{{ $c->name }}</a>
                                             <span
                                                 class="font-mono text-[11px] font-normal text-ink-400 mt-0.5 block truncate">
                                                 <x-icon
