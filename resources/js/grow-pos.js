@@ -39,6 +39,7 @@ export default () => ({
     manualConfirmed: false,
     paymentReference: "",
     busy: false,
+    ready: false,
     syncing: false,
     online: navigator.onLine,
     error: "",
@@ -146,16 +147,41 @@ export default () => ({
         ["orderType", "table", "customer", "orderNote"].forEach((field) =>
             this.$watch(field, () => this.persist()),
         );
-        window.addEventListener("online", () => {
+        this.handleOnline = () => {
             this.online = true;
             this.syncQueue();
-        });
-        window.addEventListener("offline", () => {
+        };
+        this.handleOffline = () => {
             this.online = false;
             this.pointsToRedeem = 0;
             this.useStampReward = false;
-        });
+        };
+        window.addEventListener("online", this.handleOnline);
+        window.addEventListener("offline", this.handleOffline);
         this.syncQueue();
+        this.ready = true;
+    },
+    destroy() {
+        window.removeEventListener("online", this.handleOnline);
+        window.removeEventListener("offline", this.handleOffline);
+        document.body.classList.remove("overflow-hidden");
+    },
+    get dialogLabel() {
+        if (this.modal === "item") return this.selected?.name || "Detail item";
+        return (
+            {
+                pay: "Pembayaran",
+                receipt: "Transaksi berhasil",
+                openShift: "Mulai shift",
+                closeShift: "Tutup penjualan",
+                history: "Riwayat transaksi",
+                drafts: "Pesanan tersimpan",
+                queue: "Antrean transaksi",
+                pendingPayments: "Pembayaran menunggu konfirmasi",
+                qris: "Periksa pembayaran",
+                customer: "Tambah pelanggan",
+            }[this.modal] || "Kasir"
+        );
     },
     money,
     formatQuantity(value) {
@@ -325,6 +351,42 @@ export default () => ({
 
         return Math.min(available, affordable);
     },
+    productCartSummary(product) {
+        const quantitiesByUnit = new Map();
+
+        this.cart
+            .filter((line) => Number(line.id) === Number(product.id))
+            .forEach((line) => {
+                const unit = line.unit_name || product.base_unit || "pcs";
+                quantitiesByUnit.set(
+                    unit,
+                    (quantitiesByUnit.get(unit) || 0) +
+                        Number(line.quantity || 0),
+                );
+            });
+
+        const formatQuantity = new Intl.NumberFormat("id-ID", {
+            maximumFractionDigits: 3,
+        });
+
+        return [...quantitiesByUnit]
+            .filter(([, quantity]) => quantity > 0)
+            .map(
+                ([unit, quantity]) =>
+                    `${formatQuantity.format(quantity)} ${unit}`,
+            )
+            .join(" · ");
+    },
+    productCartCount(product) {
+        return this.cart
+            .filter((line) => Number(line.id) === Number(product.id))
+            .reduce((total, line) => total + Number(line.quantity || 0), 0);
+    },
+    formatQuantity(value) {
+        return new Intl.NumberFormat("id-ID", {
+            maximumFractionDigits: 3,
+        }).format(Number(value) || 0);
+    },
     get itemCount() {
         return this.cart.reduce((n, i) => n + i.quantity, 0);
     },
@@ -353,6 +415,11 @@ export default () => ({
                     table: this.table,
                     customer: this.customer,
                     orderNote: this.orderNote,
+                }),
+            );
+            window.dispatchEvent(
+                new CustomEvent("growpos:queue-change", {
+                    detail: { count: this.queue.length },
                 }),
             );
             return true;
@@ -965,6 +1032,11 @@ export default () => ({
                 cash_start: Number(this.shiftCash),
             });
             this.shift = (await this.request("/shifts/current")).shift;
+            window.dispatchEvent(
+                new CustomEvent("growpos:shift-change", {
+                    detail: { open: true },
+                }),
+            );
             this.modal = "";
             this.setNotice("Shift dibuka. Selamat berjualan!");
         } catch (e) {
@@ -997,6 +1069,11 @@ export default () => ({
                 cash_actual: Number(this.shiftCash),
             });
             this.shift = null;
+            window.dispatchEvent(
+                new CustomEvent("growpos:shift-change", {
+                    detail: { open: false },
+                }),
+            );
             this.modal = "";
             this.setNotice("Shift ditutup. Terima kasih untuk hari ini.");
         } catch (e) {

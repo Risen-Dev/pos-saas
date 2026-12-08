@@ -15,7 +15,7 @@
             'text-[#A5D5B7]' => $dark,
             'text-primary-600' => !$dark,
         ])>{{ $eyebrow }}</p>
-        <h3 class="max-w-sm text-3xl font-extrabold leading-[1.13] tracking-[-.05em] sm:text-4xl">{{ $title }}
+        <h3 class="font-heading max-w-sm text-3xl font-extrabold leading-[1.13] tracking-[-.05em] sm:text-4xl">{{ $title }}
         </h3>
         <p @class([
             'mt-4 max-w-sm text-sm leading-7',

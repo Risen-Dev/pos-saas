@@ -121,8 +121,7 @@
 
                 <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
                     <div>
-                        <label for="display_cost_price" class="block font-body text-xs font-semibold text-ink-900 mb-1.5">Harga Modal
-                            (HPP)</label>
+                        <label for="display_cost_price" class="block font-body text-xs font-semibold text-ink-900 mb-1.5">Modal produk (Rp)</label>
                         <input type="text" id="display_cost_price"
                             value="Rp {{ number_format($product->cost_price, 0, ',', '.') }}"
                             class="w-full px-3 font-mono text-xs font-semibold text-right transition-all border rounded-sm outline-none h-11 text-ink-900 bg-surface-0 border-border-200 focus:border-primary-600">
@@ -164,9 +163,10 @@
                         <div>
                             <label for="stock_input" class="block font-body text-xs font-semibold text-ink-900 mb-1.5">Jumlah Stok Saat
                                 Ini</label>
-                            <input type="number" step="0.001" id="stock_input" readonly aria-describedby="stock-help" value="{{ $product->
-                            <p id="stock-help" class="mt-2 text-xs text-ink-700">Stok tidak berubah saat menyimpan katalog. <a class="font-semibold underline" href="{{ route('inventory.index') }}">Ubah stok melalui inventori</a>.</p>stock }}"
+                            <input type="number" step="0.001" id="stock_input" readonly aria-describedby="stock-help"
+                                value="{{ $product->stock }}"
                                 class="w-full px-3 font-mono text-xs font-semibold transition-all border rounded-sm outline-none h-11 text-ink-900 bg-surface-0 border-border-200 focus:border-primary-600">
+                            <p id="stock-help" class="mt-2 text-xs text-ink-700">Stok tidak berubah saat menyimpan katalog. <a class="app-inline-link" href="{{ route('inventory.index') }}">Ubah stok melalui inventori</a>.</p>
                         </div>
                         <div>
                             <label for="min_stock_input" class="block font-body text-xs font-semibold text-ink-900 mb-1.5">Batas Minimum

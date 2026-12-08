@@ -1,25 +1,18 @@
 <x-app-layout>
     <section class="p-4 m-4 space-y-4 bg-white border rounded-lg border-border-200">
-    <h1 class="text-2xl font-bold">Stok</h1>
-    <p class="text-sm text-ink-700">Cari barang lalu tambah stok langsung. Pembelian bertahap dan hitung stok tersedia di menu atas.</p>
+    <div class="flex flex-wrap items-start justify-between gap-3">
+        <div>
+            <h1 class="text-2xl font-bold">Stok</h1>
+            <p class="text-sm text-ink-700">Pantau stok dan catat barang masuk.</p>
+        </div>
+        <button type="button" onclick="openGrowposDialog('quickStockModal')" class="inline-flex items-center justify-center min-h-11 gap-2 px-4 text-sm font-semibold text-white rounded-md bg-primary-600 hover:bg-primary-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600">
+            <x-icon class="fa-solid fa-plus" /> Tambah stok
+        </button>
+    </div>
     <form method="get" action="{{ route('inventory.index') }}" class="flex gap-3">
         <label class="flex-1 text-sm">Cari barang<input type="search" name="search" value="{{ request('search') }}" placeholder="Nama, SKU, atau barcode" class="block w-full mt-2 rounded-md border-border-200"></label>
         <button class="self-end min-h-11 px-4 py-2 border rounded-md">Cari</button>
     </form>
-    <details @if($errors->any()) open @endif>
-        <summary class="min-h-11 py-3 font-semibold cursor-pointer text-primary-700">+ Tambah stok cepat</summary>
-        <form method="post" action="{{ route('inventory.quick') }}" class="grid gap-4 mt-3 sm:grid-cols-2" x-data="{ saving: false }" @submit="saving = true">
-            @csrf
-            <input type="hidden" name="operation_key" value="{{ old('operation_key', (string) \Illuminate\Support\Str::uuid()) }}">
-            <label class="text-sm">Barang dari hasil pencarian<select name="product_id" required class="block w-full mt-2 rounded-md border-border-200"><option value="">Pilih barang</option>@foreach($products as $item)@if($item->variants->isEmpty())<option value="{{ $item->id }}" @selected(old('product_id') == $item->id)>{{ $item->product_name }} · {{ $item->base_unit }}</option>@endif
-@endforeach</select></label>
-            <label class="text-sm">Jumlah masuk (satuan dasar)<input name="quantity" type="number" min="0.001" max="1000000" step="0.001" value="{{ old('quantity') }}" required class="block w-full mt-2 rounded-md border-border-200"></label>
-            <label class="text-sm">Modal per satuan dasar (Rp, opsional)<input name="purchase_price" type="text" data-rupiah-input value="{{ old('purchase_price') }}" class="block w-full mt-2 rounded-md border-border-200"></label>
-            <label class="text-sm">Catatan (opsional)<input name="note" maxlength="255" value="{{ old('note') }}" class="block w-full mt-2 rounded-md border-border-200"></label>
-            <p class="text-xs text-ink-700 sm:col-span-2">Untuk barang bervarian gunakan penyesuaian per varian di tabel. Tambah stok tidak memotong uang laci; catat pembayaran tunai pembelian secara terpisah di Kas & Pengeluaran.</p>
-            <button :disabled="saving" class="min-h-11 px-4 py-3 text-white rounded-md bg-primary-600 disabled:opacity-50">Simpan stok masuk</button>
-        </form>
-    </details>
 </section>
 <div class="px-4 py-8 mx-auto max-w-7xl sm:px-6 lg:px-8">
         <x-page-header split>
@@ -34,7 +27,7 @@
         </x-page-header>
 
         <div class="bg-white rounded-[2.5rem] border border-gray-100 shadow-sm overflow-x-auto">
-            <table class="w-full text-left">
+            <div class="data-table-frame" role="region" tabindex="0" aria-label="Tabel data. Geser horizontal untuk melihat kolom lainnya."><table class="data-table w-full text-left">
                 <thead class="border-b border-gray-100 bg-gray-50">
                     <tr>
                         <th class="px-6 py-4 text-xs font-black tracking-widest text-gray-400 uppercase">Produk</th>
@@ -53,15 +46,15 @@
                                 <p class="text-sm font-bold text-gray-900">{{ $product->product_name }}</p>
                                 <p class="text-xs text-gray-400">SKU: {{ $product->sku }}</p>
                                 @foreach($product->variants as $variant)
-                                    <div class="mt-2 text-sm">{{ $variant->name }}: {{ \App\Support\NumberFormat::quantity($variant->stock) }}
-                                        <button type="button" class="text-blue-700 underline" data-product-id="{{ $product->id }}" data-product-name="{{ $product->product_name }} / {{ $variant->name }}" data-variant-id="{{ $variant->id }}" onclick="openModal(this.dataset.productId, this.dataset.productName, this.dataset.variantId)">Ubah stok varian</button>
+                                    <div class="mt-2 text-sm">{{ $variant->name }}: {{ \App\Support\NumberFormat::quantity($variant->stock) }} {{ $product->base_unit }}
+                                        <button type="button" class="app-action-link ml-2 min-h-9 px-3 text-xs" data-product-id="{{ $product->id }}" data-product-name="{{ $product->product_name }} / {{ $variant->name }}" data-variant-id="{{ $variant->id }}" onclick="openModal(this.dataset.productId, this.dataset.productName, this.dataset.variantId)">Ubah stok varian</button>
                                     </div>
                                 @endforeach
                             </td>
                             <td class="px-6 py-4 text-center">
                                 <span
                                     class="text-lg font-black {{ $product->stock <= $product->min_stock ? 'text-red-600' : 'text-gray-900' }}">
-                                    {{ \App\Support\NumberFormat::quantity($product->stock) }}
+                                    {{ \App\Support\NumberFormat::quantity($product->stock) }} {{ $product->base_unit }}
                                 </span>
                             </td>
                             <td class="px-6 py-4 text-center">
@@ -76,16 +69,42 @@
                             </td>
                             <td class="px-6 py-4 text-right">
                                 <button data-product-id="{{ $product->id }}" data-product-name="{{ $product->product_name }}" onclick="openModal(this.dataset.productId, this.dataset.productName)"
-                                    class="text-sm font-bold text-blue-600 hover:underline">
+                                    class="app-action-link ml-auto min-h-9 px-3 text-xs">
                                     Sesuaikan stok
                                 </button>
                             </td>
                         </tr>
                     @endforeach
                 </tbody>
-            </table>
+            </table></div>
         </div>
         <div class="mt-4">{{ $products->links() }}</div>
+    </div>
+
+    <div data-dialog id="quickStockModal" @class(['fixed inset-0 z-50 flex items-center justify-center p-4 bg-gray-900/50 backdrop-blur-sm', 'hidden' => !old('operation_key')])>
+        <div class="w-full max-w-lg max-h-[90vh] overflow-y-auto p-5 bg-white border rounded-xl shadow-xl">
+            <div class="flex items-start justify-between gap-4 pb-4 mb-4 border-b">
+                <div>
+                    <h2 class="text-lg font-semibold text-gray-900">Tambah stok</h2>
+                    <p class="mt-1 text-sm text-gray-500">Catat barang masuk untuk produk tanpa varian.</p>
+                </div>
+                <button type="button" data-dialog-close onclick="closeGrowposDialog('quickStockModal')" aria-label="Tutup" class="inline-flex items-center justify-center w-9 h-9 rounded-md text-gray-500 hover:bg-gray-100">&times;</button>
+            </div>
+            <form method="post" action="{{ route('inventory.quick') }}" class="grid gap-4 sm:grid-cols-2" x-data="{ saving: false, unit: 'satuan produk', allowFraction: false, updateProduct(event) { const option = event.target.selectedOptions[0]; this.unit = option?.dataset.unit || 'satuan produk'; this.allowFraction = option?.dataset.fraction === '1'; } }" @submit="saving = true">
+                @csrf
+                <input type="hidden" name="operation_key" value="{{ old('operation_key', (string) \Illuminate\Support\Str::uuid()) }}">
+                <label class="text-sm">Barang<select name="product_id" required x-init="updateProduct({target: $el})" @change="updateProduct($event)" class="block w-full mt-2 rounded-md border-border-200"><option value="">Pilih barang</option>@foreach($products as $item)@if($item->variants->isEmpty())<option value="{{ $item->id }}" data-unit="{{ $item->base_unit }}" data-fraction="{{ $item->allow_fraction ? '1' : '0' }}" @selected(old('product_id') == $item->id)>{{ $item->product_name }} · {{ $item->base_unit }}</option>@endif
+@endforeach</select></label>
+                <label class="text-sm">Jumlah masuk (<span x-text="unit"></span>)<input name="quantity" type="number" :min="allowFraction ? '0.001' : '1'" max="1000000" :step="allowFraction ? '0.001' : '1'" value="{{ old('quantity') }}" required class="block w-full mt-2 rounded-md border-border-200"></label>
+                <label class="text-sm">Modal per satuan (opsional)<input name="purchase_price" type="text" data-rupiah-input value="{{ old('purchase_price') }}" class="block w-full mt-2 rounded-md border-border-200"></label>
+                <label class="text-sm">Catatan (opsional)<input name="note" maxlength="255" value="{{ old('note') }}" class="block w-full mt-2 rounded-md border-border-200"></label>
+                <p class="text-xs text-ink-700 sm:col-span-2">Untuk produk bervarian, gunakan tombol penyesuaian di tabel.</p>
+                <div class="flex justify-end gap-2 sm:col-span-2">
+                    <button type="button" data-dialog-close onclick="closeGrowposDialog('quickStockModal')" class="h-10 px-4 text-sm font-semibold border rounded-md">Batal</button>
+                    <button :disabled="saving" class="min-h-10 px-4 text-sm font-semibold text-white rounded-md bg-primary-600 disabled:opacity-50">Simpan stok</button>
+                </div>
+            </form>
+        </div>
     </div>
 
     <div data-dialog id="stockModal"
@@ -134,11 +153,11 @@
             document.getElementById('modalVariantId').value = variantId;
             document.getElementById('modalProductId').value = id;
             document.getElementById('modalTitle').innerText = 'Sesuaikan stok: ' + name;
-            document.getElementById('stockModal').classList.remove('hidden');
+            openGrowposDialog('stockModal');
         }
 
         function closeModal() {
-            document.getElementById('stockModal').classList.add('hidden');
+            closeGrowposDialog('stockModal');
         }
     </script>
 </x-app-layout>

@@ -1,5 +1,5 @@
 <x-app-layout>
-    @section('title', 'Manajemen Bisnis SaaS')
+    @section('title', 'Bisnis yang dikelola')
 
     <div class="px-4 py-6 mx-auto md:px-6 lg:px-8 max-w-desktop" x-data="{ showDeleteModal: false, deleteUrl: '', tenantName: '' }">
 
@@ -40,7 +40,7 @@
         <x-page-header split>
             <div>
                 <h1 class="font-heading font-bold text-2xl md:text-[28px] text-ink-900 leading-tight">
-                    Bisnis yang saya kelola
+                    Bisnis yang dikelola
                 </h1>
                 <p class="mt-1 text-xs font-body md:text-sm text-ink-700">
                     Kelola bisnis yang terhubung ke akun ini. Data penjualan, katalog, stok, dan laporan tetap terpisah di setiap bisnis.
@@ -88,7 +88,7 @@
         <!-- Table Container -->
         <div class="overflow-hidden border rounded-lg shadow-sm bg-surface-0 border-border-200">
             <div class="w-full overflow-x-auto [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar-track]:bg-surface-100 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-ink-400">
-                <table class="w-full text-left border-collapse whitespace-nowrap">
+                <div class="data-table-frame" role="region" tabindex="0" aria-label="Tabel data. Geser horizontal untuk melihat kolom lainnya."><table class="data-table w-full text-left border-collapse whitespace-nowrap">
                     <thead>
                         <tr
                             class="h-12 text-xs font-semibold tracking-wider uppercase border-b bg-surface-100 border-border-200 font-heading text-ink-700">
@@ -193,7 +193,7 @@
                             </tr>
                         @endforelse
                     </tbody>
-                </table>
+                </table></div>
             </div>
         </div>
 

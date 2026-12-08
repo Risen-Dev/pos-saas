@@ -12,7 +12,7 @@
 
         <div class="overflow-hidden border rounded-lg shadow-sm bg-surface-0 border-border-200">
             <div class="overflow-x-auto">
-                <table class="w-full text-sm">
+                <div class="data-table-frame" role="region" tabindex="0" aria-label="Tabel data. Geser horizontal untuk melihat kolom lainnya."><table class="data-table w-full text-sm">
                     <thead class="text-xs uppercase bg-surface-100 text-ink-700">
                         <tr>
                             <th class="px-5 py-3 font-semibold text-left">Referensi</th>
@@ -83,7 +83,7 @@
                             </tr>
                         @endforelse
                     </tbody>
-                </table>
+                </table></div>
             </div>
 
             @if ($requests->hasPages())

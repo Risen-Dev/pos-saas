@@ -6,7 +6,7 @@
         </x-page-header>
 
         <div class="bg-white rounded-[2.5rem] border border-gray-100 shadow-sm overflow-hidden">
-            <table class="w-full text-left">
+            <div class="data-table-frame" role="region" tabindex="0" aria-label="Tabel data. Geser horizontal untuk melihat kolom lainnya."><table class="data-table w-full text-left">
                 <thead class="border-b border-gray-100 bg-gray-50">
                     <tr>
                         <th class="px-6 py-4 text-xs font-black tracking-widest text-gray-400 uppercase">Waktu</th>
@@ -24,6 +24,9 @@
                 </thead>
                 <tbody class="divide-y divide-gray-50">
                     @foreach ($movements as $log)
+                        @php
+                            $unit = $log->product?->base_unit ?? $log->material?->unit ?? '';
+                        @endphp
                         <tr class="transition hover:bg-gray-50/50">
                             <td class="px-6 py-4 text-sm text-gray-500">
                                 {{ $log->created_at->format('d M Y') }}<br>
@@ -52,9 +55,9 @@
                             </td>
                             <td
                                 class="px-6 py-4 text-center font-bold {{ in_array($log->type, ['stock_in', 'return']) ? 'text-green-600' : 'text-red-600' }}">
-                                {{ in_array($log->type, ['stock_in', 'return']) ? '+' : '-' }} {{ \App\Support\NumberFormat::quantity($log->quantity) }}
+                                {{ in_array($log->type, ['stock_in', 'return']) ? '+' : '-' }} {{ \App\Support\NumberFormat::quantity($log->quantity) }} {{ $unit }}
                             </td>
-                            <td class="px-6 py-4 font-black text-center text-gray-900">{{ $log->after_stock }}</td>
+                            <td class="px-6 py-4 font-black text-center text-gray-900">{{ \App\Support\NumberFormat::quantity($log->after_stock) }} {{ $unit }}</td>
                             <td class="px-6 py-4">
                                 <p class="text-xs font-bold text-gray-800">{{ $log->user->name }}</p>
                                 <p class="text-xs italic text-gray-400">"{{ $log->note ?? '-' }}"</p>
@@ -62,7 +65,7 @@
                         </tr>
                     @endforeach
                 </tbody>
-            </table>
+            </table></div>
         </div>
         <div class="mt-6">
             {{ $movements->links() }}

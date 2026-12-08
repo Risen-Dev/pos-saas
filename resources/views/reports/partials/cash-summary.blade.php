@@ -1,4 +1,4 @@
-<section class="p-6 my-6 space-y-4 border shadow-sm bg-surface-0 border-border-200 rounded-xl">
+<section class="content-card my-6 space-y-4 p-4 sm:p-5">
     <!-- Section Header -->
     <div class="flex flex-col justify-between gap-2 pb-3 border-b sm:flex-row sm:items-center border-border-200">
         <div class="flex items-center gap-2">
@@ -23,7 +23,7 @@
     <!-- Metrik Arus Kas (Grid 4 Kolom) -->
     <div class="grid grid-cols-2 gap-3 lg:grid-cols-4 sm:gap-4" data-motion-stagger>
         <!-- Penerimaan -->
-        <div data-motion-item class="p-3.5 rounded-lg border border-border-200 bg-surface-100/50 flex flex-col justify-between">
+        <div data-motion-item class="py-2 pl-3 border-l-2 border-border-200 flex flex-col justify-between">
             <div class="flex items-center justify-between mb-1 text-ink-700">
                 <span class="text-xs font-semibold">Penerimaan</span>
                 <x-icon class="text-xs fa-solid fa-arrow-down-left text-semantic-success" />
@@ -34,7 +34,7 @@
         </div>
 
         <!-- Refund -->
-        <div data-motion-item class="p-3.5 rounded-lg border border-border-200 bg-surface-100/50 flex flex-col justify-between">
+        <div data-motion-item class="py-2 pl-3 border-l-2 border-border-200 flex flex-col justify-between">
             <div class="flex items-center justify-between mb-1 text-ink-700">
                 <span class="text-xs font-semibold">Refund</span>
                 <x-icon class="text-xs fa-solid fa-rotate-left text-semantic-warning" />
@@ -45,7 +45,7 @@
         </div>
 
         <!-- Pengeluaran -->
-        <div data-motion-item class="p-3.5 rounded-lg border border-border-200 bg-surface-100/50 flex flex-col justify-between">
+        <div data-motion-item class="py-2 pl-3 border-l-2 border-border-200 flex flex-col justify-between">
             <div class="flex items-center justify-between mb-1 text-ink-700">
                 <span class="text-xs font-semibold">Pengeluaran</span>
                 <x-icon class="text-xs fa-solid fa-arrow-up-right text-semantic-danger" />
@@ -56,7 +56,7 @@
         </div>
 
         <!-- Perubahan Kas (Net) -->
-        <div data-motion-item class="p-3.5 rounded-lg border border-border-200 bg-surface-100/50 flex flex-col justify-between">
+        <div data-motion-item class="py-2 pl-3 border-l-2 border-border-200 flex flex-col justify-between">
             <div class="flex items-center justify-between mb-1 text-ink-700">
                 <span class="text-xs font-semibold">Perubahan Kas</span>
                 <x-icon class="text-xs fa-solid fa-scale-balanced text-primary-600" />
@@ -70,11 +70,10 @@
 
     <!-- Note & Disclaimer -->
     <div class="pt-2">
-        <p class="text-[11px] text-ink-400 leading-relaxed flex items-start gap-1.5">
+        <p class="text-xs text-ink-700 leading-relaxed flex items-start gap-1.5">
             <x-icon class="fa-solid fa-circle-info text-xs mt-0.5 shrink-0" />
             <span>
-                Penjualan lunas di atas mengikuti tanggal transaksi dan belum dikurangi retur. Bon, pajak, refund, dan
-                biaya operasional harus diverifikasi sebelum menyimpulkan laba bersih.
+                Mengikuti tanggal transaksi dan belum dikurangi retur. Periksa bon, pajak, refund, dan biaya sebelum menghitung laba bersih.
             </span>
         </p>
     </div>

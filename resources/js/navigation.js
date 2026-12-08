@@ -22,8 +22,12 @@ function matchesRoute(route, patterns = "") {
 }
 
 function syncNavigation(route) {
-    for (const element of document.querySelectorAll("[data-nav-patterns]")) {
-        const active = matchesRoute(route, element.dataset.navPatterns);
+    for (const element of document.querySelectorAll(
+        "[data-nav-patterns], [data-workspace-route]",
+    )) {
+        const active = element.hasAttribute("data-workspace-route")
+            ? element.dataset.workspaceRoute === route
+            : matchesRoute(route, element.dataset.navPatterns);
         element.classList.remove(
             ...(active ? idleClasses(element) : activeClasses(element)),
         );
@@ -46,6 +50,20 @@ function syncNavigation(route) {
                 group.dataset.sidebarGroupPatterns,
             );
     }
+
+    const activeWorkspace = document.querySelector(
+        '[data-cashier-navigation] [aria-current="page"]',
+    );
+    if (activeWorkspace) {
+        activeWorkspace.scrollIntoView({
+            block: "nearest",
+            inline: "nearest",
+            behavior: window.matchMedia("(prefers-reduced-motion: reduce)")
+                .matches
+                ? "auto"
+                : "smooth",
+        });
+    }
 }
 
 document.addEventListener("turbo:before-frame-render", (event) => {
@@ -66,14 +84,26 @@ document.addEventListener("turbo:frame-load", (event) => {
             shellTitle.textContent =
                 context.dataset.pageTitle?.replace(/^GrowPOS - /, "") ||
                 shellTitle.textContent;
-        syncNavigation(context.dataset.routeName || "");
+        syncNavigation(
+            context.dataset.workspaceRoute || context.dataset.routeName || "",
+        );
     }
 
     const main = document.getElementById("main-content");
-    if (main) main.scrollTop = 0;
+    if (main) {
+        main.scrollTop = 0;
+        const heading = frame.querySelector("h1");
+        const focusTarget =
+            heading || frame.querySelector("#page-content") || main;
+        if (heading) heading.tabIndex = -1;
+        focusTarget.focus({ preventScroll: true });
+    }
 
     const shell = document.getElementById("app-shell");
-    if (shell && window.Alpine) window.Alpine.$data(shell).sidebarOpen = false;
+    if (shell?.hasAttribute("x-data") && window.Alpine) {
+        const state = window.Alpine.$data(shell);
+        if (state && "sidebarOpen" in state) state.sidebarOpen = false;
+    }
 });
 
 document.addEventListener("turbo:frame-missing", (event) => {

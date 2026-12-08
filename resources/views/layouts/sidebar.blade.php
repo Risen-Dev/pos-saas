@@ -7,24 +7,24 @@
 
     $groups = [
         [
-            'label' => 'Penjualan',
+            'label' => 'Jualan',
             'items' => [
-                ['route' => 'orders.index', 'label' => 'Transaksi', 'icon' => 'fa-receipt', 'patterns' => ['orders.*'], 'visible' => true],
+                ['route' => 'orders.index', 'label' => 'Riwayat transaksi', 'icon' => 'fa-receipt', 'patterns' => ['orders.*'], 'visible' => true],
                 ['route' => 'customers.index', 'label' => 'Pelanggan & bon', 'icon' => 'fa-users', 'patterns' => ['customers.*'], 'visible' => \Illuminate\Support\Facades\Gate::allows('feature-crm')],
                 ['route' => 'discounts.index', 'label' => 'Promo', 'icon' => 'fa-tag', 'patterns' => ['discounts.*'], 'visible' => true],
-                ['route' => 'shifts.index', 'label' => 'Shift', 'icon' => 'fa-clock-rotate-left', 'patterns' => ['shifts.*'], 'visible' => true],
-                ['route' => 'payments.review', 'label' => 'Periksa QRIS', 'icon' => 'fa-money-bill-transfer', 'patterns' => ['payments.review'], 'visible' => $isAdmin && \Illuminate\Support\Facades\Gate::allows('feature-qris')],
+                ['route' => 'shifts.index', 'label' => 'Shift kasir', 'icon' => 'fa-clock-rotate-left', 'patterns' => ['shifts.*'], 'visible' => true],
+                ['route' => 'payments.review', 'label' => 'Pembayaran perlu diperiksa', 'icon' => 'fa-money-bill-transfer', 'patterns' => ['payments.review'], 'visible' => $isAdmin && \Illuminate\Support\Facades\Gate::allows('feature-qris')],
             ],
         ],
         [
-            'label' => 'Operasional',
+            'label' => 'Kelola usaha',
             'items' => [
                 [
                     'label' => 'Katalog',
                     'icon' => 'fa-boxes-stacked',
                     'patterns' => ['products.*', 'categories.*', 'menu.configure'],
                     'children' => [
-                        ['route' => 'products.index', 'label' => $tenant?->catalogLabel() ?? 'Produk', 'icon' => 'fa-box', 'patterns' => ['products.*']],
+                        ['route' => 'products.index', 'label' => $tenant?->catalogLabel() ?? 'Produk', 'icon' => 'fa-box', 'patterns' => ['products.index']],
                         ['route' => 'categories.index', 'label' => 'Kategori', 'icon' => 'fa-layer-group', 'patterns' => ['categories.*']],
                         ['route' => 'menu.configure', 'label' => $tenant?->hasBusinessModule('food') ? 'Varian, tambahan & resep' : 'Varian & pilihan', 'icon' => 'fa-sliders', 'patterns' => ['menu.configure']],
                     ],
@@ -35,9 +35,8 @@
                     'icon' => 'fa-cubes',
                     'patterns' => ['inventory.*', 'materials.*', 'suppliers.*', 'purchases.*', 'stocktakes.*', 'stock-movements.*'],
                     'children' => [
-                        ['route' => 'inventory.index', 'label' => 'Tambah & sesuaikan stok', 'icon' => 'fa-boxes-packing', 'patterns' => ['inventory.index']],
-                        ['route' => 'inventory.history', 'label' => 'Riwayat stok', 'icon' => 'fa-clock-rotate-left', 'patterns' => ['inventory.history']],
-                        ['route' => 'stock-movements.index', 'label' => 'Mutasi stok', 'icon' => 'fa-arrow-right-arrow-left', 'patterns' => ['stock-movements.*']],
+                        ['route' => 'inventory.index', 'label' => 'Stok', 'icon' => 'fa-boxes-packing', 'patterns' => ['inventory.index']],
+                        ['route' => 'stock-movements.index', 'label' => 'Mutasi stok', 'icon' => 'fa-arrow-right-arrow-left', 'patterns' => ['inventory.history', 'stock-movements.*']],
                         ['route' => 'purchases.index', 'label' => 'Pembelian', 'icon' => 'fa-cart-flatbed', 'patterns' => ['purchases.*']],
                         ['route' => 'suppliers.index', 'label' => 'Pemasok', 'icon' => 'fa-truck-field', 'patterns' => ['suppliers.*']],
                         ['route' => 'stocktakes.index', 'label' => 'Hitung stok', 'icon' => 'fa-clipboard-check', 'patterns' => ['stocktakes.*']],
@@ -50,18 +49,24 @@
             ],
         ],
         [
-            'label' => 'Keuangan',
+            'label' => 'Uang',
             'items' => [
                 ['route' => 'cash.index', 'label' => 'Kas & pengeluaran', 'icon' => 'fa-wallet', 'patterns' => ['cash.*'], 'visible' => $isAdmin],
                 ['route' => 'finance.index', 'label' => 'Saldo QRIS & pencairan', 'icon' => 'fa-building-columns', 'patterns' => ['finance.*'], 'visible' => $isAdmin && \Illuminate\Support\Facades\Gate::allows('feature-qris')],
             ],
         ],
         [
-            'label' => 'Analisis',
+            'label' => 'Laporan',
             'items' => [
-                ['route' => 'reports.index', 'label' => 'Laporan penjualan', 'icon' => 'fa-chart-line', 'patterns' => ['reports.index'], 'visible' => true],
+                ['route' => 'reports.index', 'label' => 'Laporan', 'icon' => 'fa-chart-line', 'patterns' => ['reports.index'], 'visible' => true],
                 ['route' => 'reports.exports-list', 'label' => 'Unduhan laporan', 'icon' => 'fa-file-export', 'patterns' => ['reports.exports-*', 'reports.download-file'], 'visible' => true],
                 ['route' => 'reports.ai', 'label' => 'Tanya AI', 'icon' => 'fa-wand-magic-sparkles', 'patterns' => ['reports.ai*'], 'visible' => \Illuminate\Support\Facades\Gate::allows('feature-ai-analytics')],
+            ],
+        ],
+        [
+            'label' => 'Atur',
+            'items' => [
+                ['route' => 'workspace.settings', 'label' => 'Pengaturan usaha', 'icon' => 'fa-gears', 'patterns' => ['workspace.settings', 'business.*', 'employees.*', 'settings.*', 'tenants.*', 'billing.*', 'activity-logs.*'], 'visible' => $isAdmin],
             ],
         ],
     ];
@@ -126,7 +131,7 @@
             data-nav-active-class="bg-primary-50 text-primary-700" data-nav-idle-class="text-ink-700 hover:bg-surface-100"
             @if (request()->route()?->getName() === 'dashboard') aria-current="page" @endif
             :title="sidebarCollapsed ? 'Ringkasan' : ''"
-            class="flex items-center gap-3 h-10 px-3 text-sm font-semibold rounded-md transition-colors {{ request()->routeIs('dashboard') ? 'bg-primary-50 text-primary-700' : 'text-ink-700 hover:bg-surface-100' }}">
+            class="flex shrink-0 items-center gap-3 h-11 px-3 text-sm font-semibold rounded-md transition-colors {{ request()->routeIs('dashboard') ? 'bg-primary-50 text-primary-700' : 'text-ink-700 hover:bg-surface-100' }}">
             <x-icon class="w-5 text-center fa-solid fa-chart-pie" />
             <span :class="{ 'lg:hidden': sidebarCollapsed }">Ringkasan</span>
         </a>
@@ -150,7 +155,7 @@
                                         :aria-expanded="open.toString()" @click="open = !open"
                                         :title="sidebarCollapsed ? 'Buka ' + @js($item['label']) : ''"
                                         data-nav-patterns="{{ implode(',', $item['patterns']) }}" data-nav-active-class="bg-primary-50 text-primary-700" data-nav-idle-class="text-ink-700 hover:bg-surface-100"
-                                        class="flex items-center w-full gap-3 h-10 px-3 text-sm font-medium text-left rounded-md transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-600 {{ $active ? 'bg-primary-50 text-primary-700' : 'text-ink-700 hover:bg-surface-100' }}">
+                                        class="flex items-center w-full gap-3 h-11 px-3 text-sm font-medium text-left rounded-md transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-600 {{ $active ? 'bg-primary-50 text-primary-700' : 'text-ink-700 hover:bg-surface-100' }}">
                                         <x-icon class="w-5 text-center fa-solid {{ $item['icon'] }}" />
                                         <span class="flex-1 truncate" :class="{ 'lg:hidden': sidebarCollapsed }">{{ $item['label'] }}</span>
                                         <x-icon class="text-[10px] transition-transform duration-150 fa-solid fa-chevron-down" ::class="open ? 'rotate-180' : ''" />
@@ -170,7 +175,7 @@
                                                     data-nav-active-class="bg-primary-50 text-primary-700" data-nav-idle-class="text-ink-700 hover:bg-surface-100"
                                                     @if ($childActive) aria-current="page" @endif
                                                     :title="sidebarCollapsed ? @js($child['label']) : ''"
-                                                    class="flex items-center gap-2.5 min-h-9 px-2.5 text-xs font-medium rounded-md transition-colors {{ $childActive ? 'bg-primary-50 text-primary-700' : 'text-ink-700 hover:bg-surface-100' }}">
+                                                    class="flex items-center gap-2.5 min-h-11 px-2.5 py-2 text-sm font-medium rounded-md transition-colors {{ $childActive ? 'bg-primary-50 text-primary-700' : 'text-ink-700 hover:bg-surface-100' }}">
                                                     <x-icon class="w-4 text-center fa-solid {{ $child['icon'] }}" />
                                                     <span class="truncate" :class="{ 'lg:hidden': sidebarCollapsed }">{{ $child['label'] }}</span>
                                                 </a>
@@ -183,7 +188,7 @@
                                     data-nav-active-class="bg-primary-50 text-primary-700" data-nav-idle-class="text-ink-700 hover:bg-surface-100"
                                     @if ($active) aria-current="page" @endif
                                     :title="sidebarCollapsed ? @js($item['label']) : ''"
-                                    class="flex items-center gap-3 h-10 px-3 text-sm font-medium rounded-md transition-colors {{ $active ? 'bg-primary-50 text-primary-700' : 'text-ink-700 hover:bg-surface-100' }}">
+                                    class="flex items-center gap-3 h-11 px-3 text-sm font-medium rounded-md transition-colors {{ $active ? 'bg-primary-50 text-primary-700' : 'text-ink-700 hover:bg-surface-100' }}">
                                     <x-icon class="w-5 text-center fa-solid {{ $item['icon'] }}" />
                                     <span class="truncate" :class="{ 'lg:hidden': sidebarCollapsed }">{{ $item['label'] }}</span>
                                 </a>
@@ -201,7 +206,7 @@
                     data-nav-active-class="bg-primary-50 text-primary-700" data-nav-idle-class="text-ink-700 hover:bg-surface-100"
                     @if (request()->routeIs('admin.withdrawals.*')) aria-current="page" @endif
                     :title="sidebarCollapsed ? 'Pencairan' : ''"
-                    class="flex items-center gap-3 h-10 px-3 text-sm font-medium rounded-md transition-colors {{ request()->routeIs('admin.withdrawals.*') ? 'bg-primary-50 text-primary-700' : 'text-ink-700 hover:bg-surface-100' }}">
+                    class="flex items-center gap-3 h-11 px-3 text-sm font-medium rounded-md transition-colors {{ request()->routeIs('admin.withdrawals.*') ? 'bg-primary-50 text-primary-700' : 'text-ink-700 hover:bg-surface-100' }}">
                     <x-icon class="w-5 text-center fa-solid fa-building-columns" />
                     <span :class="{ 'lg:hidden': sidebarCollapsed }">Pencairan</span>
                 </a>

@@ -4,7 +4,7 @@
         description="Buat akun dan siapkan workspace untuk operasional usaha Anda.">
         <div x-data="{ password: '', confirmation: '', showPassword: false, showConfirmation: false, submitting: false }">
             <p class="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary-600">MULAI DENGAN GROWPOS</p>
-            <h1 class="text-4xl font-semibold tracking-[-0.055em]">Buat akun baru.</h1>
+            <h1 class="font-heading text-4xl font-semibold tracking-[-0.055em]">Buat akun baru.</h1>
             <p class="mt-3 text-sm mb-7 text-ink-700">Beberapa langkah untuk memulai bisnis yang lebih rapi.</p>
             @if (Route::has('auth.google'))
                 <a href="{{ route('auth.google') }}"
@@ -62,7 +62,7 @@
                         x-text="submitting ? 'Membuat akun...' : 'Buat akun GrowPOS →'"></span></button>
             </form>
             <p class="mt-6 text-sm text-center text-ink-700">Sudah punya akun? <a href="{{ route('login') }}"
-                    class="font-semibold text-primary-600 hover:underline">Masuk</a></p>
+                    class="font-semibold text-primary-600 app-inline-link">Masuk</a></p>
         </div>
     </x-auth.shell>
 </x-guest-layout>

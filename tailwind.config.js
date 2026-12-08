@@ -16,7 +16,9 @@ export default {
         extend: {
             // === TYPOGRAPHY ===
             fontFamily: {
-                // Heading utama: Plus Jakarta Sans
+                // Heading: Plus Jakarta Sans
+                heading: ["'Plus Jakarta Sans'", ...defaultTheme.fontFamily.sans],
+                // Default sans-serif alias
                 sans: ["'Plus Jakarta Sans'", ...defaultTheme.fontFamily.sans],
                 // Body & UI: Inter
                 body: ["'Inter'", ...defaultTheme.fontFamily.sans],
@@ -30,6 +32,28 @@ export default {
 
             // === COLOR PALETTE (Hex Presisi) ===
             colors: {
+                pos: {
+                    canvas: "#f5f7f3",
+                    surface: "#ffffff",
+                    primary: "#17694d",
+                    "primary-hover": "#12523d",
+                    "primary-soft": "#edf5ee",
+                    "primary-soft-hover": "#dfeee3",
+                    "primary-strong": "#356649",
+                    ink: "#234a3b",
+                    "ink-strong": "#18372d",
+                    muted: "#65796f",
+                    label: "#536b5e",
+                    hover: "#f1f7f3",
+                    border: "#dae4dd",
+                    "border-soft": "#dce5de",
+                    "border-hover": "#c7d8cd",
+                    focus: "#90b9a5",
+                    "warning-soft": "#fff6df",
+                    "warning-ink": "#81591c",
+                    "danger-soft": "#fff0ee",
+                    "danger-ink": "#a23225",
+                },
                 primary: {
                     900: "#0B3D2E",
                     700: "#12664B",

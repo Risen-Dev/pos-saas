@@ -1,10 +1,10 @@
-<div {{ $attributes->merge(['class' => 'bg-white rounded-xl shadow-sm border border-gray-200']) }}>
+<div {{ $attributes->merge(['class' => 'content-card']) }}>
     @if (isset($title))
-        <div class="px-6 py-4 font-bold text-gray-800 border-b border-gray-100">
+        <div class="px-5 py-4 font-semibold text-ink-900 border-b border-border-200">
             {{ $title }}
         </div>
     @endif
-    <div class="p-6">
+    <div class="p-5">
         {{ $slot }}
     </div>
 </div>

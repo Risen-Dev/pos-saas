@@ -1,5 +1,5 @@
 <x-app-layout>
-    @section('title', 'Inventaris Produk')
+    @section('title', auth()->user()->tenant?->catalogLabel() ?? 'Produk')
 
     <div class="px-4 py-6 mx-auto md:px-6 lg:px-8 max-w-desktop" x-data="{ showDeleteModal: false, deleteUrl: '', productName: '' }">
 
@@ -42,7 +42,7 @@
         <x-page-header split>
             <div>
                 <h1 class="font-heading font-bold text-2xl md:text-[28px] text-ink-900 leading-tight">
-                    Daftar Produk & Stok
+                    {{ auth()->user()->tenant?->catalogLabel() ?? 'Produk' }}
                 </h1>
                 <p class="mt-1 text-xs font-body md:text-sm text-ink-700">
                     Kelola item jualan, harga, varian produk, dan ketersediaan stok fisik di kasir.
@@ -64,67 +64,17 @@
             @endif
         </x-page-header>
 
-        <!-- Metric Stat Cards Produk & Stok -->
-        <div class="grid grid-cols-1 gap-4 mb-8 sm:grid-cols-3 md:gap-6" data-motion-stagger>
-            <div
-                class="flex items-center justify-between p-5 border rounded-lg shadow-sm bg-surface-0 border-border-200">
-                <div>
-                    <span class="text-xs font-semibold tracking-wider uppercase font-body text-ink-700">Total Item
-                        Produk</span>
-                    <p class="mt-2 font-mono text-2xl font-semibold md:text-3xl text-ink-900">
-                        {{ $catalogTotal }}
-                    </p>
-                </div>
-                <div
-                    class="flex items-center justify-center text-lg rounded-md w-11 h-11 bg-primary-50 text-primary-600 shrink-0">
-                    <x-icon class="fa-solid fa-box-archive" />
-                </div>
-            </div>
-
-            <!-- Metric Stok Aman -->
-            <div
-                class="flex items-center justify-between p-5 border rounded-lg shadow-sm bg-surface-0 border-border-200">
-                <div>
-                    <span class="text-xs font-semibold tracking-wider uppercase font-body text-ink-700">Stok Aman /
-                        Unlimited</span>
-                    <p class="mt-2 font-mono text-2xl font-semibold md:text-3xl text-primary-600">
-                        {{ $safeCount }}
-                    </p>
-                </div>
-                <div
-                    class="flex items-center justify-center text-lg rounded-md w-11 h-11 bg-primary-100 text-primary-700 shrink-0">
-                    <x-icon class="fa-solid fa-boxes-stacked" />
-                </div>
-            </div>
-
-            <!-- Metric Stok Menipis / Habis (Hanya untuk produk yang dilacak stoknya) -->
-            <div
-                class="flex items-center justify-between p-5 border rounded-lg shadow-sm bg-surface-0 border-border-200">
-                <div>
-                    <span class="text-xs font-semibold tracking-wider uppercase font-body text-ink-700">Stok Menipis /
-                        Habis</span>
-                    <p class="mt-2 font-mono text-2xl font-semibold md:text-3xl text-semantic-danger">
-                        {{ $lowCount }}
-                    </p>
-                </div>
-                <div
-                    class="flex items-center justify-center text-lg rounded-md w-11 h-11 bg-red-50 text-semantic-danger shrink-0">
-                    <x-icon class="fa-solid fa-triangle-exclamation" />
-                </div>
-            </div>
-        </div>
-
         <form method="GET" action="{{ route('products.index') }}" class="flex flex-wrap items-end gap-3 p-4 mb-5 border rounded-lg bg-white border-border-200">
             <label class="flex-1 min-w-0 text-sm font-semibold">Cari produk<input type="search" name="search" value="{{ request('search') }}" placeholder="Nama, SKU, atau barcode" class="block w-full mt-1 rounded-md border-border-200"></label>
             <label class="text-sm font-semibold">Tipe<select name="type" class="block mt-1 rounded-md border-border-200"><option value="">Semua tipe</option><option value="product" @selected(request('type')==='product')>Barang</option><option value="service" @selected(request('type')==='service')>Jasa</option></select></label>
             <label class="text-sm font-semibold">Status<select name="status" class="block mt-1 rounded-md border-border-200"><option value="">Semua status</option><option value="active" @selected(request('status')==='active')>Aktif</option><option value="inactive" @selected(request('status')==='inactive')>Nonaktif</option><option value="low" @selected(request('status')==='low')>Stok menipis</option></select></label>
-            <button class="px-4 h-11 font-semibold text-white rounded-md bg-primary-600">Cari</button><a href="{{ route('products.index') }}" class="inline-flex items-center h-11 px-3 underline">Reset</a>
+            <button class="px-4 h-11 font-semibold text-white rounded-md bg-primary-600 hover:bg-primary-900">Cari</button><a href="{{ route('products.index') }}" class="app-action-link h-11 px-3">Reset</a>
         </form>
-        <p class="mb-3 text-sm text-ink-700">Menampilkan {{ $products->firstItem() ?? 0 }}–{{ $products->lastItem() ?? 0 }} dari {{ $products->total() }} hasil. Ringkasan di atas mencakup seluruh katalog.</p>
+        <p class="mb-3 text-sm text-ink-700">Menampilkan {{ $products->firstItem() ?? 0 }}–{{ $products->lastItem() ?? 0 }} dari {{ $products->total() }} hasil.</p>
         <!-- Table Container -->
         <div class="mb-6 overflow-hidden border rounded-lg shadow-sm bg-surface-0 border-border-200">
             <div class="w-full overflow-x-auto [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar-track]:bg-surface-100 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-ink-400">
-                <table class="w-full text-left border-collapse whitespace-nowrap">
+                <div class="data-table-frame" role="region" tabindex="0" aria-label="Tabel data. Geser horizontal untuk melihat kolom lainnya."><table class="data-table w-full text-left border-collapse whitespace-nowrap">
                     <thead>
                         <tr
                             class="h-12 text-xs font-semibold tracking-wider uppercase border-b bg-surface-100 border-border-200 font-heading text-ink-700">
@@ -246,14 +196,26 @@
                             </tr>
                         @endforelse
                     </tbody>
-                </table>
+                </table></div>
             </div>
         </div>
 
         {{ $products->links() }}
 
+        <section class="content-card mt-8 p-4 sm:p-5" aria-labelledby="catalog-summary-heading">
+            <h2 id="catalog-summary-heading" class="text-sm font-semibold text-ink-900">Ringkasan katalog</h2>
+            <dl class="grid grid-cols-1 gap-4 mt-3 sm:grid-cols-3">
+                <div class="py-2 border-l-2 pl-3 border-border-200"><dt class="text-xs font-medium text-ink-700">Total produk & layanan</dt><dd class="mt-1 text-xl font-semibold text-ink-900">{{ number_format($catalogTotal, 0, ',', '.') }}</dd></div>
+                <div class="py-2 border-l-2 pl-3 border-border-200"><dt class="text-xs font-medium text-ink-700">Stok aman / tanpa pelacakan</dt><dd class="mt-1 text-xl font-semibold text-primary-700">{{ number_format($safeCount, 0, ',', '.') }}</dd></div>
+                <div class="py-2 border-l-2 pl-3 border-border-200"><dt class="text-xs font-medium text-ink-700">Stok menipis / habis</dt><dd class="mt-1 text-xl font-semibold text-semantic-danger">{{ number_format($lowCount, 0, ',', '.') }}</dd></div>
+            </dl>
+        </section>
+
         <!-- Modal Confirm Hapus Produk -->
         <div data-dialog x-show="showDeleteModal" x-cloak
+            x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0"
+            x-transition:enter-end="opacity-100" x-transition:leave="transition ease-in duration-150"
+            x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0"
             class="[&[x-cloak]]:!hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink-900/40 backdrop-blur-[2px]">
             <div class="w-full p-6 border rounded-lg shadow-lg max-w-modal-sm bg-surface-0 border-border-200"
                 @click.away="showDeleteModal = false">

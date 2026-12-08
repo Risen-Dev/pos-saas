@@ -22,10 +22,10 @@ class WorkspaceNavigationTest extends PosTestCase
 
         $this->assertSame(1, $nav->length);
         $this->assertSame(1, $xpath->query('//header//button[@aria-label="Buka navigasi"][@aria-controls="business-sidebar"]')->length);
-        foreach (['Penjualan', 'Kelola usaha', 'Analisis', 'Pengaturan usaha', 'Bantuan', 'Akun'] as $label) {
+        foreach (['Ringkasan', 'Jualan', 'Kelola usaha', 'Uang', 'Laporan'] as $label) {
             $this->assertStringContainsString($label, $nav->item(0)->textContent);
         }
-        foreach (['Transaksi', 'Promo', 'Shift', 'Katalog', 'Persediaan', 'Pelanggan', 'Dapur', 'Pengerjaan jasa', 'Laporan'] as $label) {
+        foreach (['Riwayat transaksi', 'Promo', 'Shift kasir', 'Katalog', 'Persediaan', 'Pelanggan', 'Dapur', 'Pengerjaan jasa'] as $label) {
             $this->assertStringContainsString($label, $nav->item(0)->textContent);
         }
         $this->assertSame(1, $xpath->query('//nav[@aria-label="Navigasi usaha"]//a[contains(@href, "/dashboard")][@aria-current="page"]')->length);
@@ -62,15 +62,15 @@ class WorkspaceNavigationTest extends PosTestCase
         $dom = new DOMDocument;
         @$dom->loadHTML($dashboard->getContent());
         $xpath = new DOMXPath($dom);
-        $this->assertSame(1, $xpath->query('//a[contains(@href, "/pos")]')->length);
-        $this->assertSame(0, $xpath->query('//header//a[contains(@href, "/profile")]')->length);
+        $this->assertSame(1, $xpath->query('//aside//a[contains(@href, "/pos")]')->length);
+        $this->assertSame(0, $xpath->query('//header/a[contains(@href, "/profile")]')->length);
 
         $settings = $this->get('/workspace/settings')->assertOk();
         $dom = new DOMDocument;
         @$dom->loadHTML($settings->getContent());
         $xpath = new DOMXPath($dom);
         $content = $xpath->query('//main[@id="main-content"]')->item(0)->textContent;
-        foreach (['Bisnis & akses', 'Aturan penjualan & paket', 'Paket & langganan', 'Aktivitas usaha'] as $label) {
+        foreach (['Bisnis & akses', 'Aturan penjualan', 'Paket & tagihan', 'Paket & langganan', 'Aktivitas usaha'] as $label) {
             $this->assertStringContainsString($label, $content);
         }
         foreach (['Panduan singkat', 'Akun saya', 'Persetujuan pencairan'] as $label) {
@@ -79,17 +79,18 @@ class WorkspaceNavigationTest extends PosTestCase
         $this->assertSame(0, $xpath->query('//main[@id="main-content"]//a[contains(@href, "/withdrawals")]')->length);
     }
 
-    public function test_context_navigation_uses_a_single_scrollable_row(): void
+    public function test_stock_actions_live_in_the_single_scrollable_business_sidebar(): void
     {
         $response = $this->actingAs($this->shop())->get('/inventory')->assertOk();
         $dom = new DOMDocument;
         @$dom->loadHTML($response->getContent());
         $xpath = new DOMXPath($dom);
-        $nav = $xpath->query('//nav[@aria-label="Menu stock"]')->item(0);
+        $nav = $xpath->query('//nav[@aria-label="Navigasi usaha"]')->item(0);
 
         $this->assertNotNull($nav);
-        $this->assertStringContainsString('flex-nowrap', $nav->getAttribute('class'));
-        $this->assertStringContainsString('overflow-x-auto', $nav->getAttribute('class'));
+        $this->assertStringContainsString('overflow-y-auto', $nav->getAttribute('class'));
+        $this->assertSame(1, $xpath->query('//nav[@aria-label="Navigasi usaha"]//section[@aria-label="Kelola usaha"]')->length);
+        $this->assertSame(1, $xpath->query('//nav[@aria-label="Navigasi usaha"]//a[contains(@href, "/inventory")][@aria-current="page"]')->length);
     }
 
     public function test_account_quota_copy_explains_separate_businesses_not_consolidated_outlets(): void
@@ -99,7 +100,7 @@ class WorkspaceNavigationTest extends PosTestCase
         $this->actingAs($owner);
 
         $this->get('/tenants')->assertOk()
-            ->assertSee('Bisnis yang saya kelola')
+            ->assertSee('Bisnis yang dikelola')
             ->assertSee('Data penjualan, katalog, stok, dan laporan tetap terpisah')
             ->assertDontSee('cabang/toko')
             ->assertDontSee('Upgrade Cabang');
@@ -143,22 +144,15 @@ class WorkspaceNavigationTest extends PosTestCase
         $user->tenant->update(['business_modules' => ['goods', 'services', 'food']]);
         $this->actingAs($user);
 
-        $pages = [
-            'transactions' => ['/orders', '/customers', '/discounts', '/shifts', '/payments/review'],
-            'catalog' => ['/products', '/products/create', '/categories', '/menu/configure'],
-            'stock' => ['/inventory', '/inventory/history', '/materials', '/suppliers', '/purchases', '/purchases/create', '/stocktakes'],
-            'reports' => ['/reports', '/reports/exports', '/cash', '/finance'],
-        ];
+        $pages = ['/orders', '/customers', '/discounts', '/shifts', '/products', '/products/create', '/categories', '/inventory', '/inventory/history', '/materials', '/suppliers', '/purchases', '/purchases/create', '/stocktakes', '/reports', '/reports/exports', '/cash', '/finance'];
 
-        foreach ($pages as $section => $urls) {
-            foreach ($urls as $url) {
-                $response = $this->get($url)->assertOk();
-                $dom = new DOMDocument;
-                @$dom->loadHTML($response->getContent());
-                $xpath = new DOMXPath($dom);
-                $this->assertSame(1, $xpath->query('//nav[@aria-label="Menu '.$section.'"]')->length, $url.' must render one submenu');
-                $this->assertSame(0, $xpath->query('//*[@data-toast-region]//nav')->length, $url.' must not float navigation inside notifications');
-            }
+        foreach ($pages as $url) {
+            $response = $this->get($url)->assertOk();
+            $dom = new DOMDocument;
+            @$dom->loadHTML($response->getContent());
+            $xpath = new DOMXPath($dom);
+            $this->assertSame(1, $xpath->query('//nav[@aria-label="Navigasi usaha"]')->length, $url.' must render one business navigation');
+            $this->assertSame(0, $xpath->query('//*[@data-toast-region]//nav')->length, $url.' must not float navigation inside notifications');
         }
     }
 
@@ -169,9 +163,12 @@ class WorkspaceNavigationTest extends PosTestCase
         $dom = new DOMDocument;
         @$dom->loadHTML($response->getContent());
         $xpath = new DOMXPath($dom);
-        $this->assertSame(1, $xpath->query('//nav[@aria-label="Menu transactions"]')->length);
+        $this->assertSame(1, $xpath->query('//nav[@aria-label="Navigasi usaha"]')->length);
         $this->assertSame(0, $xpath->query('//*[@data-toast-region]//nav')->length);
-        $this->assertStringContainsString('Tersimpan', $xpath->query('//*[@data-toast-region]')->item(0)->textContent);
-        $this->assertStringContainsString('Pesan pengujian', $xpath->query('//*[@data-toast-region]')->item(0)->textContent);
+        $toastRegion = $xpath->query('//*[@data-toast-region]')->item(0);
+        $this->assertNotNull($toastRegion);
+        $toastData = $toastRegion->getAttribute('x-data');
+        $this->assertStringContainsString('Tersimpan', $toastData);
+        $this->assertStringContainsString('Pesan pengujian', $toastData);
     }
 }

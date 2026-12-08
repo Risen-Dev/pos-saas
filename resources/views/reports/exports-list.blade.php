@@ -1,5 +1,5 @@
 <x-app-layout>
-    @section('title', 'Laci Unduhan Laporan')
+    @section('title', 'Unduhan laporan')
 
     <div class="px-4 py-6 mx-auto md:px-6 lg:px-8 max-w-desktop">
 
@@ -7,7 +7,7 @@
         <x-page-header split>
             <div>
                 <h1 class="font-heading font-bold text-2xl md:text-[28px] text-ink-900 leading-tight">
-                    Laci Unduhan Laporan
+                    Unduhan laporan
                 </h1>
                 <p class="mt-1 text-xs font-body md:text-sm text-ink-700">
                     Daftar berkas laporan Excel yang diproses otomatis oleh sistem di latar belakang.
@@ -23,7 +23,7 @@
         <!-- Table Container -->
         <div class="mb-6 overflow-hidden border rounded-lg shadow-sm bg-surface-0 border-border-200">
             <div class="w-full overflow-x-auto [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar-track]:bg-surface-100 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-ink-400">
-                <table class="w-full text-left border-collapse whitespace-nowrap">
+                <div class="data-table-frame" role="region" tabindex="0" aria-label="Tabel data. Geser horizontal untuk melihat kolom lainnya."><table class="data-table w-full text-left border-collapse whitespace-nowrap">
                     <thead>
                         <tr
                             class="h-12 text-xs font-semibold tracking-wider uppercase border-b bg-surface-100 border-border-200 font-heading text-ink-700">
@@ -99,10 +99,10 @@
                                             <x-skeleton variant="block" class="h-8 w-28 rounded-md" />
                                         </span>
                                     @else
-                                        <button disabled
-                                            class="h-8 px-3 text-xs font-semibold border rounded-md cursor-not-allowed text-ink-400 bg-surface-100 border-border-200">
-                                            Gagal disiapkan
-                                        </button>
+                                        <a href="{{ route('reports.index') }}"
+                                            class="inline-flex h-8 items-center px-3 text-xs font-semibold text-primary-700 bg-primary-50 hover:bg-primary-100 rounded-md transition-colors">
+                                            Buat ekspor baru
+                                        </a>
                                     @endif
                                 </td>
                             </tr>
@@ -114,7 +114,7 @@
                             </tr>
                         @endforelse
                     </tbody>
-                </table>
+                </table></div>
             </div>
         </div>
 
@@ -126,6 +126,7 @@
     <script>
         (() => {
             const page = document.getElementById('app-content');
+            const newExportUrl = @json(route('reports.index'));
             const controller = new AbortController();
             let timeoutId = null;
 
@@ -162,11 +163,11 @@
                         } else if (item.status === 'failed') {
                             badgeArea.innerHTML =
                                 '<span class="inline-flex items-center px-2.5 py-0.5 text-xs font-semibold text-semantic-danger bg-red-50 rounded-full">Gagal</span>';
-                            const button = document.createElement('button');
-                            button.disabled = true;
-                            button.className = 'h-8 px-3 text-xs font-semibold rounded-md cursor-not-allowed text-ink-400 bg-surface-100';
-                            button.textContent = 'Gagal';
-                            buttonArea.replaceChildren(button);
+                            const link = document.createElement('a');
+                            link.href = newExportUrl;
+                            link.className = 'inline-flex h-8 items-center px-3 text-xs font-semibold text-primary-700 bg-primary-50 hover:bg-primary-100 rounded-md transition-colors';
+                            link.textContent = 'Buat ekspor baru';
+                            buttonArea.replaceChildren(link);
                         }
                     }
                 } catch (error) {

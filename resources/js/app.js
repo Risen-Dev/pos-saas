@@ -10,16 +10,67 @@ import "./navigation.js";
 window.Alpine = Alpine;
 Alpine.data("connectionStatus", connectionStatus);
 Alpine.data("toastStack", toastStack);
+let growPosRegistered = false;
+
+async function registerGrowPos() {
+    if (growPosRegistered) return;
+
+    const { default: growPos } = await import("./grow-pos.js");
+    Alpine.data("growPos", growPos);
+    growPosRegistered = true;
+}
+
 async function startAlpine() {
     if (document.querySelector('[x-data="growPos"]')) {
-        const { default: growPos } = await import("./grow-pos.js");
-        Alpine.data("growPos", growPos);
+        await registerGrowPos();
     }
 
     Alpine.start();
 }
 
-startAlpine();
+onDomReady(startAlpine);
+
+document.addEventListener("turbo:before-render", (event) => {
+    const nextBody = event.detail.newBody;
+    if (
+        growPosRegistered ||
+        !(
+            nextBody.matches('[x-data="growPos"]') ||
+            nextBody.querySelector('[x-data="growPos"]')
+        )
+    ) {
+        return;
+    }
+
+    event.preventDefault();
+    registerGrowPos()
+        .catch((error) => console.error("GrowPOS kasir gagal dimuat.", error))
+        .finally(() => event.detail.resume());
+});
+
+document.addEventListener("turbo:before-frame-render", (event) => {
+    const frame = event.target;
+    const nextFrame = event.detail.newFrame;
+    if (
+        frame.id !== "app-content" ||
+        growPosRegistered ||
+        !nextFrame.querySelector('[x-data="growPos"]')
+    ) {
+        return;
+    }
+
+    event.preventDefault();
+    registerGrowPos()
+        .catch((error) => console.error("GrowPOS kasir gagal dimuat.", error))
+        .finally(() => event.detail.resume());
+});
+
+// Alpine serializes x-for output into Turbo snapshots. Tear down the POS tree
+// before snapshotting so restored catalog cards are not rendered twice.
+document.addEventListener("turbo:before-cache", () => {
+    const pos = document.querySelector('[x-data="growPos"]');
+    if (pos) window.Alpine?.destroyTree(pos);
+});
 
 // Safari/Chrome may restore a page from the back-forward cache. Reloading a
 // restored page forces Laravel auth/tenant middleware to validate the session.
@@ -50,15 +101,44 @@ function initializePage(root) {
     const dialogCleanup = initDialogs(root);
     const motionCleanup = initPageMotion(root);
     const currencyCleanup = initRupiahInputs(root);
+    let firstInvalid = null;
     for (const error of root.querySelectorAll("[data-field-error]")) {
         const field = error.dataset.fieldError;
         const control = [
             ...root.querySelectorAll("input,select,textarea"),
         ].find((element) => element.name === field);
         if (control) {
+            control.id ||= "field-" + field.replaceAll(".", "-");
             control.setAttribute("aria-invalid", "true");
-            control.setAttribute("aria-describedby", error.id);
+            const inlineError = [
+                ...root.querySelectorAll("[data-inline-error]"),
+            ].find((message) => message.dataset.inlineError === field);
+            const message =
+                inlineError?.textContent?.trim() || error.textContent.trim();
+            let fieldMessage = inlineError;
+            if (!fieldMessage) {
+                fieldMessage = document.createElement("span");
+                fieldMessage.id = control.id + "-error";
+                fieldMessage.dataset.inlineError = field;
+                fieldMessage.className =
+                    "block mt-1 text-sm text-semantic-danger";
+                fieldMessage.textContent = message;
+                control.insertAdjacentElement("afterend", fieldMessage);
+            }
+            control.setAttribute("aria-describedby", fieldMessage.id);
+            error.replaceChildren();
+            const link = document.createElement("a");
+            link.href = "#" + control.id;
+            link.className = "font-medium app-inline-link";
+            link.textContent = message;
+            error.append(link);
+            firstInvalid ||= control;
         }
+    }
+    if (firstInvalid && root.querySelector("#form-error-summary")) {
+        requestAnimationFrame(() =>
+            firstInvalid.focus({ preventScroll: false }),
+        );
     }
     pageCleanups.push(dialogCleanup, motionCleanup, currencyCleanup);
 

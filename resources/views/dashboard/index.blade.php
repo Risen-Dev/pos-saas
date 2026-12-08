@@ -11,14 +11,14 @@
                     <span>/</span>
                     <span class="text-primary-600">Ringkasan Pemilik</span>
                 </div>
-                <h1 class="mt-1 text-2xl font-bold tracking-tight sm:text-3xl text-ink-900">
-                    Bagaimana usahamu hari ini?
-                </h1>
+                <h1 class="mt-1 text-2xl font-bold tracking-tight sm:text-3xl text-ink-900">Ringkasan usaha</h1>
                 <p class="flex items-center gap-2 mt-1 text-xs sm:text-sm text-ink-700">
+                    <span class="font-medium">Bagaimana usahamu hari ini?</span>
+                    <span class="text-ink-400">·</span>
                     <x-icon class="fa-regular fa-clock text-ink-400" />
                     <span>{{ $start->translatedFormat('d M Y') }} — {{ $end->translatedFormat('d M Y') }}</span>
                     <span class="text-ink-400">•</span>
-                    <span class="text-ink-700">Transaksi lunas, diperbarui saat dimuat.</span>
+                    <span class="text-ink-700">Ringkasan transaksi lunas untuk rentang tanggal di atas, diperbarui saat halaman dibuka.</span>
                 </p>
             </div>
         </x-page-header>
@@ -74,21 +74,19 @@
             </form>
         </div>
 
-        <x-business-overview :overview="$overview" />
-        @include('reports.partials.cash-summary')
-
         <!-- Key Metrics Cards -->
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4" data-motion-stagger>
             <!-- Metric 1: Revenue -->
             <div data-motion-item class="flex flex-col justify-between p-5 border shadow-sm bg-surface-0 rounded-xl border-border-200">
                 <div>
                     <div class="flex items-center justify-between">
-                        <span class="text-xs font-bold tracking-wider uppercase text-ink-400">Penjualan Lunas</span>
+                        <span class="text-xs font-bold tracking-wider uppercase text-ink-400">Penjualan lunas</span>
                         <span class="p-2 rounded-lg bg-primary-50 text-primary-600">
                             <x-icon class="fa-solid fa-wallet" />
                         </span>
                     </div>
                     <p class="mt-2 text-2xl font-bold text-ink-900">Rp {{ number_format($revenue, 0, ',', '.') }}</p>
+                    <p class="mt-1 text-xs leading-relaxed text-ink-700">Termasuk pajak, sebelum retur. Saldo pencairan dapat berbeda.</p>
                 </div>
                 <div class="pt-3 mt-3 text-xs border-t border-border-200">
                     @if ($change === null)
@@ -111,7 +109,7 @@
             <div data-motion-item class="flex flex-col justify-between p-5 border shadow-sm bg-surface-0 rounded-xl border-border-200">
                 <div>
                     <div class="flex items-center justify-between">
-                        <span class="text-xs font-bold tracking-wider uppercase text-ink-400">Pesanan Selesai</span>
+                        <span class="text-xs font-bold tracking-wider uppercase text-ink-400">Transaksi lunas</span>
                         <span class="p-2 rounded-lg bg-primary-50 text-primary-600">
                             <x-icon class="fa-solid fa-receipt" />
                         </span>
@@ -139,7 +137,7 @@
                     </p>
                 </div>
                 <div class="pt-3 mt-3 text-xs border-t border-border-200 text-ink-700">
-                    {{ $grossProfit === null ? 'Lengkapi data modal produk.' : 'Penjualan bersih dikurangi modal HPP.' }}
+                    {{ $grossProfit === null ? 'Lengkapi data modal produk.' : 'Penjualan bersih dikurangi modal produk.' }}
                 </div>
             </div>
 
@@ -270,13 +268,17 @@
                         @empty
                             <div class="py-8 text-center text-ink-400">
                                 <x-icon class="mb-2 text-2xl fa-solid fa-chart-bar" />
-                                <p class="text-xs">Belum ada transaksi pada periode ini.</p>
+                                <p class="text-xs">Belum ada produk terjual pada rentang tanggal ini.</p>
+                                <a href="{{ route('pos.index') }}" class="app-action-link mt-2 text-xs">Buka kasir</a>
                             </div>
                         @endforelse
                     </div>
                 </div>
             </div>
         </div>
+
+        <x-business-overview :overview="$overview" />
+        @include('reports.partials.cash-summary')
 
         <!-- Section: Recent Transactions & Payment Channels -->
         <div class="grid grid-cols-1 gap-6 lg:grid-cols-2" data-motion-stagger>
@@ -317,7 +319,8 @@
                         </a>
                     @empty
                         <div class="py-8 text-center text-ink-400">
-                            <p class="text-xs">Belum ada transaksi lunas pada periode ini.</p>
+                            <p class="text-xs">Belum ada transaksi lunas pada rentang tanggal ini.</p>
+                            <a href="{{ route('pos.index') }}" class="app-action-link mt-2 text-xs">Mulai transaksi</a>
                         </div>
                     @endforelse
                 </div>
@@ -357,16 +360,16 @@
                             </div>
                         @empty
                             <div class="py-8 text-center text-ink-400">
-                                <p class="text-xs">Belum ada pembayaran masuk.</p>
+                                <p class="text-xs">Belum ada pembayaran masuk pada rentang tanggal ini.</p>
+                                <a href="{{ route('pos.index') }}" class="app-action-link mt-2 text-xs">Buka kasir</a>
                             </div>
                         @endforelse
                     </div>
                 </div>
 
                 <div class="pt-4 mt-6 border-t border-border-200">
-                    <p class="text-[11px] text-ink-400 leading-relaxed">
-                        <x-icon class="fa-solid fa-circle-info" /> Angka penjualan termasuk pajak. Saldo pencairan QRIS
-                        dapat berbeda karena potongan MDR/komisi.
+                    <p class="text-xs text-ink-400 leading-relaxed">
+                        <x-icon class="fa-solid fa-circle-info" /> Penjualan termasuk pajak. Nilai pencairan QRIS dapat berkurang karena biaya layanan.
                     </p>
                     @can('manage-finance')
                         <a href="{{ route('finance.index') }}"

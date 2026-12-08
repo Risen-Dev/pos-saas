@@ -11,7 +11,7 @@
                 @include('tenants.partials-form')
                 <button :disabled="submitting" class="w-full min-h-11 px-4 py-3 mt-6 font-semibold text-white rounded-md bg-primary-600 disabled:opacity-50" x-text="submitting ? 'Menyimpan…' : 'Simpan & lanjutkan'">Simpan & lanjutkan</button>
             </form>
-            <form method="post" action="{{ route('logout') }}" class="mt-4 text-center">@csrf<button class="min-h-11 px-4 text-sm text-ink-700">Keluar</button></form>
+            <form method="post" action="{{ route('logout') }}" class="mt-4 text-center">@csrf<button class="app-action-link text-sm text-ink-700">Keluar</button></form>
         </section>
     </div>
 </div>

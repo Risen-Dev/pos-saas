@@ -40,14 +40,16 @@ class GrowPosQaSeeder extends Seeder
 
         $this->seedCatalog($tenantA);
 
-        foreach ([
-            'loyalty_program_type' => 'points',
-            'point_mode' => 'per_investment',
-            'point_rule_value' => '10000',
-            'point_member_only' => '1',
-            'point_redemption_points' => '100',
-            'point_redemption_value' => '10000',
-        ] as $key => $value) {
+        foreach (
+            [
+                'loyalty_program_type' => 'points',
+                'point_mode' => 'per_investment',
+                'point_rule_value' => '10000',
+                'point_member_only' => '1',
+                'point_redemption_points' => '100',
+                'point_redemption_value' => '10000',
+            ] as $key => $value
+        ) {
             Setting::updateOrCreate(
                 ['tenant_id' => $tenantA->id, 'key' => $key],
                 ['value' => $value],
@@ -86,7 +88,7 @@ class GrowPosQaSeeder extends Seeder
         $this->command?->line('Tenant A kasir : qa.cashier@growpos.test');
         $this->command?->line('Tenant B owner : qa.owner.b@growpos.test');
         $this->command?->line('Tenant B kasir : qa.cashier.b@growpos.test');
-        $this->command?->line('Password        : '.(env('GROWPOS_QA_PASSWORD') ? '[GROWPOS_QA_PASSWORD]' : 'GrowPOS-QA-2026!'));
+        $this->command?->line('Password        : ' . (env('GROWPOS_QA_PASSWORD') ? '[GROWPOS_QA_PASSWORD]' : 'GrowPOS-QA-2026!'));
     }
 
     private function seedTenant(
@@ -152,7 +154,7 @@ class GrowPosQaSeeder extends Seeder
         if ($seedIsolationProduct) {
             $category = Category::updateOrCreate(
                 ['tenant_id' => $tenant->id, 'name' => 'QA Tenant B'],
-                ['slug' => 'qa-tenant-b-'.$tenant->id]
+                ['slug' => 'qa-tenant-b-' . $tenant->id]
             );
 
             Product::updateOrCreate(
@@ -183,15 +185,15 @@ class GrowPosQaSeeder extends Seeder
     {
         $goods = Category::updateOrCreate(
             ['tenant_id' => $tenant->id, 'name' => 'Barang QA'],
-            ['slug' => 'barang-qa-'.$tenant->id]
+            ['slug' => 'barang-qa-' . $tenant->id]
         );
         $grocery = Category::updateOrCreate(
             ['tenant_id' => $tenant->id, 'name' => 'Sembako QA'],
-            ['slug' => 'sembako-qa-'.$tenant->id]
+            ['slug' => 'sembako-qa-' . $tenant->id]
         );
         $services = Category::updateOrCreate(
             ['tenant_id' => $tenant->id, 'name' => 'Jasa QA'],
-            ['slug' => 'jasa-qa-'.$tenant->id]
+            ['slug' => 'jasa-qa-' . $tenant->id]
         );
 
         $water = Product::updateOrCreate(

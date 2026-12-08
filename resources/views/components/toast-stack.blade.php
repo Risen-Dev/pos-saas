@@ -23,7 +23,7 @@
 
 <div x-data="toastStack(@js($notifications))"
     class="fixed top-20 right-4 z-[120] flex w-[calc(100vw-2rem)] max-w-sm flex-col gap-2 pointer-events-none"
-    aria-label="Notifikasi">
+    data-toast-region role="region" aria-label="Notifikasi">
     <template x-for="notification in notifications" :key="notification.id">
         <div x-show="notification.visible" x-transition:enter="transition ease-out duration-200"
             x-transition:enter-start="translate-y-1 opacity-0" x-transition:enter-end="translate-y-0 opacity-100"

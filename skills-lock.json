@@ -1,159 +1,271 @@
 {
-  "version": 2,
   "skills": {
+    "apple-design": {
+      "commit": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
+      "computedHash": "163ba8b42c7d9d5ccb08674266d4727c9ec610b9d876c906b1f29ce5e0d933da",
+      "skillPath": "skills/apple-design/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "banner-design": {
+      "commit": "b37ebc7a00bbc9052216b908d6e6c12e869bc9c2",
+      "computedHash": "4b22f6f48afc6fcd72e6f3ae106a4dca11b33b88221efded1f5c62d8f9afb50d",
+      "skillPath": ".claude/skills/banner-design/SKILL.md",
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github"
+    },
     "brainstorming": {
-      "source": "obra/superpowers",
       "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
-      "sourceType": "github",
+      "computedHash": "a7424777b7f81e3eb9b4556d29fe233553736d8255780d3e1feea190fef61fef",
       "skillPath": "skills/brainstorming/SKILL.md",
-      "computedHash": "a7424777b7f81e3eb9b4556d29fe233553736d8255780d3e1feea190fef61fef"
+      "source": "obra/superpowers",
+      "sourceType": "github"
+    },
+    "brand": {
+      "commit": "b37ebc7a00bbc9052216b908d6e6c12e869bc9c2",
+      "computedHash": "b721d41906980d52b9563fe81ecc0fb39785ac12151b936a8080e11c4d4c7b8f",
+      "skillPath": ".claude/skills/brand/SKILL.md",
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github"
+    },
+    "design": {
+      "commit": "b37ebc7a00bbc9052216b908d6e6c12e869bc9c2",
+      "computedHash": "9ae95b3297d9fb2ab5149e46d4819183072f9c977fa9db3df1d87686c57850c3",
+      "skillPath": ".claude/skills/design/SKILL.md",
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github"
     },
     "design-md": {
-      "source": "google-labs-code/stitch-skills",
       "commit": "62fdcd679747aca0792e5dd6591b10ddfad56825",
-      "sourceType": "github",
+      "computedHash": "a214568e811ed7f27a572e0079bf71b9b455637aec6fd817a942cc4aa33d6ffa",
       "skillPath": "plugins/stitch-utilities/skills/design-md/SKILL.md",
-      "computedHash": "a214568e811ed7f27a572e0079bf71b9b455637aec6fd817a942cc4aa33d6ffa"
+      "source": "google-labs-code/stitch-skills",
+      "sourceType": "github"
+    },
+    "design-system": {
+      "commit": "b37ebc7a00bbc9052216b908d6e6c12e869bc9c2",
+      "computedHash": "41abb7818299cebc9268427cde906e0b382a1710ded84719c1adbf1b21e04a74",
+      "skillPath": ".claude/skills/design-system/SKILL.md",
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github"
     },
     "diagnosing-superpowers": {
-      "source": "obra/superpowers",
       "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
-      "sourceType": "github",
+      "computedHash": "44d0295c3d59d6418f80c96e40d8e7b7ece99513ab6e63e5d04b1cf87cc5bbab",
       "skillPath": "skills/diagnosing-superpowers/SKILL.md",
-      "computedHash": "44d0295c3d59d6418f80c96e40d8e7b7ece99513ab6e63e5d04b1cf87cc5bbab"
+      "source": "obra/superpowers",
+      "sourceType": "github"
     },
     "dispatching-parallel-agents": {
-      "source": "obra/superpowers",
       "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
-      "sourceType": "github",
+      "computedHash": "d799e464fdfb0edc80b3b7ad7cce03e64ee07fc5db231c988688a81438503659",
       "skillPath": "skills/dispatching-parallel-agents/SKILL.md",
-      "computedHash": "d799e464fdfb0edc80b3b7ad7cce03e64ee07fc5db231c988688a81438503659"
+      "source": "obra/superpowers",
+      "sourceType": "github"
+    },
+    "e2e-playwright-testing": {
+      "commit": "55c959869535155ec62ea80f367ce2b54ca1335a",
+      "computedHash": "12e5c8e85c3af8732ad888714ea6f2b5fc0cb45b5c46f9b6a36b7a8138a01591",
+      "skillPath": "skills/e2e-playwright-testing/SKILL.md",
+      "source": "asyrafhussin/agent-skills",
+      "sourceType": "github"
+    },
+    "emil-design-eng": {
+      "commit": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
+      "computedHash": "e1b377ccde1d32743d1d3f7d8626629deb8055c9114d180c184697928cc66cc6",
+      "skillPath": "skills/emil-design-eng/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
     },
     "executing-plans": {
-      "source": "obra/superpowers",
       "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
-      "sourceType": "github",
+      "computedHash": "58b364f6e3f64602c7cfd0b34ceaad9de95d41fe7e4b46b274843ba19fc01ccc",
       "skillPath": "skills/executing-plans/SKILL.md",
-      "computedHash": "58b364f6e3f64602c7cfd0b34ceaad9de95d41fe7e4b46b274843ba19fc01ccc"
+      "source": "obra/superpowers",
+      "sourceType": "github"
     },
     "finishing-a-development-branch": {
-      "source": "obra/superpowers",
       "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
-      "sourceType": "github",
+      "computedHash": "7e24d821d45b8f10773edd9f1a4be2fac90eedae4f8fc8e70e34e27e44d3f3c0",
       "skillPath": "skills/finishing-a-development-branch/SKILL.md",
-      "computedHash": "7e24d821d45b8f10773edd9f1a4be2fac90eedae4f8fc8e70e34e27e44d3f3c0"
+      "source": "obra/superpowers",
+      "sourceType": "github"
     },
     "fixing-accessibility": {
-      "source": "ibelick/ui-skills",
       "commit": "7ef0076fce1dfa39dd2bc43b7dc13add6eda8a41",
-      "sourceType": "github",
+      "computedHash": "50fe52aae0661c5aef2d1ed868bbfcda877ce96a6ec16ffa1c8a77dc83ea9695",
       "skillPath": "skills/fixing-accessibility/SKILL.md",
-      "computedHash": "50fe52aae0661c5aef2d1ed868bbfcda877ce96a6ec16ffa1c8a77dc83ea9695"
+      "source": "ibelick/ui-skills",
+      "sourceType": "github"
     },
     "frontend-design": {
-      "source": "anthropics/skills",
-      "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
-      "sourceType": "github",
+      "commit": "6e83444ffacecd38b93d1be8381967de84a427f6",
+      "computedHash": "83485963700bcf11d5bf78118facb301676b69d918fee2e45a95e7f1a2840f6c",
       "skillPath": "skills/frontend-design/SKILL.md",
-      "computedHash": "83485963700bcf11d5bf78118facb301676b69d918fee2e45a95e7f1a2840f6c"
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "interface-design": {
+      "commit": "2f9be3206855bcb2d1d0af262c8bae25cba6658d",
+      "computedHash": "1491bb966a2c289550e0d6eb25c19b0570ead479240f6b2ba5766d94599ea744",
+      "skillPath": ".claude/skills/interface-design/SKILL.md",
+      "source": "Dammyjay93/interface-design",
+      "sourceType": "github"
+    },
+    "laravel-testing": {
+      "commit": "55c959869535155ec62ea80f367ce2b54ca1335a",
+      "computedHash": "07fa7ebe4c6a556f6f463c26fabd6d00bdbd26b177435b1e3a439cb519943280",
+      "skillPath": "skills/laravel-testing/SKILL.md",
+      "source": "asyrafhussin/agent-skills",
+      "sourceType": "github"
+    },
+    "product-design": {
+      "commit": "5baae5b03687d64174fee6506d392726a5a6d8f4",
+      "computedHash": "1618cf0177745d8cf9777c42e45aa6beaf685ac75feb7053729923e586a806a6",
+      "skillPath": "skills/product-design/SKILL.md",
+      "source": "mblode/agent-skills",
+      "sourceType": "github"
     },
     "product-design-and-ux": {
-      "source": "magnus919/agent-skills",
       "commit": "6ad3efdca7fb9cad1f506c4a31e5c6018f2ddbfc",
-      "sourceType": "github",
+      "computedHash": "356f563d1a7d4bfc190305dc8e06eb942852e4dc8b5d21d5d62ca88e37357b97",
       "skillPath": "product-design-and-ux/SKILL.md",
-      "computedHash": "356f563d1a7d4bfc190305dc8e06eb942852e4dc8b5d21d5d62ca88e37357b97"
+      "source": "magnus919/agent-skills",
+      "sourceType": "github"
     },
     "receiving-code-review": {
-      "source": "obra/superpowers",
       "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
-      "sourceType": "github",
+      "computedHash": "528d336858d6f7d22cfcb887a249409ce682cb7d37a939cb15a82f2576a35876",
       "skillPath": "skills/receiving-code-review/SKILL.md",
-      "computedHash": "528d336858d6f7d22cfcb887a249409ce682cb7d37a939cb15a82f2576a35876"
+      "source": "obra/superpowers",
+      "sourceType": "github"
     },
     "requesting-code-review": {
-      "source": "obra/superpowers",
       "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
-      "sourceType": "github",
+      "computedHash": "32bcc25e8c3315d0150f646ee0067c9d4bfbc7719c34012db9c202e17cce8a14",
       "skillPath": "skills/requesting-code-review/SKILL.md",
-      "computedHash": "32bcc25e8c3315d0150f646ee0067c9d4bfbc7719c34012db9c202e17cce8a14"
+      "source": "obra/superpowers",
+      "sourceType": "github"
+    },
+    "slides": {
+      "commit": "b37ebc7a00bbc9052216b908d6e6c12e869bc9c2",
+      "computedHash": "059825b15a508a5f1533ab646f968ffcbcdbb8eadd76c2d122151bfbcf19d287",
+      "skillPath": ".claude/skills/slides/SKILL.md",
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github"
     },
     "subagent-driven-development": {
-      "source": "obra/superpowers",
       "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
-      "sourceType": "github",
+      "computedHash": "da0ad5e635b6ff70c2b6dbf25e51ae6ca1cad6beebfc61a791195675468c492e",
       "skillPath": "skills/subagent-driven-development/SKILL.md",
-      "computedHash": "da0ad5e635b6ff70c2b6dbf25e51ae6ca1cad6beebfc61a791195675468c492e"
+      "source": "obra/superpowers",
+      "sourceType": "github"
     },
     "systematic-debugging": {
-      "source": "obra/superpowers",
       "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
-      "sourceType": "github",
+      "computedHash": "79ff0583175346e39431b0dc713b223edd1bd7a7ea2b6c8b78b2fb9a3fed6782",
       "skillPath": "skills/systematic-debugging/SKILL.md",
-      "computedHash": "79ff0583175346e39431b0dc713b223edd1bd7a7ea2b6c8b78b2fb9a3fed6782"
+      "source": "obra/superpowers",
+      "sourceType": "github"
+    },
+    "tailwind-best-practices": {
+      "commit": "55c959869535155ec62ea80f367ce2b54ca1335a",
+      "computedHash": "794b0cd3c29720df6f6d9e1f0c8609e170c0daa95bdbf1effee393366e36d19d",
+      "skillPath": "skills/tailwind-best-practices/SKILL.md",
+      "source": "asyrafhussin/agent-skills",
+      "sourceType": "github"
     },
     "test-driven-development": {
-      "source": "obra/superpowers",
       "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
-      "sourceType": "github",
+      "computedHash": "2782702b2cf69ace085ed30d067b6f8bfd2d777ad51770fc5bdae9cb5c1b5c04",
       "skillPath": "skills/test-driven-development/SKILL.md",
-      "computedHash": "2782702b2cf69ace085ed30d067b6f8bfd2d777ad51770fc5bdae9cb5c1b5c04"
+      "source": "obra/superpowers",
+      "sourceType": "github"
+    },
+    "typography-audit": {
+      "commit": "5baae5b03687d64174fee6506d392726a5a6d8f4",
+      "computedHash": "d2f8f2ddf644f5fd65134e91a1e85cdca8bfec1def90cc3be561af5191cd942d",
+      "skillPath": "skills/typography-audit/SKILL.md",
+      "source": "mblode/agent-skills",
+      "sourceType": "github"
+    },
+    "ui-styling": {
+      "commit": "b37ebc7a00bbc9052216b908d6e6c12e869bc9c2",
+      "computedHash": "3f83a2e04d71198be3095a47555d35822e43b6e2015e95b5a4cd2bd8177ae2e0",
+      "skillPath": ".claude/skills/ui-styling/SKILL.md",
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github"
     },
     "ui-ux-pro-max": {
-      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
-      "commit": "6ec2bb58334ca3014573c4cbd4834ee3a40afd9d",
-      "sourceType": "github",
+      "commit": "b37ebc7a00bbc9052216b908d6e6c12e869bc9c2",
+      "computedHash": "1278bb1015513bf76eead72ee7ef477a810a79e150dfc1f28bc99449294c2654",
       "skillPath": ".claude/skills/ui-ux-pro-max/SKILL.md",
-      "computedHash": "ecbf45740eab6a35db93506396f68969ad80e2615f24e3c767a4decc9430751c"
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github"
+    },
+    "ui-verification": {
+      "commit": "5baae5b03687d64174fee6506d392726a5a6d8f4",
+      "computedHash": "9c31ef30de8d429d261c98ca2f8928139ce53db147638c4d5a01d65c63bd3936",
+      "skillPath": "skills/ui-verification/SKILL.md",
+      "source": "mblode/agent-skills",
+      "sourceType": "github"
     },
     "using-git-worktrees": {
-      "source": "obra/superpowers",
       "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
-      "sourceType": "github",
+      "computedHash": "b69324cb5e5ba5b846fc2ae2811616008dc6f19858245100e472713190d4c9e4",
       "skillPath": "skills/using-git-worktrees/SKILL.md",
-      "computedHash": "b69324cb5e5ba5b846fc2ae2811616008dc6f19858245100e472713190d4c9e4"
+      "source": "obra/superpowers",
+      "sourceType": "github"
     },
     "using-superpowers": {
-      "source": "obra/superpowers",
       "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
-      "sourceType": "github",
+      "computedHash": "6a9104fac7e16c3cec2bc118943aefd331cac35b4cfabd427cea4dc16337c6a5",
       "skillPath": "skills/using-superpowers/SKILL.md",
-      "computedHash": "6a9104fac7e16c3cec2bc118943aefd331cac35b4cfabd427cea4dc16337c6a5"
+      "source": "obra/superpowers",
+      "sourceType": "github"
     },
     "ux-audit": {
-      "source": "paulunemoon/ux-audit-skill",
       "commit": "f07ff7607039a846fba1e711bb99716a68b12f34",
-      "sourceType": "github",
+      "computedHash": "fcc7ed69ecb122ff0f95f667121fed16c1d37b83e49d5cf306ca65dfe34c4bb5",
       "skillPath": "SKILL.md",
-      "computedHash": "fcc7ed69ecb122ff0f95f667121fed16c1d37b83e49d5cf306ca65dfe34c4bb5"
+      "source": "paulunemoon/ux-audit-skill",
+      "sourceType": "github"
     },
     "verification-before-completion": {
-      "source": "obra/superpowers",
       "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
-      "sourceType": "github",
+      "computedHash": "09b0e3a4689c1c38a3b8fc6ef57a1d4165aa33c0013d546dbde9dd348941a319",
       "skillPath": "skills/verification-before-completion/SKILL.md",
-      "computedHash": "09b0e3a4689c1c38a3b8fc6ef57a1d4165aa33c0013d546dbde9dd348941a319"
+      "source": "obra/superpowers",
+      "sourceType": "github"
     },
     "web-design-guidelines": {
-      "source": "vercel-labs/agent-skills",
       "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
-      "sourceType": "github",
+      "computedHash": "5994e4cfd86144903d2ba750f862b9e36af15e3297aac983679e347b99f6cb71",
       "skillPath": "skills/web-design-guidelines/SKILL.md",
-      "computedHash": "5994e4cfd86144903d2ba750f862b9e36af15e3297aac983679e347b99f6cb71"
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    },
+    "webapp-testing": {
+      "commit": "6e83444ffacecd38b93d1be8381967de84a427f6",
+      "computedHash": "48cd9a742a59250edec6db89cf081ef5465f365e2133f6d6c5e29c380b754b7d",
+      "skillPath": "skills/webapp-testing/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
     },
     "writing-plans": {
-      "source": "obra/superpowers",
       "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
-      "sourceType": "github",
+      "computedHash": "ef082ddb5354d736059397133b3682e8a0c85c57906affe47c9da354cbb7c91e",
       "skillPath": "skills/writing-plans/SKILL.md",
-      "computedHash": "ef082ddb5354d736059397133b3682e8a0c85c57906affe47c9da354cbb7c91e"
+      "source": "obra/superpowers",
+      "sourceType": "github"
     },
     "writing-skills": {
-      "source": "obra/superpowers",
       "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
-      "sourceType": "github",
+      "computedHash": "50d87a4c2c6a9d60156ccfdbe844e0a11678968157e494a8a8c02377c273483a",
       "skillPath": "skills/writing-skills/SKILL.md",
-      "computedHash": "50d87a4c2c6a9d60156ccfdbe844e0a11678968157e494a8a8c02377c273483a"
+      "source": "obra/superpowers",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }

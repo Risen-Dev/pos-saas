@@ -5,7 +5,7 @@
         </div>
         <div class="relative z-10">
             <p class="mb-5 text-xs font-bold uppercase tracking-[.22em] text-[#B1D8BF]">MULAI DENGAN GROWPOS</p>
-            <h2 class="mx-auto max-w-3xl text-4xl font-extrabold leading-tight tracking-[-.06em] text-white sm:text-6xl">
+            <h2 class="font-heading mx-auto max-w-3xl text-4xl font-extrabold leading-tight tracking-[-.06em] text-white sm:text-6xl">
                 Usahamu punya banyak potensi.<br><span class="text-[#B4E1C3]">Kelola dengan lebih mudah.</span></h2>
             <p class="max-w-lg mx-auto mt-6 text-sm leading-7 text-white/75">Siapkan katalog, mulai bertransaksi, dan
                 pantau perkembangan usaha.</p><a href="{{ route('register') }}"

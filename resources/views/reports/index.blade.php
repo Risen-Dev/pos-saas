@@ -1,82 +1,82 @@
 <x-app-layout>
-    @section('title', 'Laporan Operasional Toko')
+    @section('title', 'Laporan')
 
     <div class="px-4 py-6 mx-auto md:px-6 lg:px-8 max-w-desktop">
 
-        <!-- Header Halaman & Form Filter Tanggal -->
-        <x-page-header split>
+        <x-page-header stacked>
             <div>
                 <h1 class="font-heading font-bold text-2xl md:text-[28px] text-ink-900 leading-tight">
-                    Laporan Operasional
+                    Laporan
                 </h1>
                 <p class="mt-1 text-xs font-body md:text-sm text-ink-700">
-                    Lihat penjualan, penerimaan tunai, pembayaran manual, dan bon. Buka rincian jika memerlukan perhitungan modal dan biaya.
-                    secara langsung.
+                    Ringkasan penjualan dan operasional untuk periode yang dipilih.
                 </p>
             </div>
-
-            <form method="GET" action="{{ route('reports.index') }}"
-                class="flex flex-wrap items-center gap-2.5 p-2 bg-surface-0 border border-border-200 rounded-md shadow-sm">
-                <div class="grid w-full min-w-0 grid-cols-1 gap-2 sm:w-auto sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] sm:items-center">
-                    <input aria-label="Tanggal mulai" type="date" name="start_date" value="{{ $startDate }}"
-                        class="w-full min-w-0 h-10 px-3 text-xs border rounded-sm outline-none font-body text-ink-900 bg-surface-100 border-border-200 focus:border-primary-600">
-                    <span class="text-xs font-semibold uppercase font-body text-ink-400">s/d</span>
-                    <input aria-label="Tanggal sampai" type="date" name="end_date" value="{{ $endDate }}"
-                        class="w-full min-w-0 h-10 px-3 text-xs border rounded-sm outline-none font-body text-ink-900 bg-surface-100 border-border-200 focus:border-primary-600">
-                </div>
-
-                <button type="submit"
-                    class="h-10 px-4 inline-flex items-center gap-1.5 bg-primary-600 hover:bg-primary-700 active:bg-primary-900 text-white font-body font-semibold text-xs rounded-sm transition-colors">
-                    <x-icon class="text-xs fa-solid fa-filter" />
-                    <span>Filter</span>
-                </button>
-
-                <a href="{{ route('reports.exports-list') }}"
-                    class="h-10 px-3 inline-flex items-center gap-1.5 bg-surface-100 hover:bg-border-200 text-ink-900 font-body font-semibold text-xs rounded-sm transition-colors">
-                    <x-icon class="text-xs fa-solid fa-folder-open" />
-                    <span>Laci Unduhan</span>
-                </a>
-
-                {{-- DILINDUNGI GATE EXPORT EXCEL (Khusus Paket Growth & Scale) --}}
-                @can('feature-crm')
-                    <a href="{{ route('reports.export-excel', ['start_date' => $startDate, 'end_date' => $endDate]) }}" data-turbo="false"
-                        class="h-10 px-4 inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-body font-semibold text-xs rounded-sm shadow-sm transition-colors">
-                        <x-icon class="text-xs fa-solid fa-file-excel" />
-                        <span>Export Excel</span>
-                    </a>
-                @else
-                    <a href="{{ route('billing.index') }}" title="Fitur Export Excel membutuhkan Paket Growth / Scale"
-                        class="h-10 px-3 inline-flex items-center gap-1.5 bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 font-body font-bold text-xs rounded-sm transition-colors">
-                        <x-icon class="fa-solid fa-lock text-amber-600 text-[10px]" />
-                        <span>Export Excel</span>
-                        <span
-                            class="px-1.5 py-0.5 text-[9px] font-extrabold uppercase bg-amber-200 text-amber-900 rounded">GROWTH</span>
-                    </a>
-                @endcan
-            </form>
         </x-page-header>
+
+        <form method="GET" action="{{ route('reports.index') }}"
+            class="grid grid-cols-1 gap-3 py-4 border-b border-border-200 sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] lg:items-end">
+                <label class="block min-w-0 text-xs font-semibold text-ink-700" for="report-start-date">
+                    Mulai
+                    <input id="report-start-date" type="date" name="start_date" value="{{ $startDate }}"
+                        class="block w-full min-w-0 min-h-11 mt-1 px-3 text-sm border rounded-md outline-none font-body text-ink-900 bg-white border-border-200 focus:border-primary-600 focus:ring-2 focus:ring-primary-600">
+                </label>
+                <label class="block min-w-0 text-xs font-semibold text-ink-700" for="report-end-date">
+                    Sampai
+                    <input id="report-end-date" type="date" name="end_date" value="{{ $endDate }}"
+                        class="block w-full min-w-0 min-h-11 mt-1 px-3 text-sm border rounded-md outline-none font-body text-ink-900 bg-white border-border-200 focus:border-primary-600 focus:ring-2 focus:ring-primary-600">
+                </label>
+                <div class="flex flex-wrap gap-2 lg:justify-end">
+                    <button type="submit"
+                        class="min-h-11 px-4 inline-flex items-center gap-1.5 bg-primary-700 hover:bg-primary-800 active:bg-primary-900 text-white font-body font-semibold text-sm rounded-md transition-colors">
+                        <x-icon class="text-sm fa-solid fa-filter" />
+                        <span>Terapkan</span>
+                    </button>
+                    <a href="{{ route('reports.exports-list') }}"
+                        class="min-h-11 px-3 inline-flex items-center gap-1.5 bg-surface-100 hover:bg-border-200 text-ink-900 font-body font-semibold text-sm rounded-md transition-colors">
+                        <x-icon class="text-sm fa-solid fa-folder-open" />
+                        <span>Unduhan laporan</span>
+                    </a>
+
+                    {{-- DILINDUNGI GATE EXPORT EXCEL (Khusus Paket Growth & Scale) --}}
+                    @can('feature-crm')
+                        <a href="{{ route('reports.export-excel', ['start_date' => $startDate, 'end_date' => $endDate]) }}" data-turbo="false"
+                            class="min-h-11 px-4 inline-flex items-center gap-1.5 bg-emerald-700 hover:bg-emerald-800 text-white font-body font-semibold text-sm rounded-md transition-colors">
+                            <x-icon class="text-sm fa-solid fa-file-excel" />
+                            <span>Export Excel</span>
+                        </a>
+                    @else
+                        <a href="{{ route('billing.index') }}" title="Fitur Export Excel membutuhkan Paket Growth / Scale"
+                            class="min-h-11 px-3 inline-flex items-center gap-1.5 bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 font-body font-bold text-sm rounded-md transition-colors">
+                            <x-icon class="fa-solid fa-lock text-xs text-amber-700" />
+                            <span>Export Excel</span>
+                            <span class="px-1.5 py-0.5 text-xs font-extrabold uppercase bg-amber-200 text-amber-900 rounded">Growth</span>
+                        </a>
+                    @endcan
+                </div>
+        </form>
 
         @php
             $calculatedNetProfit = $netProfit;
             $marginPercent = $netProfit !== null && $revenueBeforeTax > 0 ? number_format(($netProfit / $revenueBeforeTax) * 100, 1) : null;
         @endphp
 
+        <p class="mt-3 text-sm text-ink-700">Periode laporan: {{ \Carbon\Carbon::parse($startDate)->translatedFormat('d M Y') }} – {{ \Carbon\Carbon::parse($endDate)->translatedFormat('d M Y') }}</p>
+        <section class="grid gap-5 mt-4 sm:grid-cols-2" aria-label="Ringkasan penjualan" data-motion-stagger>
+            <div data-motion-item class="content-card p-4"><h2 class="text-sm font-semibold text-ink-700">Penjualan lunas</h2><p class="mt-1 text-2xl font-bold text-ink-900">Rp {{ number_format($salesSummary->total_net, 0, ',', '.') }}</p><p class="mt-1 text-sm text-ink-700">Termasuk pajak, sebelum retur. Mengikuti tanggal transaksi.</p></div>
+            <div data-motion-item class="content-card p-4"><h2 class="text-sm font-semibold text-ink-700">Transaksi lunas</h2><p class="mt-1 text-2xl font-bold text-ink-900">{{ number_format($salesSummary->total_transactions, 0, ',', '.') }}</p><p class="mt-1 text-sm text-ink-700">Bon belum dihitung sebagai penjualan.</p></div>
+        </section>
         <x-business-overview :overview="$overview" />
         @include('reports.partials.cash-summary')
-        <section class="grid gap-4 my-5 sm:grid-cols-2" aria-label="Ringkasan penjualan" data-motion-stagger>
-            <div class="p-5 bg-white border rounded-lg border-border-200"><h2 class="text-sm font-semibold">Penjualan lunas</h2><p class="mt-2 text-2xl font-bold">Rp {{ number_format($salesSummary->total_net, 0, ',', '.') }}</p><p class="mt-2 text-xs text-ink-700">Termasuk pajak, sebelum retur. Mengikuti tanggal transaksi.</p></div>
-            <div class="p-5 bg-white border rounded-lg border-border-200"><h2 class="text-sm font-semibold">Transaksi lunas</h2><p class="mt-2 text-2xl font-bold">{{ number_format($salesSummary->total_transactions, 0, ',', '.') }}</p><p class="mt-2 text-xs text-ink-700">Bon yang belum lunas belum termasuk penjualan ini.</p></div>
-        </section>
-        <details class="my-5 p-4 border rounded-lg border-border-200">
-            <summary class="font-semibold cursor-pointer">Rincian modal, estimasi laba & biaya</summary>
+        <details class="my-5 border-y border-border-200 py-4">
+            <summary class="font-semibold cursor-pointer text-ink-900">Rincian modal, estimasi laba & biaya</summary>
         <!-- Stat Summary Cards Grid (Ringkasan Keuangan & Laba Bersih) -->
         <div class="grid grid-cols-1 gap-4 mb-8 sm:grid-cols-2 lg:grid-cols-3 md:gap-6" data-motion-stagger>
 
             <!-- Card 1: Pendapatan Bersih (Omzet Net) -->
-            <div class="flex flex-col justify-between p-5 border rounded-lg shadow-sm bg-surface-0 border-border-200">
+            <div class="content-card flex flex-col justify-between p-4">
                 <div class="flex items-center justify-between mb-2">
-                    <span class="text-xs font-semibold tracking-wider uppercase font-body text-ink-700">Pendapatan
-                        Omzet</span>
+                    <span class="text-xs font-semibold tracking-wider uppercase font-body text-ink-700">Penjualan bersih</span>
                     <div
                         class="flex items-center justify-center w-8 h-8 rounded-md bg-primary-50 text-primary-600 shrink-0">
                         <x-icon class="text-xs fa-solid fa-wallet" />
@@ -86,15 +86,14 @@
                     <p class="font-mono text-xl font-semibold md:text-2xl text-primary-600">
                         Rp {{ number_format($storeNetSales, 0, ',', '.') }}
                     </p>
-                    <p class="font-body text-[11px] text-ink-400 mt-1">Penjualan lunas termasuk pajak, setelah estimasi komisi; sebelum retur</p>
+                    <p class="font-body text-xs text-ink-700 mt-1">Termasuk pajak, setelah estimasi komisi, sebelum retur.</p>
                 </div>
             </div>
 
             <!-- Card 2: Total HPP / COGS (Modal Barang Terjual) -->
-            <div class="flex flex-col justify-between p-5 border rounded-lg shadow-sm bg-surface-0 border-border-200">
+            <div class="content-card flex flex-col justify-between p-4">
                 <div class="flex items-center justify-between mb-2">
-                    <span class="text-xs font-semibold tracking-wider uppercase font-body text-ink-700">Total HPP (Modal
-                        Produk)</span>
+                    <span class="text-xs font-semibold tracking-wider uppercase font-body text-ink-700">Total modal produk</span>
                     <div
                         class="flex items-center justify-center w-8 h-8 rounded-md bg-accent-100 text-accent-700 shrink-0">
                         <x-icon class="text-xs fa-solid fa-boxes-packing" />
@@ -104,15 +103,14 @@
                     <p class="font-mono text-xl font-semibold md:text-2xl text-accent-700">
                         {{ $totalHpp === null ? 'Belum tersedia' : 'Rp '.number_format($totalHpp, 0, ',', '.') }}
                     </p>
-                    <p class="font-body text-[11px] text-ink-400 mt-1">{{ $missingCosts ? $missingCosts.' item belum memiliki snapshot modal' : 'Modal saat transaksi dicatat' }}</p>
+                    <p class="font-body text-xs text-ink-700 mt-1">{{ $missingCosts ? $missingCosts.' produk belum memiliki data modal saat transaksi dicatat.' : 'Modal saat transaksi dicatat.' }}</p>
                 </div>
             </div>
 
             <!-- Card 3: Laba Bersih (Net Profit) -->
-            <div class="flex flex-col justify-between p-5 border rounded-lg shadow-sm bg-surface-0 border-border-200">
+            <div class="content-card flex flex-col justify-between p-4">
                 <div class="flex items-center justify-between mb-2">
-                    <span class="text-xs font-semibold tracking-wider uppercase font-body text-ink-700">Estimasi sebelum retur/biaya (
-                        Profit)</span>
+                    <span class="text-xs font-semibold tracking-wider uppercase font-body text-ink-700">Estimasi laba sebelum retur dan biaya</span>
                     <div
                         class="flex items-center justify-center w-8 h-8 rounded-md bg-emerald-100 text-emerald-700 shrink-0">
                         <x-icon class="text-xs fa-solid fa-chart-line" />
@@ -123,13 +121,13 @@
                         class="font-mono text-xl font-bold md:text-2xl {{ $calculatedNetProfit >= 0 ? 'text-primary-600' : 'text-semantic-danger' }}">
                         {{ $calculatedNetProfit === null ? 'Belum tersedia' : 'Rp '.number_format($calculatedNetProfit, 0, ',', '.') }}
                     </p>
-                    <p class="font-body text-[11px] text-ink-400 mt-1">Margin Keuntungan: <span
+                    <p class="font-body text-xs text-ink-700 mt-1">Margin: <span
                             class="font-semibold text-ink-900">{{ $marginPercent === null ? '—' : $marginPercent.'%' }}</span></p>
                 </div>
             </div>
 
             <!-- Card 4: Total Transaksi -->
-            <div class="flex flex-col justify-between p-5 border rounded-lg shadow-sm bg-surface-0 border-border-200">
+            <div class="content-card flex flex-col justify-between p-4">
                 <div class="flex items-center justify-between mb-2">
                     <span class="text-xs font-semibold tracking-wider uppercase font-body text-ink-700">Total
                         Transaksi</span>
@@ -142,12 +140,12 @@
                     <p class="font-mono text-xl font-semibold md:text-2xl text-ink-900">
                         {{ $salesSummary->total_transactions ?? ($totalOrders ?? 0) }} Nota
                     </p>
-                    <p class="font-body text-[11px] text-ink-400 mt-1">Transaksi berstatus lunas</p>
+                    <p class="font-body text-xs text-ink-700 mt-1">Transaksi berstatus lunas</p>
                 </div>
             </div>
 
             <!-- Card 5: Komisi Platform -->
-            <div class="flex flex-col justify-between p-5 border rounded-lg shadow-sm bg-surface-0 border-border-200">
+            <div class="content-card flex flex-col justify-between p-4">
                 <div class="flex items-center justify-between mb-2">
                     <span class="text-xs font-semibold tracking-wider uppercase font-body text-ink-700">Komisi
                         Platform</span>
@@ -160,12 +158,12 @@
                     <p class="font-mono text-xl font-semibold md:text-2xl text-accent-700">
                         Rp {{ number_format($totalPlatformFee, 0, ',', '.') }}
                     </p>
-                    <p class="font-body text-[11px] text-ink-400 mt-1">Estimasi tarif QRIS saat ini; dibulatkan per nota</p>
+                    <p class="font-body text-xs text-ink-700 mt-1">Estimasi tarif QRIS, dibulatkan per nota.</p>
                 </div>
             </div>
 
             <!-- Card 6: Total Diskon Promo -->
-            <div class="flex flex-col justify-between p-5 border rounded-lg shadow-sm bg-surface-0 border-border-200">
+            <div class="content-card flex flex-col justify-between p-4">
                 <div class="flex items-center justify-between mb-2">
                     <span class="text-xs font-semibold tracking-wider uppercase font-body text-ink-700">Subsidi
                         Diskon</span>
@@ -178,7 +176,7 @@
                     <p class="font-mono text-xl font-semibold md:text-2xl text-semantic-danger">
                         -Rp {{ number_format($salesSummary->total_discount ?? ($totalDiscount ?? 0), 0, ',', '.') }}
                     </p>
-                    <p class="font-body text-[11px] text-ink-400 mt-1">Total potongan promo produk</p>
+                    <p class="font-body text-xs text-ink-700 mt-1">Total potongan promo produk</p>
                 </div>
             </div>
         </div>
@@ -196,7 +194,7 @@
                 <div class="space-y-3">
                     @forelse($paymentMethods as $pm)
                         @if ($pm->payment_method == 'cash')
-                            <div class="p-3 border rounded-md bg-surface-100 border-border-200">
+                            <div class="py-3 border-b border-border-200">
                                 <div class="flex items-center justify-between mb-1">
                                     <div class="flex items-center gap-2">
                                         <span class="w-2 h-2 rounded-full bg-primary-600"></span>
@@ -207,7 +205,7 @@
                                         Rp {{ number_format($pm->total_amount, 0, ',', '.') }}
                                     </span>
                                 </div>
-                                <div class="flex justify-between font-mono text-[11px] text-ink-400 pl-4">
+                                <div class="flex justify-between font-mono text-[11px] text-ink-700 pl-4">
                                     <span>Fee Admin:</span>
                                     <span>Rp 0</span>
                                 </div>
@@ -217,7 +215,7 @@
                                 $feeThisMethod = $pm->platform_fee;
                                 $netThisMethod = $pm->total_amount - $feeThisMethod;
                             @endphp
-                            <div class="p-3 border rounded-md bg-accent-100/40 border-accent-500/20">
+                            <div class="py-3 border-b border-border-200">
                                 <div class="flex items-center justify-between mb-1.5">
                                     <div class="flex items-center gap-2">
                                         <span class="w-2 h-2 rounded-full bg-accent-500"></span>
@@ -228,7 +226,7 @@
                                     </span>
                                 </div>
                                 <div class="space-y-0.5 font-mono text-[11px] pl-4 pt-1 border-t border-accent-500/10">
-                                    <div class="flex justify-between text-ink-400">
+                                    <div class="flex justify-between text-ink-700">
                                         <span>Estimasi komisi:</span>
                                         <span class="text-semantic-danger">-Rp
                                             {{ number_format($feeThisMethod, 0, ',', '.') }}</span>
@@ -242,7 +240,7 @@
                             </div>
                         @endif
                     @empty
-                        <p class="py-8 text-xs italic text-center font-body text-ink-400">Belum ada aliran dana masuk
+                        <p class="py-8 text-xs italic text-center font-body text-ink-700">Belum ada aliran dana masuk
                         </p>
                     @endforelse
                 </div>
@@ -255,7 +253,7 @@
                 </h3>
 
                 <div class="w-full overflow-x-auto [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar-track]:bg-surface-100 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-ink-400">
-                    <table class="w-full text-left border-collapse whitespace-nowrap">
+                    <div class="data-table-frame" role="region" tabindex="0" aria-label="Tabel data. Geser horizontal untuk melihat kolom lainnya."><table class="data-table w-full text-left border-collapse whitespace-nowrap">
                         <thead>
                             <tr
                                 class="h-10 text-xs font-semibold tracking-wider uppercase border-b bg-surface-100 border-border-200 font-heading text-ink-700">
@@ -287,13 +285,13 @@
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="3" class="py-8 text-xs italic text-center font-body text-ink-400">
+                                    <td colspan="3" class="py-8 text-xs italic text-center font-body text-ink-700">
                                         Belum ada data penjualan produk pada periode ini.
                                     </td>
                                 </tr>
                             @endforelse
                         </tbody>
-                    </table>
+                    </table></div>
                 </div>
             </div>
         </div>
@@ -308,7 +306,7 @@
             </p>
 
             <div class="w-full overflow-x-auto [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar-track]:bg-surface-100 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-ink-400">
-                <table class="w-full text-left border-collapse whitespace-nowrap">
+                <div class="data-table-frame" role="region" tabindex="0" aria-label="Tabel data. Geser horizontal untuk melihat kolom lainnya."><table class="data-table w-full text-left border-collapse whitespace-nowrap">
                     <thead>
                         <tr
                             class="h-10 text-xs font-semibold tracking-wider uppercase border-b bg-surface-100 border-border-200 font-heading text-ink-700">
@@ -328,7 +326,7 @@
                                 </td>
                                 <td class="px-4 py-3 font-mono text-[11px] text-ink-700">
                                     <span class="block text-primary-600">Buka: {{ $s->start_time }}</span>
-                                    <span class="block text-ink-400">Tutup:
+                                    <span class="block text-ink-700">Tutup:
                                         {{ $s->end_time ?? 'Sedang Aktif' }}</span>
                                 </td>
                                 <td class="px-4 py-3 font-mono font-medium text-right text-ink-900">
@@ -346,7 +344,7 @@
                                         </span>
                                     @else
                                         <span
-                                            class="inline-flex items-center px-2.5 py-0.5 text-[11px] font-semibold text-ink-400 bg-surface-100 border border-border-200 rounded-full">
+                                            class="inline-flex items-center px-2.5 py-0.5 text-[11px] font-semibold text-ink-700 bg-surface-100 border border-border-200 rounded-full">
                                             Ditutup
                                         </span>
                                     @endif
@@ -358,13 +356,13 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="6" class="py-8 text-xs italic text-center font-body text-ink-400">
+                                <td colspan="6" class="py-8 text-xs italic text-center font-body text-ink-700">
                                     Tidak ada aktivitas shift kasir pada tanggal terpilih.
                                 </td>
                             </tr>
                         @endforelse
                     </tbody>
-                </table>
+                </table></div>
             </div>
         </div>
 

@@ -55,7 +55,16 @@ class GettingStartedController extends Controller
 
     public function import(Request $request)
     {
-        $request->validate(['file' => 'required|file|mimes:csv,txt,xlsx|max:2048']);
+        $request->validate(
+            ['file' => 'required|file|mimes:csv,txt,xlsx|max:2048'],
+            [
+                'required' => ':attribute wajib dipilih.',
+                'file' => ':attribute harus berupa file.',
+                'mimes' => ':attribute harus berformat CSV atau XLSX.',
+                'max.file' => 'Ukuran :attribute maksimal :max kilobyte.',
+            ],
+            ['file' => 'file katalog'],
+        );
         $path = $request->file('file')->getRealPath();
         try {
             $type = IOFactory::identify($path);
@@ -94,7 +103,21 @@ class GettingStartedController extends Controller
                 continue;
             }
             $row = array_combine($header, array_pad($cells, count($header), null));
-            $validator = validator($row, ['name' => 'required|string|max:255', 'category' => 'required|string|max:100', 'price' => 'required|integer|min:0|max:100000000', 'cost' => 'nullable|integer|min:0|max:100000000', 'stock' => 'nullable|integer|min:0|max:1000000', 'manage_stock' => 'required|boolean', 'type' => 'sometimes|required|in:product,service']);
+            $validator = validator(
+                $row,
+                ['name' => 'required|string|max:255', 'category' => 'required|string|max:100', 'price' => 'required|integer|min:0|max:100000000', 'cost' => 'nullable|integer|min:0|max:100000000', 'stock' => 'nullable|integer|min:0|max:1000000', 'manage_stock' => 'required|boolean', 'type' => 'sometimes|required|in:product,service'],
+                [
+                    'required' => ':attribute wajib diisi.',
+                    'integer' => ':attribute harus berupa bilangan bulat.',
+                    'string' => ':attribute harus berupa teks.',
+                    'boolean' => ':attribute harus berupa ya atau tidak.',
+                    'min.numeric' => ':attribute minimal :min.',
+                    'max.numeric' => ':attribute maksimal :max.',
+                    'max.string' => ':attribute maksimal :max karakter.',
+                    'in' => ':attribute yang dipilih tidak tersedia.',
+                ],
+                ['name' => 'nama item', 'category' => 'kategori', 'price' => 'harga jual', 'cost' => 'harga modal', 'stock' => 'stok awal', 'manage_stock' => 'pengaturan stok', 'type' => 'jenis item'],
+            );
             if ($validator->fails()) {
                 throw ValidationException::withMessages(['file' => 'Baris '.($index + 2).': '.$validator->errors()->first()]);
             }

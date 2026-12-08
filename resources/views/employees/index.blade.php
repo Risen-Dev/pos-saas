@@ -1,5 +1,5 @@
 <x-app-layout>
-    @section('title', 'Manajemen Pegawai & Akses')
+    @section('title', 'Manajemen pegawai & akses')
 
     <div class="px-4 py-6 mx-auto md:px-6 lg:px-8 max-w-desktop" x-data="{ showAddModal: false, showDeleteModal: false, deleteUrl: '', employeeName: '' }">
 
@@ -42,7 +42,7 @@
         <x-page-header split>
             <div>
                 <h1 class="font-heading font-bold text-2xl md:text-[28px] text-ink-900 leading-tight">
-                    Manajemen Pegawai & Akses
+                    Manajemen pegawai & akses
                 </h1>
                 <p class="mt-1 text-xs font-body md:text-sm text-ink-700">
                     Kelola akun tim operasional toko, pendaftaran kasir baru, dan kewenangan akses manajer.
@@ -112,7 +112,7 @@
         <!-- Table Container -->
         <div class="mb-6 overflow-hidden border rounded-lg shadow-sm bg-surface-0 border-border-200">
             <div class="w-full overflow-x-auto [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar-track]:bg-surface-100 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-ink-400">
-                <table class="w-full text-left border-collapse whitespace-nowrap">
+                <div class="data-table-frame" role="region" tabindex="0" aria-label="Tabel data. Geser horizontal untuk melihat kolom lainnya."><table class="data-table w-full text-left border-collapse whitespace-nowrap">
                     <thead>
                         <tr
                             class="h-12 text-xs font-semibold tracking-wider uppercase border-b bg-surface-100 border-border-200 font-heading text-ink-700">
@@ -165,7 +165,7 @@
                                 <td class="px-5 py-3 font-mono text-xs text-ink-700">
                                     {{ $emp->created_at->format('d M Y') }}</td>
 
-                                <td class="px-5 py-3 text-center">@if ($emp->id !== auth()->id() && $emp->id !== auth()->user()->tenant->user_id)<form action="{{ route('employees.status', $emp->id) }}" method="POST" class="mb-2">@csrf @method('PATCH')<input type="hidden" name="status" value="{{ $emp->status === 'active' ? 'inactive' : 'active' }}"><button class="min-h-11 px-3 text-xs font-semibold underline">{{ $emp->status === 'active' ? 'Nonaktifkan akses' : 'Aktifkan akses' }}</button></form>@endif
+                                <td class="px-5 py-3 text-center">@if ($emp->id !== auth()->id() && $emp->id !== auth()->user()->tenant->user_id)<form action="{{ route('employees.status', $emp->id) }}" method="POST" class="mb-2">@csrf @method('PATCH')<input type="hidden" name="status" value="{{ $emp->status === 'active' ? 'inactive' : 'active' }}"><button class="app-action-link mx-auto text-xs">{{ $emp->status === 'active' ? 'Nonaktifkan akses' : 'Aktifkan akses' }}</button></form>@endif
                                     @if ($emp->id !== auth()->id())
                                         <button type="button"
                                             @click="showDeleteModal = true; deleteUrl = '{{ route('employees.destroy', $emp->id) }}'; employeeName = '{{ addslashes($emp->name) }}'"
@@ -180,7 +180,7 @@
                             </tr>
                         @endforeach
                     </tbody>
-                </table>
+                </table></div>
             </div>
         </div>
 

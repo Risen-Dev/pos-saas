@@ -1,0 +1,280 @@
+{
+  "date": "2026-12-04T09:31:23.606Z",
+  "targets": [
+    {
+      "route": "/dashboard",
+      "width": 390,
+      "count": 8,
+      "under44": 6,
+      "examples": [
+        {
+          "tag": "BUTTON",
+          "label": "Buka navigasi",
+          "width": 40,
+          "height": 40
+        },
+        {
+          "tag": "INPUT",
+          "label": "",
+          "width": 146,
+          "height": 38
+        },
+        {
+          "tag": "INPUT",
+          "label": "",
+          "width": 146,
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Tampilkan",
+          "width": 102,
+          "height": 36
+        },
+        {
+          "tag": "A",
+          "label": "Hari ini",
+          "width": 79,
+          "height": 36
+        },
+        {
+          "tag": "A",
+          "label": "Lihat pelanggan & bon →",
+          "width": 121,
+          "height": 40
+        }
+      ]
+    },
+    {
+      "route": "/pos",
+      "width": 390,
+      "count": 16,
+      "under44": 1,
+      "examples": [
+        {
+          "tag": "A",
+          "label": "Beranda",
+          "width": 40,
+          "height": 40
+        }
+      ]
+    },
+    {
+      "route": "/products",
+      "width": 390,
+      "count": 8,
+      "under44": 4,
+      "examples": [
+        {
+          "tag": "BUTTON",
+          "label": "Buka navigasi",
+          "width": 40,
+          "height": 40
+        },
+        {
+          "tag": "INPUT",
+          "label": "Nama, SKU, atau barcode",
+          "width": 167,
+          "height": 42
+        },
+        {
+          "tag": "SELECT",
+          "label": "Semua tipe\nBarang\nJasa",
+          "width": 145,
+          "height": 42
+        },
+        {
+          "tag": "SELECT",
+          "label": "Semua status\nAktif\nNonaktif\nStok menipis",
+          "width": 164,
+          "height": 42
+        }
+      ]
+    },
+    {
+      "route": "/reports",
+      "width": 390,
+      "count": 9,
+      "under44": 7,
+      "examples": [
+        {
+          "tag": "BUTTON",
+          "label": "Buka navigasi",
+          "width": 40,
+          "height": 40
+        },
+        {
+          "tag": "INPUT",
+          "label": "Tanggal mulai",
+          "width": 57,
+          "height": 40
+        },
+        {
+          "tag": "INPUT",
+          "label": "Tanggal sampai",
+          "width": 57,
+          "height": 40
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Filter",
+          "width": 80,
+          "height": 40
+        },
+        {
+          "tag": "A",
+          "label": "Laci Unduhan",
+          "width": 121,
+          "height": 40
+        },
+        {
+          "tag": "A",
+          "label": "Export Excel",
+          "width": 122,
+          "height": 40
+        },
+        {
+          "tag": "A",
+          "label": "Lihat pelanggan & bon →",
+          "width": 129,
+          "height": 40
+        }
+      ]
+    },
+    {
+      "route": "/orders",
+      "width": 390,
+      "count": 3,
+      "under44": 1,
+      "examples": [
+        {
+          "tag": "BUTTON",
+          "label": "Buka navigasi",
+          "width": 40,
+          "height": 40
+        }
+      ]
+    },
+    {
+      "route": "/products/create",
+      "width": 390,
+      "count": 10,
+      "under44": 9,
+      "examples": [
+        {
+          "tag": "BUTTON",
+          "label": "Buka navigasi",
+          "width": 40,
+          "height": 40
+        },
+        {
+          "tag": "A",
+          "label": "← Kembali ke produk & layanan",
+          "width": 211,
+          "height": 20
+        },
+        {
+          "tag": "INPUT",
+          "label": "",
+          "width": 300,
+          "height": 42
+        },
+        {
+          "tag": "INPUT",
+          "label": "",
+          "width": 300,
+          "height": 42
+        },
+        {
+          "tag": "SELECT",
+          "label": "Umum\nBarang QA\nJasa QA\nSembako QA",
+          "width": 300,
+          "height": 42
+        },
+        {
+          "tag": "INPUT",
+          "label": "",
+          "width": 16,
+          "height": 16
+        },
+        {
+          "tag": "SELECT",
+          "label": "Barang\nLayanan jasa",
+          "width": 300,
+          "height": 42
+        },
+        {
+          "tag": "INPUT",
+          "label": "",
+          "width": 16,
+          "height": 16
+        },
+        {
+          "tag": "INPUT",
+          "label": "",
+          "width": 300,
+          "height": 42
+        }
+      ]
+    }
+  ],
+  "focus": {},
+  "sidebar": {
+    "before": 260,
+    "after": 73,
+    "visibleLabels": [
+      {
+        "text": "",
+        "title": "Ringkasan",
+        "aria": null
+      },
+      {
+        "text": "",
+        "title": "Riwayat transaksi",
+        "aria": null
+      },
+      {
+        "text": "",
+        "title": "Pelanggan & bon",
+        "aria": null
+      },
+      {
+        "text": "",
+        "title": "Promo",
+        "aria": null
+      },
+      {
+        "text": "",
+        "title": "Shift kasir",
+        "aria": null
+      },
+      {
+        "text": "",
+        "title": "Verifikasi pembayaran",
+        "aria": null
+      },
+      {
+        "text": "",
+        "title": "Pengerjaan jasa",
+        "aria": null
+      },
+      {
+        "text": "",
+        "title": "Kas & pengeluaran",
+        "aria": null
+      }
+    ]
+  },
+  "pos": {
+    "f6": {
+      "label": "Pesanan tersimpan",
+      "visible": true
+    },
+    "focusInsideDialog": true,
+    "afterEscapeDialogVisible": false,
+    "f8": {
+      "label": "Riwayat transaksi",
+      "visible": true
+    }
+  }
+}

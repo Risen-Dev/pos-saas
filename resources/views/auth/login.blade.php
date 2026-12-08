@@ -4,7 +4,7 @@
         description="Mulai dari transaksi hingga laporan, semua terhubung dalam satu workspace.">
         <div x-data="{ showPassword: false, submitting: false, capsLock: false }" @keydown.window="capsLock = $event.getModifierState('CapsLock')">
             <p class="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary-600">SELAMAT DATANG KEMBALI</p>
-            <h1 class="text-4xl font-semibold tracking-[-0.055em] text-ink-900">Masuk ke akun Anda.</h1>
+            <h1 class="font-heading text-4xl font-semibold tracking-[-0.055em] text-ink-900">Masuk ke akun Anda.</h1>
             <p class="mt-3 mb-8 text-sm leading-6 text-ink-700">Lanjutkan pekerjaan Anda di GrowPOS.</p>
             @if (request('expired'))
                 <p role="alert" class="p-3 mb-5 text-sm border rounded-xl border-amber-200 bg-amber-50 text-amber-800">
@@ -38,7 +38,7 @@
                             class="text-sm font-medium text-ink-900">Kata sandi</label>
                         @if (Route::has('password.request'))
                             <a href="{{ route('password.request') }}"
-                                class="text-xs font-semibold text-primary-600 hover:underline">Lupa kata sandi?</a>
+                                class="text-xs font-semibold text-primary-600 app-inline-link">Lupa kata sandi?</a>
                         @endif
                     </div>
                     <div class="relative"><input id="password" name="password"
@@ -53,13 +53,14 @@
                         type="checkbox" name="remember"
                         class="rounded border-border-200 text-primary-600 focus:ring-primary-600">Ingat saya di
                     perangkat ini</label>
-                <button type="submit" :disabled="submitting"
-                    class="flex w-full items-center justify-center rounded-xl bg-primary-600 px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-primary-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 disabled:opacity-60"><span
+                <button type="submit" :aria-disabled="submitting.toString()"
+                    :class="submitting ? 'cursor-wait opacity-60' : ''"
+                    class="flex w-full items-center justify-center rounded-xl bg-primary-600 px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-primary-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"><span
                         x-text="submitting ? 'Sedang masuk...' : 'Masuk ke GrowPOS'"></span><span class="ml-2"
                         aria-hidden="true">→</span></button>
             </form>
             <p class="mt-8 text-sm text-center text-ink-700">Belum punya akun? <a href="{{ route('register') }}"
-                    class="font-semibold text-primary-600 hover:underline">Daftar gratis</a></p>
+                    class="font-semibold text-primary-600 app-inline-link">Daftar gratis</a></p>
         </div>
     </x-auth.shell>
 </x-guest-layout>

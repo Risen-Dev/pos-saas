@@ -50,7 +50,9 @@ npm run build
 
 Cadangkan database, uji migrasi di staging, lalu jalankan `php artisan migrate --force` dan build aset pada proses rilis yang biasa digunakan. Ada tiga migrasi baru bertanggal 11–12 September. Migrasi belum dijalankan pada database usaha. Jangan jalankan `migrate:fresh` untuk data usaha.
 
-`CafePreviewSeeder` hanya menerima lingkungan local/testing dan database SQLite dengan nama mengandung `growpos-preview`. Ia memerlukan variabel `GROWPOS_DEMO_PASSWORD`, membuat data sintetis untuk `preview@growpos.test`, dan tidak dipanggil seeder utama. Gunakan hanya database pratinjau kosong; jangan menjalankannya sebagai seed bisnis.
+`CafePreviewSeeder` hanya menerima lingkungan local/testing dan database SQLite dengan nama mengandung `growpos-preview`. Ia memerlukan variabel `GROWPOS_DEMO_PASSWORD`, membuat data sintetis untuk `preview@growpos.test`, dan tidak dipanggil seeder utama. Data kategori, produk, dan transaksi diikat ke tenant pratinjau; seeder ini tidak mengandalkan ID produk berurutan.
+
+`SubscriptionTestSeeder` hanya menerima lingkungan local/testing dan memerlukan `GROWPOS_SUBSCRIPTION_TEST_PASSWORD`. Seeder ini idempotent dan membuat tenant terpisah untuk paket Starter, Growth, dan Scale. Masa aktif Starter tidak memiliki tanggal berakhir.
 
 ## Batas kemampuan yang perlu diketahui
 

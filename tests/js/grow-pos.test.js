@@ -3,6 +3,9 @@ import assert from "node:assert/strict";
 import growPos from "../../resources/js/grow-pos.js";
 
 function terminal() {
+    globalThis.window = {
+        growposToast: () => {},
+    };
     Object.defineProperty(globalThis, "navigator", {
         value: { onLine: true },
         configurable: true,

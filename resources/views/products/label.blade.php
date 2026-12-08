@@ -8,7 +8,10 @@
         * { box-sizing: border-box; }
         body { margin: 0; font-family: Arial, sans-serif; color: #111; background: #f3f4f6; }
         .toolbar { display: flex; justify-content: center; gap: 8px; padding: 16px; }
-        button { border: 0; border-radius: 6px; background: #18372d; color: white; padding: 10px 16px; font-weight: 700; cursor: pointer; }
+        button { min-height: 42px; border: 1px solid #d7e2d9; border-radius: 8px; background: #18372d; color: white; padding: 10px 16px; font-weight: 700; cursor: pointer; transition: background-color 150ms ease, transform 150ms ease, box-shadow 150ms ease; }
+        button:hover { background: #12523d; transform: translateY(-1px); box-shadow: 0 3px 10px #18372d22; }
+        button:focus-visible { outline: 3px solid #f0932b; outline-offset: 2px; }
+        @media (prefers-reduced-motion: reduce) { button { transition-duration: 0.01ms; } button:hover { transform: none; } }
         .sheet { display: grid; place-items: center; min-height: calc(100vh - 72px); padding: 24px; }
         .label { width: 60mm; min-height: 35mm; padding: 4mm; background: white; display: flex; flex-direction: column; justify-content: center; text-align: center; }
         .name { font-size: 11pt; font-weight: 700; line-height: 1.2; margin-bottom: 2mm; }

@@ -1,0 +1,775 @@
+[
+  {
+    "role": "owner",
+    "route": "/orders/9",
+    "width": 1440,
+    "status": 200,
+    "finalUrl": "http://127.0.0.1:8088/orders/9",
+    "screenshot": "screenshots/owner-orders-9-1440.png",
+    "title": "GrowPOS - Detail Struk Transaksi",
+    "h1": [],
+    "overflowX": 0,
+    "mainScrollWidth": 1180,
+    "mainClientWidth": 1180,
+    "links": [
+      {
+        "text": "Lewati ke konten utama",
+        "href": "#page-content"
+      },
+      {
+        "text": "Kembali ke Riwayat Transaksi",
+        "href": "http://127.0.0.1:8088/orders"
+      },
+      {
+        "text": "Cetak 58 mm",
+        "href": "http://127.0.0.1:8088/orders/9/print?paper=58"
+      },
+      {
+        "text": "Cetak 80 mm",
+        "href": "http://127.0.0.1:8088/orders/9/print?paper=80"
+      },
+      {
+        "text": "Kirim Struk Digital ke WhatsApp",
+        "href": "https://wa.me/?text=Terima%20kasih%20sudah%20berbelanja%20di%20Toko+Maju+Jaya+QA!%20Berikut%20rincian%20struk%20Anda:%20http%3A%2F%2F127.0.0.1%3A8088%2Forders%2F9"
+      }
+    ]
+  },
+  {
+    "role": "owner",
+    "route": "/orders/9",
+    "width": 390,
+    "status": 200,
+    "finalUrl": "http://127.0.0.1:8088/orders/9",
+    "screenshot": "screenshots/owner-orders-9-390.png",
+    "title": "GrowPOS - Detail Struk Transaksi",
+    "h1": [],
+    "overflowX": 0,
+    "mainScrollWidth": 390,
+    "mainClientWidth": 390,
+    "links": [
+      {
+        "text": "Lewati ke konten utama",
+        "href": "#page-content"
+      },
+      {
+        "text": "Kembali ke Riwayat Transaksi",
+        "href": "http://127.0.0.1:8088/orders"
+      },
+      {
+        "text": "Cetak 58 mm",
+        "href": "http://127.0.0.1:8088/orders/9/print?paper=58"
+      },
+      {
+        "text": "Cetak 80 mm",
+        "href": "http://127.0.0.1:8088/orders/9/print?paper=80"
+      },
+      {
+        "text": "Kirim Struk Digital ke WhatsApp",
+        "href": "https://wa.me/?text=Terima%20kasih%20sudah%20berbelanja%20di%20Toko+Maju+Jaya+QA!%20Berikut%20rincian%20struk%20Anda:%20http%3A%2F%2F127.0.0.1%3A8088%2Forders%2F9"
+      }
+    ]
+  },
+  {
+    "role": "owner",
+    "route": "/orders/9/print",
+    "width": 1440,
+    "status": 200,
+    "finalUrl": "http://127.0.0.1:8088/orders/9/print",
+    "screenshot": "screenshots/owner-orders-9-print-1440.png",
+    "title": "Struk - INV-d11e83b9-1904-42f1-bf8b-486052b8c28a",
+    "h1": [],
+    "overflowX": 0,
+    "links": []
+  },
+  {
+    "role": "owner",
+    "route": "/products/3/edit",
+    "width": 1440,
+    "status": 200,
+    "finalUrl": "http://127.0.0.1:8088/products/3/edit",
+    "screenshot": "screenshots/owner-products-3-edit-1440.png",
+    "title": "GrowPOS - Edit Produk",
+    "h1": [
+      "Edit Produk"
+    ],
+    "overflowX": 0,
+    "mainScrollWidth": 1180,
+    "mainClientWidth": 1180,
+    "links": [
+      {
+        "text": "Lewati ke konten utama",
+        "href": "#page-content"
+      },
+      {
+        "text": "Kembali ke Inventaris Produk",
+        "href": "http://127.0.0.1:8088/products"
+      },
+      {
+        "text": "Ubah stok melalui inventori",
+        "href": "http://127.0.0.1:8088/inventory"
+      },
+      {
+        "text": "Batal",
+        "href": "http://127.0.0.1:8088/products"
+      }
+    ]
+  },
+  {
+    "role": "owner",
+    "route": "/products/3/label",
+    "width": 1440,
+    "status": 200,
+    "finalUrl": "http://127.0.0.1:8088/products/3/label",
+    "screenshot": "screenshots/owner-products-3-label-1440.png",
+    "title": "Label Kopi Sachet QA",
+    "h1": [],
+    "overflowX": 0,
+    "mainScrollWidth": 1440,
+    "mainClientWidth": 1440,
+    "links": []
+  },
+  {
+    "role": "owner",
+    "route": "/stocktakes/2",
+    "width": 1440,
+    "status": 200,
+    "finalUrl": "http://127.0.0.1:8088/stocktakes/2",
+    "screenshot": "screenshots/owner-stocktakes-2-1440.png",
+    "title": "GrowPOS - SaaS POS UMKM",
+    "h1": [
+      "SO-20260925-141843"
+    ],
+    "overflowX": 0,
+    "mainScrollWidth": 1180,
+    "mainClientWidth": 1180,
+    "links": [
+      {
+        "text": "Lewati ke konten utama",
+        "href": "#page-content"
+      },
+      {
+        "text": "Daftar opname / mulai sesi baru",
+        "href": "http://127.0.0.1:8088/stocktakes"
+      }
+    ]
+  },
+  {
+    "role": "owner",
+    "route": "/tenants/1/edit",
+    "width": 1440,
+    "status": 200,
+    "finalUrl": "http://127.0.0.1:8088/tenants/1/edit",
+    "screenshot": "screenshots/owner-tenants-1-edit-1440.png",
+    "title": "GrowPOS - Edit bisnis",
+    "h1": [
+      "Edit profil bisnis"
+    ],
+    "overflowX": 0,
+    "mainScrollWidth": 1180,
+    "mainClientWidth": 1180,
+    "links": [
+      {
+        "text": "Lewati ke konten utama",
+        "href": "#page-content"
+      },
+      {
+        "text": "Kembali ke bisnis yang saya kelola",
+        "href": "http://127.0.0.1:8088/tenants"
+      }
+    ]
+  },
+  {
+    "role": "owner",
+    "route": "/customers/1",
+    "width": 1440,
+    "status": 200,
+    "finalUrl": "http://127.0.0.1:8088/customers/1",
+    "screenshot": "screenshots/owner-customers-1-1440.png",
+    "title": "GrowPOS - Detail Pelanggan",
+    "h1": [
+      "Customer Testing QA"
+    ],
+    "overflowX": 0,
+    "mainScrollWidth": 1180,
+    "mainClientWidth": 1180,
+    "links": [
+      {
+        "text": "Lewati ke konten utama",
+        "href": "#page-content"
+      },
+      {
+        "text": "Kembali ke pelanggan",
+        "href": "http://127.0.0.1:8088/customers"
+      },
+      {
+        "text": "Bagikan lewat WhatsApp",
+        "href": "https://wa.me/6281299999999?text=Kartu%20member%20Toko%20Maju%20Jaya%20QA%20untuk%20Customer%20Testing%20QA%3A%20http%3A%2F%2F127.0.0.1%3A8088%2Floyalty%2Fcard%2FTjzQFQLHwRACOAkjwo654irpOjxXVNg4uHjNDQprhensi8QPL50bZH9PJsbyX6XK"
+      },
+      {
+        "text": "Lihat kartu",
+        "href": "http://127.0.0.1:8088/loyalty/card/TjzQFQLHwRACOAkjwo654irpOjxXVNg4uHjNDQprhensi8QPL50bZH9PJsbyX6XK"
+      }
+    ]
+  },
+  {
+    "role": "owner",
+    "route": "/discounts/create",
+    "width": 1440,
+    "status": 200,
+    "finalUrl": "http://127.0.0.1:8088/discounts/create",
+    "screenshot": "screenshots/owner-discounts-create-1440.png",
+    "title": "GrowPOS - Buat Promo Diskon Baru",
+    "h1": [
+      "Buat Event Diskon Baru"
+    ],
+    "overflowX": 0,
+    "mainScrollWidth": 1180,
+    "mainClientWidth": 1180,
+    "links": [
+      {
+        "text": "Lewati ke konten utama",
+        "href": "#page-content"
+      },
+      {
+        "text": "Kembali ke Manajemen Diskon",
+        "href": "http://127.0.0.1:8088/discounts"
+      },
+      {
+        "text": "Batal",
+        "href": "http://127.0.0.1:8088/discounts"
+      }
+    ]
+  },
+  {
+    "role": "owner",
+    "route": "/discounts/create",
+    "width": 390,
+    "status": 200,
+    "finalUrl": "http://127.0.0.1:8088/discounts/create",
+    "screenshot": "screenshots/owner-discounts-create-390.png",
+    "title": "GrowPOS - Buat Promo Diskon Baru",
+    "h1": [
+      "Buat Event Diskon Baru"
+    ],
+    "overflowX": 0,
+    "mainScrollWidth": 390,
+    "mainClientWidth": 390,
+    "links": [
+      {
+        "text": "Lewati ke konten utama",
+        "href": "#page-content"
+      },
+      {
+        "text": "Kembali ke Manajemen Diskon",
+        "href": "http://127.0.0.1:8088/discounts"
+      },
+      {
+        "text": "Batal",
+        "href": "http://127.0.0.1:8088/discounts"
+      }
+    ]
+  },
+  {
+    "role": "owner",
+    "route": "/pos",
+    "width": 320,
+    "status": 200,
+    "finalUrl": "http://127.0.0.1:8088/pos",
+    "screenshot": "screenshots/owner-pos-320.png",
+    "title": "Kasir · Toko Maju Jaya QA — GrowPOS",
+    "h1": [
+      "Ada pesanan apa?"
+    ],
+    "overflowX": 0,
+    "mainScrollWidth": 320,
+    "mainClientWidth": 320,
+    "links": []
+  },
+  {
+    "role": "owner",
+    "route": "/pos",
+    "width": 768,
+    "status": 200,
+    "finalUrl": "http://127.0.0.1:8088/pos",
+    "screenshot": "screenshots/owner-pos-768.png",
+    "title": "Kasir · Toko Maju Jaya QA — GrowPOS",
+    "h1": [
+      "Ada pesanan apa?"
+    ],
+    "overflowX": 0,
+    "mainScrollWidth": 768,
+    "mainClientWidth": 768,
+    "links": []
+  },
+  {
+    "role": "owner",
+    "route": "/dashboard",
+    "width": 320,
+    "status": 200,
+    "finalUrl": "http://127.0.0.1:8088/dashboard",
+    "screenshot": "screenshots/owner-dashboard-320.png",
+    "title": "GrowPOS - Ringkasan Usaha",
+    "h1": [
+      "Bagaimana usahamu hari ini?"
+    ],
+    "overflowX": 0,
+    "mainScrollWidth": 320,
+    "mainClientWidth": 320,
+    "links": [
+      {
+        "text": "Lewati ke konten utama",
+        "href": "#page-content"
+      },
+      {
+        "text": "Hari ini",
+        "href": "http://127.0.0.1:8088/dashboard"
+      },
+      {
+        "text": "Lihat pelanggan & bon →",
+        "href": "http://127.0.0.1:8088/customers"
+      },
+      {
+        "text": "Periksa Buku Kas",
+        "href": "http://127.0.0.1:8088/cash"
+      },
+      {
+        "text": "0 shift perlu diperiksa",
+        "href": "http://127.0.0.1:8088/shifts"
+      },
+      {
+        "text": "Buka kasir",
+        "href": "http://127.0.0.1:8088/pos"
+      },
+      {
+        "text": "Semua Nota",
+        "href": "http://127.0.0.1:8088/orders"
+      },
+      {
+        "text": "Mulai transaksi",
+        "href": "http://127.0.0.1:8088/pos"
+      },
+      {
+        "text": "Buka kasir",
+        "href": "http://127.0.0.1:8088/pos"
+      },
+      {
+        "text": "Lihat Dompet Toko",
+        "href": "http://127.0.0.1:8088/finance"
+      }
+    ]
+  },
+  {
+    "role": "owner",
+    "route": "/dashboard",
+    "width": 768,
+    "status": 200,
+    "finalUrl": "http://127.0.0.1:8088/dashboard",
+    "screenshot": "screenshots/owner-dashboard-768.png",
+    "title": "GrowPOS - Ringkasan Usaha",
+    "h1": [
+      "Bagaimana usahamu hari ini?"
+    ],
+    "overflowX": 0,
+    "mainScrollWidth": 768,
+    "mainClientWidth": 768,
+    "links": [
+      {
+        "text": "Lewati ke konten utama",
+        "href": "#page-content"
+      },
+      {
+        "text": "Hari ini",
+        "href": "http://127.0.0.1:8088/dashboard"
+      },
+      {
+        "text": "Lihat pelanggan & bon →",
+        "href": "http://127.0.0.1:8088/customers"
+      },
+      {
+        "text": "Periksa Buku Kas",
+        "href": "http://127.0.0.1:8088/cash"
+      },
+      {
+        "text": "0 shift perlu diperiksa",
+        "href": "http://127.0.0.1:8088/shifts"
+      },
+      {
+        "text": "Buka kasir",
+        "href": "http://127.0.0.1:8088/pos"
+      },
+      {
+        "text": "Semua Nota",
+        "href": "http://127.0.0.1:8088/orders"
+      },
+      {
+        "text": "Mulai transaksi",
+        "href": "http://127.0.0.1:8088/pos"
+      },
+      {
+        "text": "Buka kasir",
+        "href": "http://127.0.0.1:8088/pos"
+      },
+      {
+        "text": "Lihat Dompet Toko",
+        "href": "http://127.0.0.1:8088/finance"
+      }
+    ]
+  },
+  {
+    "role": "owner",
+    "route": "/products",
+    "width": 320,
+    "status": 200,
+    "finalUrl": "http://127.0.0.1:8088/products",
+    "screenshot": "screenshots/owner-products-320.png",
+    "title": "GrowPOS - Inventaris Produk",
+    "h1": [
+      "Daftar Produk & Stok"
+    ],
+    "overflowX": 0,
+    "mainScrollWidth": 320,
+    "mainClientWidth": 320,
+    "links": [
+      {
+        "text": "Lewati ke konten utama",
+        "href": "#page-content"
+      },
+      {
+        "text": "Tambah Produk Baru",
+        "href": "http://127.0.0.1:8088/products/create"
+      },
+      {
+        "text": "Reset",
+        "href": "http://127.0.0.1:8088/products"
+      },
+      {
+        "text": "",
+        "href": "http://127.0.0.1:8088/products/4/edit"
+      },
+      {
+        "text": "",
+        "href": "http://127.0.0.1:8088/products/3/label"
+      },
+      {
+        "text": "",
+        "href": "http://127.0.0.1:8088/products/3/edit"
+      },
+      {
+        "text": "",
+        "href": "http://127.0.0.1:8088/products/2/label"
+      },
+      {
+        "text": "",
+        "href": "http://127.0.0.1:8088/products/2/edit"
+      },
+      {
+        "text": "",
+        "href": "http://127.0.0.1:8088/products/1/label"
+      },
+      {
+        "text": "",
+        "href": "http://127.0.0.1:8088/products/1/edit"
+      }
+    ]
+  },
+  {
+    "role": "owner",
+    "route": "/products",
+    "width": 768,
+    "status": 200,
+    "finalUrl": "http://127.0.0.1:8088/products",
+    "screenshot": "screenshots/owner-products-768.png",
+    "title": "GrowPOS - Inventaris Produk",
+    "h1": [
+      "Daftar Produk & Stok"
+    ],
+    "overflowX": 0,
+    "mainScrollWidth": 768,
+    "mainClientWidth": 768,
+    "links": [
+      {
+        "text": "Lewati ke konten utama",
+        "href": "#page-content"
+      },
+      {
+        "text": "Tambah Produk Baru",
+        "href": "http://127.0.0.1:8088/products/create"
+      },
+      {
+        "text": "Reset",
+        "href": "http://127.0.0.1:8088/products"
+      },
+      {
+        "text": "",
+        "href": "http://127.0.0.1:8088/products/4/edit"
+      },
+      {
+        "text": "",
+        "href": "http://127.0.0.1:8088/products/3/label"
+      },
+      {
+        "text": "",
+        "href": "http://127.0.0.1:8088/products/3/edit"
+      },
+      {
+        "text": "",
+        "href": "http://127.0.0.1:8088/products/2/label"
+      },
+      {
+        "text": "",
+        "href": "http://127.0.0.1:8088/products/2/edit"
+      },
+      {
+        "text": "",
+        "href": "http://127.0.0.1:8088/products/1/label"
+      },
+      {
+        "text": "",
+        "href": "http://127.0.0.1:8088/products/1/edit"
+      }
+    ]
+  },
+  {
+    "role": "owner",
+    "route": "/reports",
+    "width": 320,
+    "status": 200,
+    "finalUrl": "http://127.0.0.1:8088/reports",
+    "screenshot": "screenshots/owner-reports-320.png",
+    "title": "GrowPOS - Laporan Operasional Toko",
+    "h1": [
+      "Laporan Operasional"
+    ],
+    "overflowX": 0,
+    "mainScrollWidth": 320,
+    "mainClientWidth": 320,
+    "links": [
+      {
+        "text": "Lewati ke konten utama",
+        "href": "#page-content"
+      },
+      {
+        "text": "Laci Unduhan",
+        "href": "http://127.0.0.1:8088/reports/exports"
+      },
+      {
+        "text": "Export Excel",
+        "href": "http://127.0.0.1:8088/reports/export-excel?start_date=2026-12-01&end_date=2026-12-31"
+      },
+      {
+        "text": "Lihat pelanggan & bon →",
+        "href": "http://127.0.0.1:8088/customers"
+      },
+      {
+        "text": "Periksa Buku Kas",
+        "href": "http://127.0.0.1:8088/cash"
+      }
+    ]
+  },
+  {
+    "role": "owner",
+    "route": "/reports",
+    "width": 768,
+    "status": 200,
+    "finalUrl": "http://127.0.0.1:8088/reports",
+    "screenshot": "screenshots/owner-reports-768.png",
+    "title": "GrowPOS - Laporan Operasional Toko",
+    "h1": [
+      "Laporan Operasional"
+    ],
+    "overflowX": 0,
+    "mainScrollWidth": 768,
+    "mainClientWidth": 768,
+    "links": [
+      {
+        "text": "Lewati ke konten utama",
+        "href": "#page-content"
+      },
+      {
+        "text": "Laci Unduhan",
+        "href": "http://127.0.0.1:8088/reports/exports"
+      },
+      {
+        "text": "Export Excel",
+        "href": "http://127.0.0.1:8088/reports/export-excel?start_date=2026-12-01&end_date=2026-12-31"
+      },
+      {
+        "text": "Lihat pelanggan & bon →",
+        "href": "http://127.0.0.1:8088/customers"
+      },
+      {
+        "text": "Periksa Buku Kas",
+        "href": "http://127.0.0.1:8088/cash"
+      }
+    ]
+  },
+  {
+    "role": "guest",
+    "route": "/login",
+    "width": 1440,
+    "status": 200,
+    "finalUrl": "http://127.0.0.1:8088/login",
+    "screenshot": "screenshots/guest-login-1440.png",
+    "title": "GrowPOS - Masuk ke GrowPOS",
+    "h1": [
+      "Masuk ke akun Anda."
+    ],
+    "overflowX": 0,
+    "mainScrollWidth": 758,
+    "mainClientWidth": 758,
+    "links": [
+      {
+        "text": "GrowPOS.",
+        "href": "http://127.0.0.1:8088"
+      },
+      {
+        "text": "Lanjutkan dengan Google",
+        "href": "http://127.0.0.1:8088/auth/google"
+      },
+      {
+        "text": "Lupa kata sandi?",
+        "href": "http://127.0.0.1:8088/forgot-password"
+      },
+      {
+        "text": "Daftar gratis",
+        "href": "http://127.0.0.1:8088/register"
+      }
+    ]
+  },
+  {
+    "role": "guest",
+    "route": "/login",
+    "width": 390,
+    "status": 200,
+    "finalUrl": "http://127.0.0.1:8088/login",
+    "screenshot": "screenshots/guest-login-390.png",
+    "title": "GrowPOS - Masuk ke GrowPOS",
+    "h1": [
+      "Masuk ke akun Anda."
+    ],
+    "overflowX": 0,
+    "mainScrollWidth": 390,
+    "mainClientWidth": 390,
+    "links": [
+      {
+        "text": "GrowPOS.",
+        "href": "http://127.0.0.1:8088"
+      },
+      {
+        "text": "Lanjutkan dengan Google",
+        "href": "http://127.0.0.1:8088/auth/google"
+      },
+      {
+        "text": "Lupa kata sandi?",
+        "href": "http://127.0.0.1:8088/forgot-password"
+      },
+      {
+        "text": "Daftar gratis",
+        "href": "http://127.0.0.1:8088/register"
+      }
+    ]
+  },
+  {
+    "role": "guest",
+    "route": "/register",
+    "width": 390,
+    "status": 200,
+    "finalUrl": "http://127.0.0.1:8088/register",
+    "screenshot": "screenshots/guest-register-390.png",
+    "title": "GrowPOS - Buat Akun GrowPOS",
+    "h1": [
+      "Buat akun baru."
+    ],
+    "overflowX": 0,
+    "mainScrollWidth": 390,
+    "mainClientWidth": 390,
+    "links": [
+      {
+        "text": "GrowPOS.",
+        "href": "http://127.0.0.1:8088"
+      },
+      {
+        "text": "Daftar dengan Google",
+        "href": "http://127.0.0.1:8088/auth/google"
+      },
+      {
+        "text": "Masuk",
+        "href": "http://127.0.0.1:8088/login"
+      }
+    ]
+  },
+  {
+    "role": "guest",
+    "route": "/forgot-password",
+    "width": 390,
+    "status": 200,
+    "finalUrl": "http://127.0.0.1:8088/forgot-password",
+    "screenshot": "screenshots/guest-forgot-password-390.png",
+    "title": "GrowPOS - Lupa Kata Sandi",
+    "h1": [
+      "Lupa kata sandi?"
+    ],
+    "overflowX": 0,
+    "mainScrollWidth": 390,
+    "mainClientWidth": 390,
+    "links": [
+      {
+        "text": "GrowPOS.",
+        "href": "http://127.0.0.1:8088"
+      },
+      {
+        "text": "← Kembali ke masuk",
+        "href": "http://127.0.0.1:8088/login"
+      }
+    ]
+  },
+  {
+    "role": "guest",
+    "route": "/",
+    "width": 390,
+    "status": 200,
+    "finalUrl": "http://127.0.0.1:8088/",
+    "screenshot": "screenshots/guest-landing-390.png",
+    "title": "GrowPOS — Kasir simpel untuk usaha yang terus tumbuh",
+    "h1": [
+      "Bisnis jalan.\nPikiran tenang."
+    ],
+    "overflowX": 0,
+    "mainScrollWidth": 390,
+    "mainClientWidth": 390,
+    "links": [
+      {
+        "text": "Mulai Sekarang\n↗",
+        "href": "http://127.0.0.1:8088/register"
+      },
+      {
+        "text": "Lihat demo\n▶",
+        "href": "#pengalaman"
+      },
+      {
+        "text": "Jelajahi Fitur",
+        "href": "#fitur"
+      },
+      {
+        "text": "Coba GrowPOS\n↗",
+        "href": "http://127.0.0.1:8088/register"
+      },
+      {
+        "text": "Mulai Sekarang ↗",
+        "href": "http://127.0.0.1:8088/register"
+      },
+      {
+        "text": "Mulai Sekarang ↗",
+        "href": "http://127.0.0.1:8088/register"
+      },
+      {
+        "text": "Mulai Sekarang ↗",
+        "href": "http://127.0.0.1:8088/register"
+      },
+      {
+        "text": "Buat Akun GrowPOS\n↗",
+        "href": "http://127.0.0.1:8088/register"
+      }
+    ]
+  }
+]

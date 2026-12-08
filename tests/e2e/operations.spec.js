@@ -13,6 +13,7 @@ async function signIn(page, email = "qa.owner@growpos.test") {
     await page
         .getByRole("button", { name: "Masuk ke GrowPOS", exact: true })
         .click();
+    await expect(page).not.toHaveURL(/\/login$/);
 }
 
 test("catalog search, pagination and customer detail stay usable", async ({
@@ -42,6 +43,140 @@ test("catalog search, pagination and customer detail stay usable", async ({
     ).toBeVisible();
 });
 
+test("catalog required errors are localized, linked to fields, and focused", async ({
+    page,
+}) => {
+    await signIn(page);
+    await page.goto("/products/create");
+    await page
+        .getByRole("button", { name: "Simpan katalog", exact: true })
+        .click();
+
+    await expect(page.locator("#form-error-summary")).toBeVisible();
+    await expect(
+        page.getByText("nama katalog wajib diisi.", { exact: true }).first(),
+    ).toBeVisible();
+    const name = page.locator("#product-name");
+    await expect(name).toHaveAttribute("aria-invalid", "true");
+    await expect(name).toBeFocused();
+    const describedBy = await name.getAttribute("aria-describedby");
+    await expect(page.locator("#" + describedBy)).toHaveText(
+        "nama katalog wajib diisi.",
+    );
+    await expect(page.locator('form[action$="/products"]')).toHaveJSProperty(
+        "noValidate",
+        true,
+    );
+});
+
+test("single-select arrows stay visible and clear of text across application pages", async ({
+    page,
+}) => {
+    await signIn(page);
+    for (const path of [
+        "/pos",
+        "/products",
+        "/products/create",
+        "/inventory",
+        "/materials",
+        "/purchases/create",
+        "/employees",
+        "/settings",
+        "/billing",
+        "/tenants/create",
+        "/discounts/create",
+    ]) {
+        await page.goto(path);
+        const selects = page.locator(
+            'select:not([multiple]):not([size]), select[size="1"]',
+        );
+        const count = await selects.count();
+        for (let index = 0; index < count; index += 1) {
+            const style = await selects.nth(index).evaluate((element) => {
+                const computed = getComputedStyle(element);
+                return {
+                    appearance: computed.appearance,
+                    backgroundImage: computed.backgroundImage,
+                    paddingRight: parseFloat(computed.paddingRight),
+                };
+            });
+            expect(style.appearance, `${path} select ${index}`).toBe("none");
+            expect(style.backgroundImage, `${path} select ${index}`).not.toBe(
+                "none",
+            );
+            expect(
+                style.paddingRight,
+                `${path} select ${index}`,
+            ).toBeGreaterThanOrEqual(40);
+        }
+    }
+});
+
+test("manual modals animate on open and close unless reduced motion is requested", async ({
+    page,
+}) => {
+    await signIn(page);
+    await page.goto("/customers");
+    const modal = page.locator("#addCustomerModal");
+
+    await page.evaluate(() => window.openGrowposDialog("addCustomerModal"));
+    await expect(modal).toBeVisible();
+    await expect
+        .poll(() => modal.evaluate((element) => element.getAnimations().length))
+        .toBeGreaterThan(0);
+
+    await page.evaluate(() => window.closeGrowposDialog("addCustomerModal"));
+    expect(
+        await modal.evaluate((element) => element.classList.contains("hidden")),
+    ).toBe(false);
+    await expect(modal).toBeHidden();
+
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.evaluate(() => window.openGrowposDialog("addCustomerModal"));
+    await expect(modal).toBeVisible();
+    expect(
+        await modal.evaluate((element) => element.getAnimations().length),
+    ).toBe(0);
+    await page.evaluate(() => window.closeGrowposDialog("addCustomerModal"));
+    await expect(modal).toBeHidden();
+});
+
+test("returning from kitchen restores every POS catalog card", async ({
+    page,
+}) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await signIn(page);
+    await page.goto("/pos");
+
+    const catalogCards = page.locator("main article");
+    await expect(catalogCards.first()).toBeVisible();
+    const cardCount = await catalogCards.count();
+    expect(cardCount).toBeGreaterThan(0);
+
+    await page.evaluate(() => {
+        const link = document.createElement("a");
+        link.href = "/kitchen";
+        link.dataset.turboFrame = "app-content";
+        link.textContent = "Dapur";
+        document.body.append(link);
+        link.click();
+        link.remove();
+    });
+    await expect(page).toHaveURL(/\/kitchen/);
+    await page.goBack();
+    await expect(page).toHaveURL(/\/pos/);
+    await expect(catalogCards).toHaveCount(cardCount);
+    await expect
+        .poll(() =>
+            catalogCards.evaluateAll(
+                (cards) =>
+                    cards.filter((card) => card.textContent?.includes("Rp"))
+                        .length,
+            ),
+        )
+        .toBe(cardCount);
+});
+
 test("cash checkout records fractional quantity and a receipt", async ({
     page,
 }) => {
@@ -52,7 +187,7 @@ test("cash checkout records fractional quantity and a receipt", async ({
     await page
         .getByRole("button", { name: "Mulai jualan", exact: true })
         .click();
-    let dialog = page.getByRole("dialog", { name: "Detail kasir" });
+    let dialog = page.getByRole("dialog");
     await dialog
         .getByRole("textbox", { name: "Modal awal (Rp)", exact: true })
         .fill("100000");
@@ -94,7 +229,7 @@ test("member checkout redeems points and exposes the updated loyalty card", asyn
     });
     if (await startShift.count()) {
         await startShift.click();
-        const shiftDialog = page.getByRole("dialog", { name: "Detail kasir" });
+        const shiftDialog = page.getByRole("dialog");
         await shiftDialog
             .getByRole("textbox", { name: "Modal awal (Rp)", exact: true })
             .fill("0");
@@ -105,7 +240,7 @@ test("member checkout redeems points and exposes the updated loyalty card", asyn
     }
 
     await page.getByRole("button", { name: /BE Beras Premium QA/ }).click();
-    const productDialog = page.getByRole("dialog", { name: "Detail kasir" });
+    const productDialog = page.getByRole("dialog");
     await productDialog
         .getByRole("spinbutton", { name: "Jumlah", exact: true })
         .fill("2");
@@ -116,7 +251,7 @@ test("member checkout redeems points and exposes the updated loyalty card", asyn
     await page
         .getByRole("button", { name: "Lanjut pembayaran →", exact: true })
         .click();
-    const paymentDialog = page.getByRole("dialog", { name: "Detail kasir" });
+    const paymentDialog = page.getByRole("dialog");
     await expect(paymentDialog.getByText("Poin member:")).toBeVisible();
     await paymentDialog.getByLabel("Gunakan poin").fill("100");
     await expect(paymentDialog.getByText("Rp 20.000").first()).toBeVisible();
@@ -195,7 +330,7 @@ test("minimal catalog and verified manual payment work in the browser", async ({
     await signIn(page);
     await page.goto("/products/create");
     await page.locator("#product-name").fill("Teh sederhana QA");
-    await page.getByLabel("Harga jual (Rp)", { exact: true }).fill("5000");
+    await page.locator("#sell-price").fill("5000");
     await page.getByLabel("Gunakan stok", { exact: true }).uncheck();
     await page.screenshot({
         path: testInfo.outputPath("catalog-create-390.png"),
@@ -207,7 +342,7 @@ test("minimal catalog and verified manual payment work in the browser", async ({
         .click();
     await expect(page).toHaveURL(/\/products$/);
     await page.goto("/pos");
-    const dialog = page.getByRole("dialog", { name: "Detail kasir" });
+    const dialog = page.getByRole("dialog");
     const startShift = page.getByRole("button", {
         name: "Mulai jualan",
         exact: true,
@@ -303,30 +438,30 @@ test("simplified workspaces render at phone and desktop widths without script er
     expect(errors).toEqual([]);
 });
 
-test("workspace submenus stay below the header and out of floating notifications", async ({
+test("business navigation stays below the header and out of floating notifications", async ({
     page,
 }, testInfo) => {
     await signIn(page);
     for (const width of [390, 1440]) {
         await page.setViewportSize({ width, height: 960 });
-        for (const [path, section] of [
-            ["/orders", "transactions"],
-            ["/customers", "transactions"],
-            ["/products", "catalog"],
-            ["/inventory", "stock"],
-            ["/reports", "reports"],
+        for (const path of [
+            "/orders",
+            "/customers",
+            "/products",
+            "/inventory",
+            "/reports",
         ]) {
             await page.goto(path);
-            const submenu = page.getByRole("navigation", {
-                name: `Menu ${section}`,
+            const navigation = page.getByRole("navigation", {
+                name: "Navigasi usaha",
                 exact: true,
             });
-            await expect(submenu).toHaveCount(1);
-            await expect(submenu).toBeVisible();
+            await expect(navigation).toHaveCount(1);
+            await expect(navigation).toBeVisible();
             await expect(page.locator("[data-toast-region] nav")).toHaveCount(
                 0,
             );
-            const navBox = await submenu.boundingBox();
+            const navBox = await navigation.boundingBox();
             const headerBox = await page
                 .locator("header")
                 .first()
@@ -376,7 +511,7 @@ test("a checkout appears in history, updates stock, and rolls into reports", asy
     );
 
     await page.goto("/pos");
-    const shiftDialog = page.getByRole("dialog", { name: "Detail kasir" });
+    const shiftDialog = page.getByRole("dialog");
     const startShift = shiftDialog.getByRole("button", {
         name: "Mulai jualan",
         exact: true,
@@ -394,7 +529,7 @@ test("a checkout appears in history, updates stock, and rolls into reports", asy
     await page
         .getByRole("button", { name: "Lanjut pembayaran →", exact: true })
         .click();
-    const checkoutDialog = page.getByRole("dialog", { name: "Detail kasir" });
+    const checkoutDialog = page.getByRole("dialog");
     await checkoutDialog
         .getByRole("button", { name: "Uang pas", exact: true })
         .click();

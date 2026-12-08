@@ -25,7 +25,7 @@
                 Kasir &amp; operasional usaha
             </div>
             <h1
-                class="text-[clamp(3.1rem,6.2vw,6.25rem)] font-extrabold leading-[1.02] tracking-[-.075em] text-[#153B2B]">
+                class="font-heading text-[clamp(3.1rem,6.2vw,6.25rem)] font-extrabold leading-[1.02] tracking-[-.075em] text-[#153B2B]">
                 Bisnis jalan.<br><span class="text-primary-600">Pikiran tenang.</span>
             </h1>
             <p class="mt-7 max-w-[440px] text-base leading-7 text-[#60776B] sm:text-lg sm:leading-8">

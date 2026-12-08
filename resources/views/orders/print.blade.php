@@ -27,7 +27,10 @@
         .font-bold { font-weight: bold; }
         .uppercase { text-transform: uppercase; }
         .print-actions { margin-bottom: 16px; text-align: center; }
-        .print-actions button { padding: 8px 16px; cursor: pointer; }
+        .print-actions button { min-height: 40px; border: 1px solid #d7e2d9; border-radius: 8px; background: #f3f7f3; padding: 8px 16px; color: #18372d; font: inherit; font-weight: 700; cursor: pointer; transition: background-color 150ms ease, transform 150ms ease, box-shadow 150ms ease; }
+        .print-actions button:hover { background: #e8f1e9; transform: translateY(-1px); box-shadow: 0 3px 10px #18372d22; }
+        .print-actions button:focus-visible { outline: 3px solid #f0932b; outline-offset: 2px; }
+        @media (prefers-reduced-motion: reduce) { .print-actions button { transition-duration: 0.01ms; } .print-actions button:hover { transform: none; } }
         .receipt-header { margin-bottom: 8px; text-align: center; }
         .receipt-header h2 { font-size: 14px; }
         .receipt-header p { margin: 2px 0; font-size: 10px; }

@@ -1,0 +1,1570 @@
+{
+  "date": "2026-12-04T09:28:49.047Z",
+  "actions": [
+    {
+      "name": "owner-sidebar-compact",
+      "screenshot": "screenshots/owner-sidebar-compact.png",
+      "url": "/dashboard",
+      "visibleDialogs": [],
+      "heading": [
+        "Jualan",
+        "Kelola usaha",
+        "Uang",
+        "Laporan",
+        "Bagaimana usahamu hari ini?",
+        "Transfer & QRIS toko diterima",
+        "Total bon belum lunas",
+        "Arus Kas Tunai Periode Ini",
+        "Perlu Diperhatikan",
+        "Produk Terlaris",
+        "Transaksi Terbaru",
+        "Pembayaran Masuk"
+      ],
+      "buttons": [
+        {
+          "text": "Katalog",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Persediaan",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "aria": "Ubah lebar navigasi",
+          "disabled": false
+        },
+        {
+          "text": "",
+          "aria": "Buka menu akun",
+          "disabled": false
+        },
+        {
+          "text": "Keluar",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Tampilkan",
+          "aria": null,
+          "disabled": false
+        }
+      ],
+      "active": "<body class=\"antialiased font-body text-ink-900 bg-surface-100 selection:bg-primary-100 selection:text-primary-700\">\n\n    <!-- Offline Mode Banner -->\n    <div x-data=\"{ isOffline: !navigator.onLine }\" x-init=\"window.addEventListener('online', () =&gt; isOffline = false);\n    window.addEventListener"
+    },
+    {
+      "name": "owner-product-invalid",
+      "screenshot": "screenshots/owner-product-invalid.png",
+      "url": "/products/create",
+      "visibleDialogs": [],
+      "heading": [
+        "Jualan",
+        "Kelola usaha",
+        "Uang",
+        "Laporan",
+        "Tambah produk & layanan",
+        "",
+        "",
+        ""
+      ],
+      "buttons": [
+        {
+          "text": "Katalog",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Persediaan",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "aria": "Ubah lebar navigasi",
+          "disabled": false
+        },
+        {
+          "text": "",
+          "aria": "Buka menu akun",
+          "disabled": false
+        },
+        {
+          "text": "Keluar",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Simpan katalog",
+          "aria": null,
+          "disabled": false
+        }
+      ],
+      "active": "<input id=\"product-name\" name=\"product_name\" value=\"\" required=\"\" maxlength=\"255\" aria-invalid=\"true\" aria-describedby=\"product-name-error\" class=\"block w-full mt-2 rounded-md border-border-200\" autofocus=\"\" style=\"\">"
+    },
+    {
+      "name": "owner-pos-item-dialog",
+      "screenshot": "screenshots/owner-pos-item-dialog.png",
+      "url": "/pos",
+      "visibleDialogs": [
+        {
+          "label": "Air Mineral QA",
+          "text": "×\nAir Mineral QA\n\nSesuaikan pilihan pesanan.\n\nHarga satuan\nRp 5.000 / pcs\nPilihan satuan\nPak · isi 6 pcs\nRp 28.000\nDus · isi 24 pcs\nRp 105.000\nSatuan jual\npcs\nPak (6 pcs)\nDus (24 pcs)\nJumlah\nCatatan item\nTambahkan ·\nRp 5.000"
+        }
+      ],
+      "heading": [
+        "Ada pesanan apa?",
+        "Pesanan sekarang",
+        "Air Mineral QA",
+        "Riwayat transaksi",
+        "Pembayaran",
+        "Tambah pelanggan",
+        "Pesanan tersimpan",
+        "Antrean perangkat",
+        "QRIS menunggu konfirmasi",
+        "Siap buka kedai?",
+        "Tutup penjualan"
+      ],
+      "buttons": [
+        {
+          "text": "Sesi aktif",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Riwayat",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Sinkronisasi\n0",
+          "aria": "Lihat antrean: 0 transaksi menunggu sinkronisasi",
+          "disabled": false
+        },
+        {
+          "text": "×",
+          "aria": "Tutup kesalahan",
+          "disabled": false
+        },
+        {
+          "text": "Pesanan tersimpan\n0",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Semua item",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Favorit",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Barang QA",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Sembako QA",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Jasa QA",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "aria": "Jadikan favorit Air Mineral QA",
+          "disabled": false
+        },
+        {
+          "text": "AI\nAir Mineral QA\nRp 5.000 / pcs\nPilihan satuan\nPak · 6 pcs\nRp 28.000\nDus · 24 pcs\nRp 105.000\nStok 100 pcs",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "aria": "Jadikan favorit Beras Premium QA",
+          "disabled": false
+        },
+        {
+          "text": "BE\nBeras Premium QA\nRp 15.000 / kg\n⚖ Bisa dibeli dalam jumlah pecahan\nStok 20 kg",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "aria": "Jadikan favorit Kopi Sachet QA",
+          "disabled": false
+        },
+        {
+          "text": "KO\nKopi Sachet QA\nRp 2.500 / pcs\nHarga grosir\n10+ pcs\nRp 2.300\n50+ pcs\nRp 2.100\nStok 200 pcs",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "aria": "Jadikan favorit Jasa Cuci Sepatu QA",
+          "disabled": false
+        },
+        {
+          "text": "JA\nJasa Cuci Sepatu QA\nRp 35.000 / layanan\nJasa · tanpa stok",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Tampilkan 60 item berikutnya",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "+ Tambah pelanggan / member",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Lanjut pembayaran →",
+          "aria": null,
+          "disabled": true
+        },
+        {
+          "text": "Simpan pesanan sementara",
+          "aria": null,
+          "disabled": true
+        },
+        {
+          "text": "×",
+          "aria": "Tutup dialog",
+          "disabled": false
+        },
+        {
+          "text": "Tambahkan ·\nRp 5.000",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Tunai",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "QRIS otomatis",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Catat bon",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Transfer bank",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "QRIS toko (manual)",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Uang pas",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Rp 20.000",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Rp 50.000",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Rp 100.000",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Konfirmasi pembayaran",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Simpan pelanggan",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Coba sinkronkan tunai",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Unduh cadangan",
+          "aria": null,
+          "disabled": true
+        },
+        {
+          "text": "Mulai jualan",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Simpan & tutup penjualan",
+          "aria": null,
+          "disabled": false
+        }
+      ],
+      "active": "<button class=\"inline-flex items-center justify-center gap-2 min-h-11 [padding:10px_17px] border border-pos-border rounded-md bg-white text-pos-ink [font-size:13px] font-semibold cursor-pointer hover:bg-pos-hover disabled:[opacity:0.45] disabled:cursor-wait focus-visible:outline focus-visible:outlin"
+    },
+    {
+      "name": "owner-pos-cart-one",
+      "screenshot": "screenshots/owner-pos-cart-one.png",
+      "url": "/pos",
+      "visibleDialogs": [],
+      "heading": [
+        "Ada pesanan apa?",
+        "Pesanan sekarang",
+        "Riwayat transaksi",
+        "Pembayaran",
+        "Tambah pelanggan",
+        "Pesanan tersimpan",
+        "Antrean perangkat",
+        "QRIS menunggu konfirmasi",
+        "Siap buka kedai?",
+        "Tutup penjualan"
+      ],
+      "buttons": [
+        {
+          "text": "Sesi aktif",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Riwayat",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Sinkronisasi\n0",
+          "aria": "Lihat antrean: 0 transaksi menunggu sinkronisasi",
+          "disabled": false
+        },
+        {
+          "text": "×",
+          "aria": "Tutup kesalahan",
+          "disabled": false
+        },
+        {
+          "text": "Pesanan tersimpan\n0",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Semua item",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Favorit",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Barang QA",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Sembako QA",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Jasa QA",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "aria": "Jadikan favorit Air Mineral QA",
+          "disabled": false
+        },
+        {
+          "text": "AI\nAir Mineral QA\nRp 5.000 / pcs\nPilihan satuan\nPak · 6 pcs\nRp 28.000\nDus · 24 pcs\nRp 105.000\nStok 100 pcs",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "aria": "Jadikan favorit Beras Premium QA",
+          "disabled": false
+        },
+        {
+          "text": "BE\nBeras Premium QA\nRp 15.000 / kg\n⚖ Bisa dibeli dalam jumlah pecahan\nStok 20 kg",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "aria": "Jadikan favorit Kopi Sachet QA",
+          "disabled": false
+        },
+        {
+          "text": "KO\nKopi Sachet QA\nRp 2.500 / pcs\nHarga grosir\n10+ pcs\nRp 2.300\n50+ pcs\nRp 2.100\nStok 200 pcs",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "aria": "Jadikan favorit Jasa Cuci Sepatu QA",
+          "disabled": false
+        },
+        {
+          "text": "JA\nJasa Cuci Sepatu QA\nRp 35.000 / layanan\nJasa · tanpa stok",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Tampilkan 60 item berikutnya",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "−",
+          "aria": "Kurangi Air Mineral QA",
+          "disabled": false
+        },
+        {
+          "text": "+",
+          "aria": "Tambah Air Mineral QA",
+          "disabled": false
+        },
+        {
+          "text": "+ Tambah pelanggan / member",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Lanjut pembayaran →",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Simpan pesanan sementara",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "×",
+          "aria": "Tutup dialog",
+          "disabled": false
+        },
+        {
+          "text": "Tunai",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "QRIS otomatis",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Catat bon",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Transfer bank",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "QRIS toko (manual)",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Uang pas",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Rp 20.000",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Rp 50.000",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Rp 100.000",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Konfirmasi pembayaran",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Simpan pelanggan",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Coba sinkronkan tunai",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Unduh cadangan",
+          "aria": null,
+          "disabled": true
+        },
+        {
+          "text": "Mulai jualan",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Simpan & tutup penjualan",
+          "aria": null,
+          "disabled": false
+        }
+      ],
+      "active": "<button class=\"block w-full text-left p-3.5 [min-height:173px] max-[701px]:p-3\" @click=\"pick(p)\">\n                            <div class=\"[height:66px] [border-radius:9px] [background:#f2eee4] flex items-center justify-center [font-size:28px] [color:#867450] font-bold mb-3 overflow-hidden [&amp;_img"
+    },
+    {
+      "name": "owner-pos-payment-dialog",
+      "screenshot": "screenshots/owner-pos-payment-dialog.png",
+      "url": "/pos",
+      "visibleDialogs": [
+        {
+          "label": "Pembayaran",
+          "text": "×\nPembayaran\n\nRp 5.000\n\nTunai\nQRIS otomatis\nCatat bon\nTransfer bank\nQRIS toko (manual)\nUang diterima (Rp)\nUang pas\nRp 20.000\nRp 50.000\nRp 100.000\n\nKembalian Rp 0\n\nKonfirmasi pembayaran"
+        }
+      ],
+      "heading": [
+        "Ada pesanan apa?",
+        "Pesanan sekarang",
+        "Riwayat transaksi",
+        "Pembayaran",
+        "Tambah pelanggan",
+        "Pesanan tersimpan",
+        "Antrean perangkat",
+        "QRIS menunggu konfirmasi",
+        "Siap buka kedai?",
+        "Tutup penjualan"
+      ],
+      "buttons": [
+        {
+          "text": "Sesi aktif",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Riwayat",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Sinkronisasi\n0",
+          "aria": "Lihat antrean: 0 transaksi menunggu sinkronisasi",
+          "disabled": false
+        },
+        {
+          "text": "×",
+          "aria": "Tutup kesalahan",
+          "disabled": false
+        },
+        {
+          "text": "Pesanan tersimpan\n0",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Semua item",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Favorit",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Barang QA",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Sembako QA",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Jasa QA",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "aria": "Jadikan favorit Air Mineral QA",
+          "disabled": false
+        },
+        {
+          "text": "AI\nAir Mineral QA\nRp 5.000 / pcs\nPilihan satuan\nPak · 6 pcs\nRp 28.000\nDus · 24 pcs\nRp 105.000\nStok 100 pcs",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "aria": "Jadikan favorit Beras Premium QA",
+          "disabled": false
+        },
+        {
+          "text": "BE\nBeras Premium QA\nRp 15.000 / kg\n⚖ Bisa dibeli dalam jumlah pecahan\nStok 20 kg",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "aria": "Jadikan favorit Kopi Sachet QA",
+          "disabled": false
+        },
+        {
+          "text": "KO\nKopi Sachet QA\nRp 2.500 / pcs\nHarga grosir\n10+ pcs\nRp 2.300\n50+ pcs\nRp 2.100\nStok 200 pcs",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "aria": "Jadikan favorit Jasa Cuci Sepatu QA",
+          "disabled": false
+        },
+        {
+          "text": "JA\nJasa Cuci Sepatu QA\nRp 35.000 / layanan\nJasa · tanpa stok",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Tampilkan 60 item berikutnya",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "−",
+          "aria": "Kurangi Air Mineral QA",
+          "disabled": false
+        },
+        {
+          "text": "+",
+          "aria": "Tambah Air Mineral QA",
+          "disabled": false
+        },
+        {
+          "text": "+ Tambah pelanggan / member",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Lanjut pembayaran →",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Simpan pesanan sementara",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "×",
+          "aria": "Tutup dialog",
+          "disabled": false
+        },
+        {
+          "text": "Tunai",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "QRIS otomatis",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Catat bon",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Transfer bank",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "QRIS toko (manual)",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Uang pas",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Rp 20.000",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Rp 50.000",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Rp 100.000",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Konfirmasi pembayaran",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Simpan pelanggan",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Coba sinkronkan tunai",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Unduh cadangan",
+          "aria": null,
+          "disabled": true
+        },
+        {
+          "text": "Mulai jualan",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Simpan & tutup penjualan",
+          "aria": null,
+          "disabled": false
+        }
+      ],
+      "active": "<button class=\"inline-flex items-center justify-center gap-2 min-h-11 [padding:10px_17px] border border-pos-border rounded-md bg-white text-pos-ink [font-size:13px] font-semibold cursor-pointer hover:bg-pos-hover disabled:[opacity:0.45] disabled:cursor-wait focus-visible:outline focus-visible:outlin"
+    },
+    {
+      "name": "cashier-pos-item-dialog-390",
+      "screenshot": "screenshots/cashier-pos-item-dialog-390.png",
+      "url": "/pos",
+      "visibleDialogs": [
+        {
+          "label": "Air Mineral QA",
+          "text": "×\nAir Mineral QA\n\nSesuaikan pilihan pesanan.\n\nHarga satuan\nRp 5.000 / pcs\nPilihan satuan\nPak · isi 6 pcs\nRp 28.000\nDus · isi 24 pcs\nRp 105.000\nSatuan jual\npcs\nPak (6 pcs)\nDus (24 pcs)\nJumlah\nCatatan item\nTambahkan ·\nRp 5.000"
+        }
+      ],
+      "heading": [
+        "Ada pesanan apa?",
+        "Pesanan sekarang",
+        "Air Mineral QA",
+        "Riwayat transaksi",
+        "Belum ada transaksi",
+        "Pembayaran",
+        "Tambah pelanggan",
+        "Pesanan tersimpan",
+        "Antrean perangkat",
+        "QRIS menunggu konfirmasi",
+        "Siap buka kedai?",
+        "Tutup penjualan"
+      ],
+      "buttons": [
+        {
+          "text": "Mulai jualan",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Riwayat",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Sinkronisasi\n0",
+          "aria": "Lihat antrean: 0 transaksi menunggu sinkronisasi",
+          "disabled": false
+        },
+        {
+          "text": "×",
+          "aria": "Tutup kesalahan",
+          "disabled": false
+        },
+        {
+          "text": "Pesanan tersimpan\n0",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Semua item",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Favorit",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Barang QA",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Sembako QA",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Jasa QA",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "aria": "Jadikan favorit Air Mineral QA",
+          "disabled": false
+        },
+        {
+          "text": "AI\nAir Mineral QA\nRp 5.000 / pcs\nPilihan satuan\nPak · 6 pcs\nRp 28.000\nDus · 24 pcs\nRp 105.000\nStok 100 pcs",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "aria": "Jadikan favorit Beras Premium QA",
+          "disabled": false
+        },
+        {
+          "text": "BE\nBeras Premium QA\nRp 15.000 / kg\n⚖ Bisa dibeli dalam jumlah pecahan\nStok 20 kg",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "aria": "Jadikan favorit Kopi Sachet QA",
+          "disabled": false
+        },
+        {
+          "text": "KO\nKopi Sachet QA\nRp 2.500 / pcs\nHarga grosir\n10+ pcs\nRp 2.300\n50+ pcs\nRp 2.100\nStok 200 pcs",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "aria": "Jadikan favorit Jasa Cuci Sepatu QA",
+          "disabled": false
+        },
+        {
+          "text": "JA\nJasa Cuci Sepatu QA\nRp 35.000 / layanan\nJasa · tanpa stok",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Tampilkan 60 item berikutnya",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "+ Tambah pelanggan / member",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Lanjut pembayaran →",
+          "aria": null,
+          "disabled": true
+        },
+        {
+          "text": "Simpan pesanan sementara",
+          "aria": null,
+          "disabled": true
+        },
+        {
+          "text": "0 item · Lihat pesanan\nRp 0",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "×",
+          "aria": "Tutup dialog",
+          "disabled": false
+        },
+        {
+          "text": "Tambahkan ·\nRp 5.000",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Tunai",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "QRIS otomatis",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Catat bon",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Transfer bank",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "QRIS toko (manual)",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Uang pas",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Rp 20.000",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Rp 50.000",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Rp 100.000",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Konfirmasi pembayaran",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Simpan pelanggan",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Coba sinkronkan tunai",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Unduh cadangan",
+          "aria": null,
+          "disabled": true
+        },
+        {
+          "text": "Mulai jualan",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Simpan & tutup penjualan",
+          "aria": null,
+          "disabled": false
+        }
+      ],
+      "active": "<button class=\"inline-flex items-center justify-center gap-2 min-h-11 [padding:10px_17px] border border-pos-border rounded-md bg-white text-pos-ink [font-size:13px] font-semibold cursor-pointer hover:bg-pos-hover disabled:[opacity:0.45] disabled:cursor-wait focus-visible:outline focus-visible:outlin"
+    },
+    {
+      "name": "cashier-pos-after-escape-390",
+      "screenshot": "screenshots/cashier-pos-after-escape-390.png",
+      "url": "/pos",
+      "visibleDialogs": [],
+      "heading": [
+        "Ada pesanan apa?",
+        "Pesanan sekarang",
+        "Riwayat transaksi",
+        "Belum ada transaksi",
+        "Pembayaran",
+        "Tambah pelanggan",
+        "Pesanan tersimpan",
+        "Antrean perangkat",
+        "QRIS menunggu konfirmasi",
+        "Siap buka kedai?",
+        "Tutup penjualan"
+      ],
+      "buttons": [
+        {
+          "text": "Mulai jualan",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Riwayat",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Sinkronisasi\n0",
+          "aria": "Lihat antrean: 0 transaksi menunggu sinkronisasi",
+          "disabled": false
+        },
+        {
+          "text": "×",
+          "aria": "Tutup kesalahan",
+          "disabled": false
+        },
+        {
+          "text": "Pesanan tersimpan\n0",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Semua item",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Favorit",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Barang QA",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Sembako QA",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Jasa QA",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "aria": "Jadikan favorit Air Mineral QA",
+          "disabled": false
+        },
+        {
+          "text": "AI\nAir Mineral QA\nRp 5.000 / pcs\nPilihan satuan\nPak · 6 pcs\nRp 28.000\nDus · 24 pcs\nRp 105.000\nStok 100 pcs",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "aria": "Jadikan favorit Beras Premium QA",
+          "disabled": false
+        },
+        {
+          "text": "BE\nBeras Premium QA\nRp 15.000 / kg\n⚖ Bisa dibeli dalam jumlah pecahan\nStok 20 kg",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "aria": "Jadikan favorit Kopi Sachet QA",
+          "disabled": false
+        },
+        {
+          "text": "KO\nKopi Sachet QA\nRp 2.500 / pcs\nHarga grosir\n10+ pcs\nRp 2.300\n50+ pcs\nRp 2.100\nStok 200 pcs",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "aria": "Jadikan favorit Jasa Cuci Sepatu QA",
+          "disabled": false
+        },
+        {
+          "text": "JA\nJasa Cuci Sepatu QA\nRp 35.000 / layanan\nJasa · tanpa stok",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Tampilkan 60 item berikutnya",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "+ Tambah pelanggan / member",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Lanjut pembayaran →",
+          "aria": null,
+          "disabled": true
+        },
+        {
+          "text": "Simpan pesanan sementara",
+          "aria": null,
+          "disabled": true
+        },
+        {
+          "text": "0 item · Lihat pesanan\nRp 0",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "×",
+          "aria": "Tutup dialog",
+          "disabled": false
+        },
+        {
+          "text": "Tunai",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "QRIS otomatis",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Catat bon",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Transfer bank",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "QRIS toko (manual)",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Uang pas",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Rp 20.000",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Rp 50.000",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Rp 100.000",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Konfirmasi pembayaran",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Simpan pelanggan",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Coba sinkronkan tunai",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Unduh cadangan",
+          "aria": null,
+          "disabled": true
+        },
+        {
+          "text": "Mulai jualan",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Simpan & tutup penjualan",
+          "aria": null,
+          "disabled": false
+        }
+      ],
+      "active": "<button class=\"block w-full text-left p-3.5 [min-height:173px] max-[701px]:p-3\" @click=\"pick(p)\">\n                            <div class=\"[height:66px] [border-radius:9px] [background:#f2eee4] flex items-center justify-center [font-size:28px] [color:#867450] font-bold mb-3 overflow-hidden [&amp;_img"
+    },
+    {
+      "name": "cashier-pos-history-dialog-390",
+      "screenshot": "screenshots/cashier-pos-history-dialog-390.png",
+      "url": "/pos",
+      "visibleDialogs": [
+        {
+          "label": "Riwayat transaksi",
+          "text": "×\n\nAKTIVITAS KASIR\n\nRiwayat transaksi\n\n20 transaksi terakhir yang Anda proses.\n\nBelum ada transaksi\n\nTransaksi yang Anda proses akan muncul di sini."
+        }
+      ],
+      "heading": [
+        "Ada pesanan apa?",
+        "Pesanan sekarang",
+        "Riwayat transaksi",
+        "Belum ada transaksi",
+        "Pembayaran",
+        "Tambah pelanggan",
+        "Pesanan tersimpan",
+        "Antrean perangkat",
+        "QRIS menunggu konfirmasi",
+        "Siap buka kedai?",
+        "Tutup penjualan"
+      ],
+      "buttons": [
+        {
+          "text": "Mulai jualan",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Riwayat",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Sinkronisasi\n0",
+          "aria": "Lihat antrean: 0 transaksi menunggu sinkronisasi",
+          "disabled": false
+        },
+        {
+          "text": "×",
+          "aria": "Tutup kesalahan",
+          "disabled": false
+        },
+        {
+          "text": "Pesanan tersimpan\n0",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Semua item",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Favorit",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Barang QA",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Sembako QA",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Jasa QA",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "aria": "Jadikan favorit Air Mineral QA",
+          "disabled": false
+        },
+        {
+          "text": "AI\nAir Mineral QA\nRp 5.000 / pcs\nPilihan satuan\nPak · 6 pcs\nRp 28.000\nDus · 24 pcs\nRp 105.000\nStok 100 pcs",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "aria": "Jadikan favorit Beras Premium QA",
+          "disabled": false
+        },
+        {
+          "text": "BE\nBeras Premium QA\nRp 15.000 / kg\n⚖ Bisa dibeli dalam jumlah pecahan\nStok 20 kg",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "aria": "Jadikan favorit Kopi Sachet QA",
+          "disabled": false
+        },
+        {
+          "text": "KO\nKopi Sachet QA\nRp 2.500 / pcs\nHarga grosir\n10+ pcs\nRp 2.300\n50+ pcs\nRp 2.100\nStok 200 pcs",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "",
+          "aria": "Jadikan favorit Jasa Cuci Sepatu QA",
+          "disabled": false
+        },
+        {
+          "text": "JA\nJasa Cuci Sepatu QA\nRp 35.000 / layanan\nJasa · tanpa stok",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Tampilkan 60 item berikutnya",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "+ Tambah pelanggan / member",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Lanjut pembayaran →",
+          "aria": null,
+          "disabled": true
+        },
+        {
+          "text": "Simpan pesanan sementara",
+          "aria": null,
+          "disabled": true
+        },
+        {
+          "text": "0 item · Lihat pesanan\nRp 0",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "×",
+          "aria": "Tutup dialog",
+          "disabled": false
+        },
+        {
+          "text": "Tunai",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "QRIS otomatis",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Catat bon",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Transfer bank",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "QRIS toko (manual)",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Uang pas",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Rp 20.000",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Rp 50.000",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Rp 100.000",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Konfirmasi pembayaran",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Simpan pelanggan",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Coba sinkronkan tunai",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Unduh cadangan",
+          "aria": null,
+          "disabled": true
+        },
+        {
+          "text": "Mulai jualan",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Simpan & tutup penjualan",
+          "aria": null,
+          "disabled": false
+        }
+      ],
+      "active": "<button class=\"inline-flex items-center justify-center gap-2 min-h-11 [padding:10px_17px] border border-pos-border rounded-md bg-white text-pos-ink [font-size:13px] font-semibold cursor-pointer hover:bg-pos-hover disabled:[opacity:0.45] disabled:cursor-wait focus-visible:outline focus-visible:outlin"
+    }
+  ],
+  "dynamicLinks": {
+    "/orders": [
+      {
+        "text": "Transaksi Baru (POS)",
+        "href": "http://127.0.0.1:8088/pos"
+      },
+      {
+        "text": "Detail & Struk",
+        "href": "http://127.0.0.1:8088/orders/9"
+      },
+      {
+        "text": "Detail & Struk",
+        "href": "http://127.0.0.1:8088/orders/8"
+      },
+      {
+        "text": "Detail & Struk",
+        "href": "http://127.0.0.1:8088/orders/7"
+      },
+      {
+        "text": "Detail & Struk",
+        "href": "http://127.0.0.1:8088/orders/6"
+      },
+      {
+        "text": "Detail & Struk",
+        "href": "http://127.0.0.1:8088/orders/5"
+      },
+      {
+        "text": "Detail & Struk",
+        "href": "http://127.0.0.1:8088/orders/4"
+      },
+      {
+        "text": "Detail & Struk",
+        "href": "http://127.0.0.1:8088/orders/3"
+      },
+      {
+        "text": "Detail & Struk",
+        "href": "http://127.0.0.1:8088/orders/2"
+      },
+      {
+        "text": "Detail & Struk",
+        "href": "http://127.0.0.1:8088/orders/1"
+      }
+    ],
+    "/customers": [],
+    "/products": [
+      {
+        "text": "Tambah Produk Baru",
+        "href": "http://127.0.0.1:8088/products/create"
+      },
+      {
+        "text": "Reset",
+        "href": "http://127.0.0.1:8088/products"
+      },
+      {
+        "text": "",
+        "href": "http://127.0.0.1:8088/products/4/edit"
+      },
+      {
+        "text": "",
+        "href": "http://127.0.0.1:8088/products/3/label"
+      },
+      {
+        "text": "",
+        "href": "http://127.0.0.1:8088/products/3/edit"
+      },
+      {
+        "text": "",
+        "href": "http://127.0.0.1:8088/products/2/label"
+      },
+      {
+        "text": "",
+        "href": "http://127.0.0.1:8088/products/2/edit"
+      },
+      {
+        "text": "",
+        "href": "http://127.0.0.1:8088/products/1/label"
+      },
+      {
+        "text": "",
+        "href": "http://127.0.0.1:8088/products/1/edit"
+      }
+    ],
+    "/purchases": [
+      {
+        "text": "Buat pesanan",
+        "href": "http://127.0.0.1:8088/purchases/create"
+      }
+    ],
+    "/stocktakes": [
+      {
+        "text": "SO-20260925-141843",
+        "href": "http://127.0.0.1:8088/stocktakes/2"
+      },
+      {
+        "text": "SO-20260925-141830",
+        "href": "http://127.0.0.1:8088/stocktakes/1"
+      }
+    ],
+    "/discounts": [
+      {
+        "text": "Buat Diskon Baru",
+        "href": "http://127.0.0.1:8088/discounts/create"
+      }
+    ],
+    "/tenants": [
+      {
+        "text": "Tambah bisnis",
+        "href": "http://127.0.0.1:8088/tenants/create"
+      },
+      {
+        "text": "",
+        "href": "http://127.0.0.1:8088/tenants/1/edit"
+      }
+    ],
+    "/billing": []
+  },
+  "focus": []
+}

@@ -1,8 +1,115 @@
 const focusableSelector =
     'button:not([disabled]),a[href],input:not([type="hidden"]):not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex="0"]';
+const dialogAnimations = new WeakMap();
+
+function resolveDialog(target) {
+    return typeof target === "string"
+        ? document.getElementById(target)
+        : target;
+}
+
+function motionIsReduced() {
+    return window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+}
+
+function animateDialog(target, opening) {
+    const dialog = resolveDialog(target);
+    if (!(dialog instanceof HTMLElement)) return;
+
+    const previous = dialogAnimations.get(dialog);
+    previous?.forEach((animation) => animation.cancel());
+    if (opening) {
+        if (!dialog.classList.contains("hidden")) return;
+        dialog.classList.remove("hidden");
+    } else if (dialog.classList.contains("hidden")) {
+        return;
+    }
+
+    if (motionIsReduced() || typeof dialog.animate !== "function") {
+        if (!opening) dialog.classList.add("hidden");
+        return;
+    }
+
+    const panel = dialog.firstElementChild;
+    const duration = opening ? 180 : 150;
+    const easing = opening ? "cubic-bezier(0.2, 0.7, 0.2, 1)" : "ease-in";
+    const animations = [
+        dialog.animate(
+            opening
+                ? [{ opacity: 0 }, { opacity: 1 }]
+                : [{ opacity: 1 }, { opacity: 0 }],
+            { duration, easing, fill: "both" },
+        ),
+    ];
+    if (panel instanceof HTMLElement) {
+        animations.push(
+            panel.animate(
+                opening
+                    ? [
+                          {
+                              opacity: 0,
+                              transform: "translateY(6px) scale(.98)",
+                          },
+                          { opacity: 1, transform: "translateY(0) scale(1)" },
+                      ]
+                    : [
+                          { opacity: 1, transform: "translateY(0) scale(1)" },
+                          {
+                              opacity: 0,
+                              transform: "translateY(4px) scale(.985)",
+                          },
+                      ],
+                { duration, easing, fill: "both" },
+            ),
+        );
+    }
+    dialogAnimations.set(dialog, animations);
+
+    if (!opening) {
+        Promise.allSettled(
+            animations.map((animation) => animation.finished),
+        ).then(() => {
+            if (dialogAnimations.get(dialog) !== animations) return;
+            dialog.classList.add("hidden");
+            animations.forEach((animation) => animation.cancel());
+            dialogAnimations.delete(dialog);
+        });
+    }
+}
+
+window.openGrowposDialog = (target) => animateDialog(target, true);
+window.closeGrowposDialog = (target) => animateDialog(target, false);
+window.openGrowposDeleteDialog = (trigger, target) => {
+    const dialog = resolveDialog(target);
+    const form = dialog?.querySelector("[data-dialog-delete-form]");
+    const name = dialog?.querySelector("[data-dialog-delete-name]");
+    const action = trigger?.dataset.deleteUrl;
+    if (!dialog || !form || !action) return;
+
+    form.action = action;
+    if (name) name.textContent = trigger.dataset.deleteName || "";
+    window.openGrowposDialog(dialog);
+};
 
 export function initDialogs(root = document) {
     const dialogs = [...root.querySelectorAll("[data-dialog]")];
+    const portalTargets = [
+        ...root.querySelectorAll("[data-dialog], [data-dialog-portal]"),
+    ];
+    const portaled = [];
+    for (const element of portalTargets) {
+        if (element.parentElement === document.body) continue;
+
+        const releaseScope = window.Alpine?.addScopeToNode(
+            element,
+            {},
+            element,
+        );
+        document.body.append(element);
+        element.dataset.dialogPortalized = "true";
+        portaled.push({ element, releaseScope });
+    }
+
     let active = null;
     let previousFocus = null;
     let previousOverflow = "";
@@ -116,5 +223,9 @@ export function initDialogs(root = document) {
         document.removeEventListener("keydown", onKeydown);
         if (active) restore();
         active = null;
+        for (const { element, releaseScope } of portaled) {
+            releaseScope?.();
+            element.remove();
+        }
     };
 }

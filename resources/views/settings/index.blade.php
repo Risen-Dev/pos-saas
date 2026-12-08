@@ -1,12 +1,12 @@
 <x-app-layout>
-    @section('title', 'Sistem Pengaturan')
+    @section('title', 'Pajak & loyalitas')
 
     <div class="px-4 py-6 mx-auto md:px-6 lg:px-8 max-w-modal-lg">
 
         <!-- Header Halaman -->
         <x-page-header>
             <h1 class="font-heading font-bold text-2xl md:text-[28px] text-ink-900 leading-tight">
-                Sistem Pengaturan Toko
+                Pajak &amp; loyalitas
             </h1>
             <p class="mt-1 text-xs font-body md:text-sm text-ink-700">
                 Atur konfigurasi Pajak Restoran (PB1/PPN), kalkulasi poin loyalitas pelanggan, dan kebijakan operasional

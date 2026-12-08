@@ -1,5 +1,5 @@
 <x-app-layout>
-    @section('title', 'Daftar Pemasok')
+    @section('title', 'Pemasok')
 
     <div class="px-4 py-6 mx-auto md:px-6 lg:px-8 max-w-desktop" x-data="{ showDeleteModal: false, deleteUrl: '', supplierName: '' }">
 
@@ -7,22 +7,22 @@
         <x-page-header split>
             <div>
                 <h1 class="font-heading font-bold text-2xl md:text-[28px] text-ink-900 leading-tight">
-                    Daftar Pemasok & Pemasok
+                    Pemasok
                 </h1>
                 <p class="mt-1 text-xs font-body md:text-sm text-ink-700">
-                    Kelola hubungan dengan vendor bahan baku, termin pembayaran (TOP), dan info rekening bank supplier.
+                    Kelola pemasok, tempo pembayaran, dan rekening bank.
                 </p>
             </div>
 
             <!-- Button Primary: Height 44px, Radius-md (10px), Emerald Green -->
-            <button onclick="document.getElementById('addPemasokModal').classList.remove('hidden')"
+            <button onclick="openGrowposDialog('addPemasokModal')"
                 class="inline-flex items-center justify-center gap-2 px-5 text-xs font-semibold text-white transition-colors rounded-md shadow-sm h-11 bg-primary-600 hover:bg-primary-700 active:bg-primary-900 font-body md:text-sm shrink-0">
                 <x-icon class="text-xs fa-solid fa-truck-field" />
                 <span>Tambah Pemasok</span>
             </button>
         </x-page-header>
 
-        <!-- Metric Stat Cards Ringkasan Vendor -->
+            <!-- Ringkasan pemasok -->
         <div class="grid grid-cols-1 gap-4 mb-8 sm:grid-cols-3 md:gap-6" data-motion-stagger>
             <div
                 class="flex items-center justify-between p-5 border rounded-lg shadow-sm bg-surface-0 border-border-200">
@@ -57,8 +57,7 @@
             <div
                 class="flex items-center justify-between p-5 border rounded-lg shadow-sm bg-surface-0 border-border-200">
                 <div>
-                    <span class="text-xs font-semibold tracking-wider uppercase font-body text-ink-700">Termin Tempo
-                        (TOP)</span>
+                    <span class="text-xs font-semibold tracking-wider uppercase font-body text-ink-700">Pemasok dengan tempo</span>
                     <p class="mt-2 font-mono text-2xl font-semibold md:text-3xl text-accent-500">
                         {{ $suppliers->filter(fn($s) => $s->term_of_payment > 0)->count() }}
                     </p>
@@ -73,12 +72,12 @@
         <!-- Table Container (Spesifikasi GrowPOS: Row Height 48px, bg surface-100 header) -->
         <div class="mb-6 overflow-hidden border rounded-lg shadow-sm bg-surface-0 border-border-200">
             <div class="w-full overflow-x-auto [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar-track]:bg-surface-100 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-ink-400">
-                <table class="w-full text-left border-collapse whitespace-nowrap">
+                <div class="data-table-frame" role="region" tabindex="0" aria-label="Tabel data. Geser horizontal untuk melihat kolom lainnya."><table class="data-table w-full text-left border-collapse whitespace-nowrap">
                     <thead>
                         <tr
                             class="h-12 text-xs font-semibold tracking-wider uppercase border-b bg-surface-100 border-border-200 font-heading text-ink-700">
                             <th class="px-5 py-3">Nama Pemasok & ID</th>
-                            <th class="px-5 py-3 text-center">Termin Pembayaran (TOP)</th>
+                            <th class="px-5 py-3 text-center">Tempo pembayaran</th>
                             <th class="px-5 py-3">Kontak & Info Rekening Bank</th>
                             <th class="px-5 py-3 text-center">Aksi</th>
                         </tr>
@@ -156,18 +155,16 @@
                                             class="flex items-center justify-center w-12 h-12 mb-2 rounded-full bg-primary-50 text-primary-600">
                                             <x-icon class="text-xl fa-solid fa-truck-arrow-right" />
                                         </div>
-                                        <p class="text-sm font-semibold font-heading text-ink-900">Belum ada supplier
-                                            terdaftar</p>
+                                        <p class="text-sm font-semibold font-heading text-ink-900">Belum ada pemasok</p>
                                         <p class="font-body text-xs text-ink-700 mt-0.5 max-w-xs">
-                                            Daftarkan mitra vendor atau distributor untuk mempermudah pencatatan restock
-                                            bahan baku.
+                                            Tambahkan pemasok untuk mencatat stok masuk.
                                         </p>
                                     </div>
                                 </td>
                             </tr>
                         @endforelse
                     </tbody>
-                </table>
+                </table></div>
             </div>
         </div>
 
@@ -182,8 +179,8 @@
             <div class="w-full p-6 border rounded-lg shadow-lg bg-surface-0 max-w-modal-sm border-border-200">
 
                 <div class="flex items-center justify-between pb-3 mb-4 border-b border-border-200">
-                    <h3 class="text-lg font-semibold font-heading text-ink-900">Tambah Pemasok Baru</h3>
-                    <button type="button" onclick="document.getElementById('addPemasokModal').classList.add('hidden')"
+                    <h3 class="text-lg font-semibold font-heading text-ink-900">Tambah pemasok</h3>
+                    <button type="button" onclick="closeGrowposDialog('addPemasokModal')"
                         class="p-1 text-ink-400 hover:text-ink-900">
                         <x-icon class="text-base fa-solid fa-xmark" />
                     </button>
@@ -192,27 +189,25 @@
                 <form action="{{ route('suppliers.store') }}" method="POST" class="space-y-4">
                     @csrf
 
-                    <!-- Nama Perusahaan / Vendor -->
+                    <!-- Nama perusahaan pemasok -->
                     <div>
                         <label for="field-name" class="block font-body text-xs font-semibold text-ink-900 mb-1.5">
-                            Nama Perusahaan / Pemasok <span class="text-semantic-danger">*</span>
+                            Nama pemasok <span class="text-semantic-danger">*</span>
                         </label>
                         <input id="field-name" type="text" name="name" required
                             placeholder="Contoh: PT Kopi Perkasa, Toko Sumber Rejeki"
                             class="w-full px-3 text-xs transition-all border rounded-sm outline-none h-11 font-body text-ink-900 placeholder-ink-400 bg-surface-0 border-border-200 focus:border-primary-600 focus:ring-2 focus:ring-primary-100">
                     </div>
 
-                    <!-- No WhatsApp & TOP -->
+                    <!-- WhatsApp dan tempo pembayaran -->
                     <div class="grid grid-cols-2 gap-3">
                         <div>
-                            <label for="field-phone" class="block font-body text-xs font-semibold text-ink-900 mb-1.5">No.
-                                WhatsApp</label>
+                            <label for="field-phone" class="block font-body text-xs font-semibold text-ink-900 mb-1.5">Nomor WhatsApp</label>
                             <input id="field-phone" type="text" name="phone" placeholder="0812xxxx"
                                 class="w-full px-3 text-xs transition-all border rounded-sm outline-none h-11 font-body text-ink-900 placeholder-ink-400 bg-surface-0 border-border-200 focus:border-primary-600">
                         </div>
                         <div>
-                            <label for="field-term_of_payment" class="block font-body text-xs font-semibold text-ink-900 mb-1.5">Termin (TOP
-                                Hari)</label>
+                            <label for="field-term_of_payment" class="block font-body text-xs font-semibold text-ink-900 mb-1.5">Tempo pembayaran (hari)</label>
                             <input id="field-term_of_payment" type="number" name="term_of_payment" value="0"
                                 class="w-full px-3 font-mono text-xs font-semibold transition-all border rounded-sm outline-none h-11 text-ink-900 bg-surface-0 border-border-200 focus:border-primary-600">
                         </div>
@@ -249,7 +244,7 @@
                     <!-- Action Buttons -->
                     <div class="flex items-center gap-3 pt-3">
                         <button type="button"
-                            onclick="document.getElementById('addPemasokModal').classList.add('hidden')"
+                            onclick="closeGrowposDialog('addPemasokModal')"
                             class="flex-1 text-xs font-semibold transition-colors rounded-md h-11 bg-surface-100 hover:bg-border-200 text-ink-900 font-body">
                             Batal
                         </button>
@@ -278,10 +273,9 @@
                 </div>
 
                 <div class="mb-6 text-center">
-                    <h3 class="text-lg font-semibold font-heading text-ink-900">Hapus Pemasok Ini?</h3>
+                    <h3 class="text-lg font-semibold font-heading text-ink-900">Hapus pemasok?</h3>
                     <p class="mt-2 text-xs leading-relaxed font-body text-ink-700">
-                        Apakah Anda yakin ingin menghapus data supplier <span class="font-semibold text-ink-900"
-                            x-text="supplierName"></span>? Riwayat mutasi bahan baku yang terikat tidak akan terhapus.
+                        Hapus pemasok <span class="font-semibold text-ink-900" x-text="supplierName"></span>? Riwayat stok tetap tersimpan.
                     </p>
                 </div>
 

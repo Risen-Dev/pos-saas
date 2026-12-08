@@ -12,8 +12,8 @@
 
         <!-- Desktop Collapse Toggle -->
         <button @click="sidebarCollapsed = !sidebarCollapsed"
-            class="hidden p-2 transition-colors rounded-md lg:flex text-ink-700 hover:text-primary-600 hover:bg-surface-100"
-            title="Toggle Sidebar">
+            class="hidden p-2 transition-colors rounded-md lg:flex text-ink-700 hover:text-primary-600 hover:bg-surface-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"
+            title="Ubah lebar navigasi" aria-label="Ubah lebar navigasi" :aria-expanded="(!sidebarCollapsed).toString()">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h8M4 18h16" />
             </svg>

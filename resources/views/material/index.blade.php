@@ -10,12 +10,12 @@
                     Bahan Baku & Inventori
                 </h1>
                 <p class="mt-1 text-xs font-body md:text-sm text-ink-700">
-                    Kelola ketersediaan stok bahan mentah, resep porsi, perlengkapan toko, dan mutasi dari supplier.
+                    Kelola stok bahan baku, resep, perlengkapan, dan pemasok.
                 </p>
             </div>
 
             <!-- Button Primary: Height 44px, Emerald Green -->
-            <button onclick="document.getElementById('addMaterialModal').classList.remove('hidden')"
+            <button onclick="openGrowposDialog('addMaterialModal')"
                 class="inline-flex items-center justify-center gap-2 px-5 text-xs font-semibold text-white transition-colors rounded-md shadow-sm h-11 bg-primary-600 hover:bg-primary-700 active:bg-primary-900 font-body md:text-sm shrink-0">
                 <x-icon class="text-xs fa-solid fa-plus" />
                 <span>Tambah Bahan Baku</span>
@@ -73,7 +73,7 @@
         <!-- Table Container (Spesifikasi GrowPOS: Row Height 48px, bg surface-100 header) -->
         <div class="mb-6 overflow-hidden border rounded-lg shadow-sm bg-surface-0 border-border-200">
             <div class="w-full overflow-x-auto [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar-track]:bg-surface-100 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-ink-400">
-                <table class="w-full text-left border-collapse whitespace-nowrap">
+                <div class="data-table-frame" role="region" tabindex="0" aria-label="Tabel data. Geser horizontal untuk melihat kolom lainnya."><table class="data-table w-full text-left border-collapse whitespace-nowrap">
                     <thead>
                         <tr
                             class="h-12 text-xs font-semibold tracking-wider uppercase border-b bg-surface-100 border-border-200 font-heading text-ink-700">
@@ -151,9 +151,9 @@
                                         <button
                                             onclick="openStockModal('{{ $item->id }}', '{{ addslashes($item->name) }}', '{{ $item->unit }}')"
                                             class="inline-flex items-center gap-1.5 h-8 px-3 text-xs font-semibold text-primary-700 bg-primary-50 hover:bg-primary-600 hover:text-white rounded-md transition-colors"
-                                            title="Update Stok">
+                                            title="Ubah stok">
                                             <x-icon class="text-xs fa-solid fa-pen-to-square" />
-                                            <span>Update Stok</span>
+                                            <span>Ubah stok</span>
                                         </button>
                                     </div>
                                 </td>
@@ -178,7 +178,7 @@
                             </tr>
                         @endforelse
                     </tbody>
-                </table>
+                </table></div>
             </div>
         </div>
 
@@ -195,7 +195,7 @@
 
             <div class="flex items-center justify-between pb-3 mb-4 border-b border-border-200">
                 <h3 class="text-lg font-semibold font-heading text-ink-900">Tambah Bahan Baku</h3>
-                <button type="button" onclick="document.getElementById('addMaterialModal').classList.add('hidden')"
+                <button type="button" onclick="closeGrowposDialog('addMaterialModal')"
                     class="p-1 text-ink-400 hover:text-ink-900">
                     <x-icon class="text-base fa-solid fa-xmark" />
                 </button>
@@ -234,14 +234,14 @@
                     <label for="field-min_stock" class="block font-body text-xs font-semibold text-ink-900 mb-1.5">Min. Stok Warning</label>
                     <input id="field-min_stock" type="number" name="min_stock" value="5" min="1" required
                         class="w-full px-3 font-mono text-xs font-semibold transition-all border rounded-sm outline-none h-11 text-ink-900 bg-surface-0 border-border-200 focus:border-primary-600">
-                    <p class="font-body text-[11px] text-ink-400 mt-1">Sistem akan memberi peringatan jika stok di
+                    <p class="font-body text-xs text-ink-400 mt-1">Sistem akan memberi peringatan jika stok di
                         bawah batas ini.</p>
                 </div>
 
                 <!-- Action Buttons -->
                 <div class="flex items-center gap-3 pt-3">
                     <button type="button"
-                        onclick="document.getElementById('addMaterialModal').classList.add('hidden')"
+                        onclick="closeGrowposDialog('addMaterialModal')"
                         class="flex-1 text-xs font-semibold transition-colors rounded-md h-11 bg-surface-100 hover:bg-border-200 text-ink-900 font-body">
                         Batal
                     </button>
@@ -260,7 +260,7 @@
         <div class="w-full p-6 border rounded-lg shadow-lg bg-surface-0 max-w-modal-sm border-border-200">
 
             <div class="flex items-center justify-between pb-3 mb-4 border-b border-border-200">
-                <h3 id="stockModalTitle" class="text-lg font-semibold font-heading text-ink-900">Update Stok</h3>
+                <h3 id="stockModalTitle" class="text-lg font-semibold font-heading text-ink-900">Ubah stok</h3>
                 <button type="button" onclick="closeStockModal()" class="p-1 text-ink-400 hover:text-ink-900">
                     <x-icon class="text-base fa-solid fa-xmark" />
                 </button>
@@ -271,20 +271,19 @@
                 <input type="hidden" name="material_id" id="stockMaterialId">
 
                 <div>
-                    <label for="typeSelect" class="block font-body text-xs font-semibold text-ink-900 mb-1.5">Tipe Mutasi Stok</label>
+                    <label for="typeSelect" class="block font-body text-xs font-semibold text-ink-900 mb-1.5">Jenis perubahan</label>
                     <select name="type" id="typeSelect" onchange="togglePemasokFields()"
                         class="w-full px-3 text-xs transition-all border rounded-sm outline-none h-11 font-body text-ink-900 bg-surface-0 border-border-200 focus:border-primary-600">
-                        <option value="stock_in">Barang Masuk / Restock (+)</option>
-                        <option value="stock_out">Barang Keluar / Pemakaian (-)</option>
-                        <option value="adjustment">Hitung fisik (jumlah stok akhir)</option>
+                        <option value="stock_in">Stok masuk (+)</option>
+                        <option value="stock_out">Stok keluar (−)</option>
+                        <option value="adjustment">Sesuaikan jumlah stok</option>
                     </select>
                 </div>
 
                 <!-- Pemasok Info Box (Shown when stock_in) -->
                 <div id="supplierFields" class="p-3 space-y-3 border rounded-md bg-primary-50 border-primary-100">
                     <div>
-                        <label for="field-supplier_id" class="block font-body text-[11px] font-semibold text-primary-700 mb-1">Pilih
-                            Pemasok</label>
+                        <label for="field-supplier_id" class="block font-body text-xs font-semibold text-primary-700 mb-1">Pilih pemasok</label>
                         <select id="field-supplier_id" name="supplier_id"
                             class="w-full h-10 px-3 text-xs border rounded-sm outline-none font-body text-ink-900 bg-surface-0 border-border-200 focus:border-primary-600">
                             <option value="">-- Tanpa Pemasok --</option>
@@ -294,7 +293,7 @@
                         </select>
                     </div>
                     <div>
-                        <label for="field-purchase_price" class="block font-body text-[11px] font-semibold text-primary-700 mb-1">Harga Beli
+                        <label for="field-purchase_price" class="block font-body text-xs font-semibold text-primary-700 mb-1">Harga beli
                             Satuan (Rp)</label>
                         <input id="field-purchase_price" type="text" data-rupiah-input name="purchase_price" placeholder="0"
                             class="w-full h-10 px-3 font-mono text-xs font-semibold border rounded-sm outline-none text-ink-900 bg-surface-0 border-border-200 focus:border-primary-600">
@@ -324,7 +323,7 @@
                     </button>
                     <button type="submit"
                         class="flex-1 text-xs font-semibold text-white transition-colors rounded-md shadow-sm h-11 bg-primary-600 hover:bg-primary-700 active:bg-primary-900 font-body">
-                        Simpan Update
+                        Simpan perubahan
                     </button>
                 </div>
             </form>
@@ -344,8 +343,9 @@
                 </button>
             </div>
 
-            <div class="flex-1 overflow-y-auto [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar-track]:bg-surface-100 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-ink-400">
-                <table class="w-full text-left border-collapse whitespace-nowrap">
+            <div class="data-table-frame flex-1 overflow-x-auto overflow-y-auto [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar-track]:bg-surface-100 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-ink-400" role="region" tabindex="0" aria-labelledby="historyModalTitle" aria-describedby="historyScrollHint">
+                <p id="historyScrollHint" class="sr-only">Geser horizontal untuk melihat kolom lainnya.</p>
+                <table class="data-table w-full text-left border-collapse whitespace-nowrap">
                     <thead class="sticky top-0 border-b bg-surface-100 border-border-200">
                         <tr class="text-[11px] font-heading font-semibold text-ink-700 uppercase tracking-wider">
                             <th class="px-4 py-2.5">Waktu</th>
@@ -380,20 +380,20 @@
 
         function openStockModal(id, name, unit) {
             document.getElementById('stockMaterialId').value = id;
-            document.getElementById('stockModalTitle').innerText = 'Update Stok: ' + name;
+            document.getElementById('stockModalTitle').innerText = 'Ubah stok: ' + name;
             document.getElementById('displayUnit').innerText = 'Satuan: ' + unit;
-            document.getElementById('updateStockModal').classList.remove('hidden');
+            openGrowposDialog('updateStockModal');
             togglePemasokFields();
         }
 
         function closeStockModal() {
-            document.getElementById('updateStockModal').classList.add('hidden');
+            closeGrowposDialog('updateStockModal');
         }
 
         function openHistoryModal(id, name) {
             const content = document.getElementById('historyContent');
             document.getElementById('historyModalTitle').innerText = 'Riwayat Mutasi: ' + name;
-            document.getElementById('historyModal').classList.remove('hidden');
+            openGrowposDialog('historyModal');
 
             content.innerHTML =
                 '<tr><td colspan="5" class="py-8 text-xs text-center text-ink-400 font-body">Memuat riwayat...</td></tr>';
@@ -437,7 +437,7 @@
         }
 
         function closeHistoryModal() {
-            document.getElementById('historyModal').classList.add('hidden');
+            closeGrowposDialog('historyModal');
         }
     </script>
 </x-app-layout>

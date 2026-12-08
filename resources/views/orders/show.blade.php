@@ -7,7 +7,7 @@
         <!-- Navigation Top Bar -->
         <x-page-header split class="no-print-area">
             <a href="{{ route('orders.index') }}"
-                class="inline-flex items-center gap-2 text-xs font-semibold transition-colors font-body text-ink-700 hover:text-primary-600">
+                class="app-action-link text-xs text-ink-700">
                 <x-icon class="text-xs fa-solid fa-arrow-left" />
                 <span>Kembali ke Riwayat Transaksi</span>
             </a>
@@ -28,20 +28,29 @@
                 </div>
             @elseif($order->payment_status === 'unpaid' && $order->payment_method === 'cash')
                 @php($remainingPayment = max(0, $order->grand_total - $order->paid_amount + $order->change_amount))
-                <form method="POST" action="{{ route('orders.payments', $order) }}" class="overflow-hidden border rounded-lg shadow-sm bg-surface-0 border-border-200">
-                    @csrf
-                    <input type="hidden" name="operation_key" value="{{ old('operation_key', (string) Illuminate\Support\Str::uuid()) }}">
-                    <div class="flex items-start gap-3 p-5 border-b bg-primary-50/60 border-primary-100">
+                <div class="flex flex-wrap items-center justify-between gap-4 p-5 border rounded-lg shadow-sm bg-surface-0 border-border-200">
+                    <div class="flex items-center gap-3">
                         <span class="flex items-center justify-center w-10 h-10 rounded-md bg-primary-100 text-primary-700 shrink-0"><x-icon class="fa-solid fa-hand-holding-dollar" /></span>
-                        <div class="flex-1"><h2 class="text-sm font-semibold text-ink-900">Terima Pembayaran Bon</h2><p class="mt-0.5 text-[11px] leading-relaxed text-ink-700">Catat uang muka atau pelunasan tunai ke shift aktif.</p></div>
-                        <div class="text-right"><p class="text-[10px] uppercase tracking-wider font-bold text-ink-400">Sisa</p><p class="font-mono text-sm font-semibold text-primary-700">Rp {{ number_format($remainingPayment, 0, ',', '.') }}</p></div>
+                        <div><h2 class="text-sm font-semibold text-ink-900">Sisa pembayaran</h2><p class="font-mono text-sm font-semibold text-primary-700">Rp {{ number_format($remainingPayment, 0, ',', '.') }}</p></div>
                     </div>
-                    <div class="p-5 space-y-4">
-                        <div><label class="block mb-1.5 text-xs font-semibold text-ink-700">Nominal Diterima</label><div class="relative"><span class="absolute text-xs font-semibold -translate-y-1/2 left-3 top-1/2 text-ink-400">Rp</span><input class="w-full h-11 pl-10 pr-3 text-sm border rounded-md border-border-200 focus:border-primary-500 focus:ring-primary-500" type="text" data-rupiah-input name="amount" min="1" max="{{ $remainingPayment }}" required placeholder="0"></div></div>
-                        <div><label for="field-reason" class="block mb-1.5 text-xs font-semibold text-ink-700">Catatan Pembayaran</label><input id="field-reason" class="w-full h-11 px-3 text-sm border rounded-md border-border-200 focus:border-primary-500 focus:ring-primary-500" name="reason" maxlength="500" required placeholder="Contoh: DP tahap 1 atau pelunasan"></div>
-                        <button class="inline-flex items-center justify-center w-full h-11 gap-2 text-xs font-semibold text-white rounded-md bg-primary-600 hover:bg-primary-700"><x-icon class="fa-solid fa-plus" /> Catat Pembayaran</button>
+                    <button type="button" onclick="openGrowposDialog('orderPaymentModal')" class="inline-flex items-center justify-center h-10 gap-2 px-4 text-xs font-semibold text-white rounded-md bg-primary-600 hover:bg-primary-700"><x-icon class="fa-solid fa-plus" /> Catat pembayaran</button>
+                </div>
+
+                <div data-dialog id="orderPaymentModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink-900/40 backdrop-blur-[2px] hidden">
+                    <div class="w-full max-w-md p-5 border rounded-lg shadow-xl bg-surface-0 border-border-200">
+                        <div class="flex items-start justify-between gap-4 pb-4 mb-4 border-b border-border-200">
+                            <div><h2 class="text-base font-semibold text-ink-900">Catat pembayaran</h2><p class="mt-1 text-xs text-ink-500">Sisa bon Rp {{ number_format($remainingPayment, 0, ',', '.') }}</p></div>
+                            <button type="button" data-dialog-close onclick="closeGrowposDialog('orderPaymentModal')" aria-label="Tutup" class="inline-flex items-center justify-center w-9 h-9 rounded-md text-ink-500 hover:bg-surface-100">&times;</button>
+                        </div>
+                        <form method="POST" action="{{ route('orders.payments', $order) }}" class="space-y-4">
+                            @csrf
+                            <input type="hidden" name="operation_key" value="{{ old('operation_key', (string) Illuminate\Support\Str::uuid()) }}">
+                            <div><label for="payment_amount" class="block mb-1.5 text-xs font-semibold text-ink-700">Nominal diterima</label><div class="relative"><span class="absolute text-xs font-semibold -translate-y-1/2 left-3 top-1/2 text-ink-400">Rp</span><input id="payment_amount" class="w-full h-11 pl-10 pr-3 text-sm border rounded-md border-border-200 focus:border-primary-500 focus:ring-primary-500" type="text" data-rupiah-input name="amount" min="1" max="{{ $remainingPayment }}" required value="{{ old('amount') }}" placeholder="0"></div></div>
+                            <div><label for="payment_reason" class="block mb-1.5 text-xs font-semibold text-ink-700">Catatan</label><input id="payment_reason" class="w-full h-11 px-3 text-sm border rounded-md border-border-200 focus:border-primary-500 focus:ring-primary-500" name="reason" maxlength="500" required value="{{ old('reason') }}" placeholder="Contoh: DP atau pelunasan"></div>
+                            <div class="flex justify-end gap-2"><button type="button" data-dialog-close onclick="closeGrowposDialog('orderPaymentModal')" class="h-10 px-4 text-xs font-semibold border rounded-md border-border-200">Batal</button><button class="inline-flex items-center justify-center h-10 gap-2 px-4 text-xs font-semibold text-white rounded-md bg-primary-600 hover:bg-primary-700">Simpan pembayaran</button></div>
+                        </form>
                     </div>
-                </form>
+                </div>
 
                 @if(auth()->user()->role === 'admin' && $order->paid_amount == 0)
                     <details class="overflow-hidden border rounded-lg bg-surface-0 border-border-200 group">
@@ -80,8 +89,8 @@
         </section>
 
         <div class="flex gap-3 justify-center my-4 no-print-area">
-            <a class="underline" target="_blank" rel="noopener" href="{{ route('orders.print', ['id' => $order->id, 'paper' => 58]) }}">Cetak 58 mm</a>
-            <a class="underline" target="_blank" rel="noopener" href="{{ route('orders.print', ['id' => $order->id, 'paper' => 80]) }}">Cetak 80 mm</a>
+            <a class="app-action-link text-xs" target="_blank" rel="noopener" href="{{ route('orders.print', ['id' => $order->id, 'paper' => 58]) }}">Cetak 58 mm</a>
+            <a class="app-action-link text-xs" target="_blank" rel="noopener" href="{{ route('orders.print', ['id' => $order->id, 'paper' => 80]) }}">Cetak 80 mm</a>
         </div>
         <!-- Digital Receipt Card Simulation -->
         <div id="receipt"

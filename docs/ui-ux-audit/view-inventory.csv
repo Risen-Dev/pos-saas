@@ -1,0 +1,119 @@
+path,kind,lines,sha256_short,runtime_review_note
+resources/views/admin/withdrawals/index.blade.php,page/view; see route-inventory and audit coverage,96,d38816ff3be7,source only: requires platform-admin fixture
+resources/views/auth/confirm-password.blade.php,page/view; see route-inventory and audit coverage,15,dcdaa719f391,source only: password confirmation state not triggered
+resources/views/auth/forgot-password.blade.php,page/view; see route-inventory and audit coverage,16,4928f701841f,browser screenshot/DOM; see runtime-pages or runtime-secondary
+resources/views/auth/login.blade.php,page/view; see route-inventory and audit coverage,66,03540e00264b,browser screenshot/DOM; see runtime-pages or runtime-secondary
+resources/views/auth/register.blade.php,page/view; see route-inventory and audit coverage,68,cc7d9bc9a08e,browser screenshot/DOM; see runtime-pages or runtime-secondary
+resources/views/auth/reset-password.blade.php,page/view; see route-inventory and audit coverage,41,ffe3fc85b0d2,source only: reset token absent
+resources/views/auth/verify-email.blade.php,page/view; see route-inventory and audit coverage,32,a80dbbc84a6b,source only: unverified account absent
+resources/views/billing/index.blade.php,page/view; see route-inventory and audit coverage,317,1c39a1d88927,browser screenshot/DOM; see runtime-pages or runtime-secondary
+resources/views/billing/invoice.blade.php,page/view; see route-inventory and audit coverage,238,02891eb64f48,source only: invoice fixture absent
+resources/views/business/edit.blade.php,page/view; see route-inventory and audit coverage,25,00cdf3f4d7f9,browser screenshot/DOM; see runtime-pages or runtime-secondary
+resources/views/cash/index.blade.php,page/view; see route-inventory and audit coverage,204,0ef89305b29b,browser screenshot/DOM; see runtime-pages or runtime-secondary
+resources/views/categories/index.blade.php,page/view; see route-inventory and audit coverage,178,a0838984dca2,browser screenshot/DOM; see runtime-pages or runtime-secondary
+resources/views/components/application-logo.blade.php,reusable component; source inventory,3,ad0b1c3fa2a8,"not standalone page; rendered use sampled through host routes, states incomplete"
+resources/views/components/auth/field.blade.php,reusable component; source inventory,7,023bb338a31f,"not standalone page; rendered use sampled through host routes, states incomplete"
+resources/views/components/auth/shell.blade.php,reusable component; source inventory,39,d298792b1bad,"not standalone page; rendered use sampled through host routes, states incomplete"
+resources/views/components/auth-session-status.blade.php,reusable component; source inventory,7,380b89ba08f5,"not standalone page; rendered use sampled through host routes, states incomplete"
+resources/views/components/business-overview.blade.php,reusable component; source inventory,5,6dd583dfc34f,"not standalone page; rendered use sampled through host routes, states incomplete"
+resources/views/components/button.blade.php,reusable component; source inventory,15,348ed36399b7,"not standalone page; rendered use sampled through host routes, states incomplete"
+resources/views/components/card.blade.php,reusable component; source inventory,10,b93a85132d03,"not standalone page; rendered use sampled through host routes, states incomplete"
+resources/views/components/danger-button.blade.php,reusable component; source inventory,3,fe2ecafdfdf0,"not standalone page; rendered use sampled through host routes, states incomplete"
+resources/views/components/dropdown-link.blade.php,reusable component; source inventory,1,f9efed8927f3,"not standalone page; rendered use sampled through host routes, states incomplete"
+resources/views/components/dropdown.blade.php,reusable component; source inventory,35,60fd30e10f2b,"not standalone page; rendered use sampled through host routes, states incomplete"
+resources/views/components/icon.blade.php,reusable component; source inventory,13,7c42d667106f,"not standalone page; rendered use sampled through host routes, states incomplete"
+resources/views/components/input-error.blade.php,reusable component; source inventory,9,69bf80900ce5,"not standalone page; rendered use sampled through host routes, states incomplete"
+resources/views/components/input-label.blade.php,reusable component; source inventory,5,ae90330137ff,"not standalone page; rendered use sampled through host routes, states incomplete"
+resources/views/components/landing/cta-section.blade.php,reusable component; source inventory,16,3e126d16b0f0,"not standalone page; rendered use sampled through host routes, states incomplete"
+resources/views/components/landing/feature-card.blade.php,reusable component; source inventory,39,f1b0206e146f,"not standalone page; rendered use sampled through host routes, states incomplete"
+resources/views/components/landing/footer.blade.php,reusable component; source inventory,1,17c6b8775ecf,"not standalone page; rendered use sampled through host routes, states incomplete"
+resources/views/components/landing/hero.blade.php,reusable component; source inventory,58,ade754a0160c,"not standalone page; rendered use sampled through host routes, states incomplete"
+resources/views/components/landing/nav-link.blade.php,reusable component; source inventory,3,55ceff433fe1,"not standalone page; rendered use sampled through host routes, states incomplete"
+resources/views/components/landing/navbar.blade.php,reusable component; source inventory,48,308e58725c3e,"not standalone page; rendered use sampled through host routes, states incomplete"
+resources/views/components/landing/pricing-card.blade.php,reusable component; source inventory,85,cfecedb167e7,"not standalone page; rendered use sampled through host routes, states incomplete"
+resources/views/components/modal.blade.php,reusable component; source inventory,81,f85dcebef79f,"not standalone page; rendered use sampled through host routes, states incomplete"
+resources/views/components/nav-link.blade.php,reusable component; source inventory,11,68dd26a31175,"not standalone page; rendered use sampled through host routes, states incomplete"
+resources/views/components/page-header.blade.php,reusable component; source inventory,7,e52f998e64c8,"not standalone page; rendered use sampled through host routes, states incomplete"
+resources/views/components/password-toggle.blade.php,reusable component; source inventory,17,605b31eab1a6,"not standalone page; rendered use sampled through host routes, states incomplete"
+resources/views/components/primary-button.blade.php,reusable component; source inventory,3,48d3a3b0d0e1,"not standalone page; rendered use sampled through host routes, states incomplete"
+resources/views/components/responsive-nav-link.blade.php,reusable component; source inventory,11,0ad49bc62021,"not standalone page; rendered use sampled through host routes, states incomplete"
+resources/views/components/secondary-button.blade.php,reusable component; source inventory,3,52266b595818,"not standalone page; rendered use sampled through host routes, states incomplete"
+resources/views/components/sidebar-link.blade.php,reusable component; source inventory,12,c44c3ff51051,"not standalone page; rendered use sampled through host routes, states incomplete"
+resources/views/components/skeleton.blade.php,reusable component; source inventory,11,3ad4003b2d57,"not standalone page; rendered use sampled through host routes, states incomplete"
+resources/views/components/text-input.blade.php,reusable component; source inventory,4,b5c4b7e4cd1b,"not standalone page; rendered use sampled through host routes, states incomplete"
+resources/views/components/toast-stack.blade.php,reusable component; source inventory,53,8e0116d31ce6,"not standalone page; rendered use sampled through host routes, states incomplete"
+resources/views/customers/index.blade.php,page/view; see route-inventory and audit coverage,283,c47398ec9160,browser screenshot/DOM; see runtime-pages or runtime-secondary
+resources/views/customers/show.blade.php,page/view; see route-inventory and audit coverage,63,a03bc57a2495,browser screenshot/DOM; see runtime-pages or runtime-secondary
+resources/views/dashboard/index.blade.php,page/view; see route-inventory and audit coverage,386,7c26b32bc775,browser screenshot/DOM; see runtime-pages or runtime-secondary
+resources/views/dashboard.blade.php,page/view; see route-inventory and audit coverage,17,062ddb4dc3e7,source only: no controller/route reference found; likely legacy
+resources/views/discounts/create.blade.php,page/view; see route-inventory and audit coverage,176,2858a67eb2da,browser screenshot/DOM; see runtime-pages or runtime-secondary
+resources/views/discounts/edit.blade.php,page/view; see route-inventory and audit coverage,153,4d55d2aa80d1,source only: no discount fixture
+resources/views/discounts/index.blade.php,page/view; see route-inventory and audit coverage,263,bdade80dbc24,browser screenshot/DOM; see runtime-pages or runtime-secondary
+resources/views/employees/index.blade.php,page/view; see route-inventory and audit coverage,296,407f169654af,browser screenshot/DOM; see runtime-pages or runtime-secondary
+resources/views/finance/index.blade.php,page/view; see route-inventory and audit coverage,427,b74514b7f83e,browser screenshot/DOM; see runtime-pages or runtime-secondary
+resources/views/finance/withdrawals.blade.php,page/view; see route-inventory and audit coverage,185,a85e4769abb5,source only: no current route/view reference found; likely legacy
+resources/views/getting-started/index.blade.php,page/view; see route-inventory and audit coverage,76,5d82059d8454,browser screenshot/DOM; see runtime-pages or runtime-secondary
+resources/views/help/index.blade.php,page/view; see route-inventory and audit coverage,49,cd570696054c,browser screenshot/DOM; see runtime-pages or runtime-secondary
+resources/views/inventory/history.blade.php,page/view; see route-inventory and audit coverage,71,210576077465,browser screenshot/DOM; see runtime-pages or runtime-secondary
+resources/views/inventory/index.blade.php,page/view; see route-inventory and audit coverage,163,d67d096fb31c,browser screenshot/DOM; see runtime-pages or runtime-secondary
+resources/views/kitchen/index.blade.php,page/view; see route-inventory and audit coverage,95,f739aca99a70,browser screenshot/DOM; see runtime-pages or runtime-secondary
+resources/views/landing.blade.php,page/view; see route-inventory and audit coverage,197,ada3ef64d136,browser screenshot/DOM; see runtime-pages or runtime-secondary
+resources/views/layouts/app.blade.php,shell/layout; source and runtime sampled,103,a5837ad4a6a2,host shell sampled owner/cashier/guest; standalone view not routed
+resources/views/layouts/cashier-sidebar.blade.php,shell/layout; source and runtime sampled,60,8d288e75eb02,host shell sampled owner/cashier/guest; standalone view not routed
+resources/views/layouts/guest.blade.php,shell/layout; source and runtime sampled,35,30e53ea57a6d,host shell sampled owner/cashier/guest; standalone view not routed
+resources/views/layouts/navbar.blade.php,shell/layout; source and runtime sampled,29,f84be0cced8e,host shell sampled owner/cashier/guest; standalone view not routed
+resources/views/layouts/navigation.blade.php,shell/layout; source and runtime sampled,75,95d4a253e5b8,host shell sampled owner/cashier/guest; standalone view not routed
+resources/views/layouts/sidebar.blade.php,shell/layout; source and runtime sampled,210,7f310523c27e,host shell sampled owner/cashier/guest; standalone view not routed
+resources/views/layouts/user-menu.blade.php,shell/layout; source and runtime sampled,73,0d74e99fbc20,host shell sampled owner/cashier/guest; standalone view not routed
+resources/views/loyalty/card.blade.php,page/view; see route-inventory and audit coverage,192,aaeab17260fc,source only: signed card token not exercised
+resources/views/mail/growpos.blade.php,transactional email; source inventory only,7,97c29c86524e,email artifact; no email delivery/preview fixture
+resources/views/mail/notification-inline.blade.php,transactional email; source inventory only,14,53bbc293cf0b,email artifact; no email delivery/preview fixture
+resources/views/mail/notification-text.blade.php,transactional email; source inventory only,16,df0d1cbc2b9e,email artifact; no email delivery/preview fixture
+resources/views/material/index.blade.php,page/view; see route-inventory and audit coverage,443,da2aafff6c2a,browser screenshot/DOM; see runtime-pages or runtime-secondary
+resources/views/menu/configure.blade.php,page/view; see route-inventory and audit coverage,80,5da331b91bda,browser screenshot/DOM; see runtime-pages or runtime-secondary
+resources/views/orders/create.blade.php,page/view; see route-inventory and audit coverage,24,481670d05798,source only: no current route/view reference found; likely legacy
+resources/views/orders/index.blade.php,page/view; see route-inventory and audit coverage,133,b043fc2e1063,browser screenshot/DOM; see runtime-pages or runtime-secondary
+resources/views/orders/print.blade.php,page/view; see route-inventory and audit coverage,164,a63164d6c946,browser screenshot/DOM; see runtime-pages or runtime-secondary
+resources/views/orders/show.blade.php,page/view; see route-inventory and audit coverage,263,88e4af18ed67,browser screenshot/DOM; see runtime-pages or runtime-secondary
+resources/views/payments/review.blade.php,page/view; see route-inventory and audit coverage,19,ddff704d94fd,browser screenshot/DOM; see runtime-pages or runtime-secondary
+resources/views/pos/index.blade.php,page/view; see route-inventory and audit coverage,1208,27227faad3d7,browser screenshot/DOM; see runtime-pages or runtime-secondary
+resources/views/pos/order-show.blade.php,page/view; see route-inventory and audit coverage,97,378bafe079ad,source only: requires cashier-owned order fixture
+resources/views/products/create.blade.php,page/view; see route-inventory and audit coverage,58,99631865027f,browser screenshot/DOM; see runtime-pages or runtime-secondary
+resources/views/products/edit.blade.php,page/view; see route-inventory and audit coverage,280,20e81bebb787,browser screenshot/DOM; see runtime-pages or runtime-secondary
+resources/views/products/index.blade.php,page/view; see route-inventory and audit coverage,288,cd02f5e97ea6,browser screenshot/DOM; see runtime-pages or runtime-secondary
+resources/views/products/label.blade.php,page/view; see route-inventory and audit coverage,41,4a350dde8501,browser screenshot/DOM; see runtime-pages or runtime-secondary
+resources/views/products/partials/retail.blade.php,partial; source inventory,43,c5accb2c9463,not standalone route; host page or source inspected
+resources/views/profile/edit.blade.php,page/view; see route-inventory and audit coverage,164,7ce789f0e38d,browser screenshot/DOM; see runtime-pages or runtime-secondary
+resources/views/profile/index.blade.php,page/view; see route-inventory and audit coverage,243,b9e806ac6dc6,browser screenshot/DOM; see runtime-pages or runtime-secondary
+resources/views/profile/partials/delete-user-form.blade.php,partial; source inventory,56,32ed535e6f28,not standalone route; host page or source inspected
+resources/views/profile/partials/update-password-form.blade.php,partial; source inventory,54,db63f278bc75,not standalone route; host page or source inspected
+resources/views/profile/partials/update-profile-information-form.blade.php,partial; source inventory,61,6b2e439b6b39,not standalone route; host page or source inspected
+resources/views/purchases/create.blade.php,page/view; see route-inventory and audit coverage,27,53d10aae17bf,browser screenshot/DOM; see runtime-pages or runtime-secondary
+resources/views/purchases/index.blade.php,page/view; see route-inventory and audit coverage,1,50fcda57bfce,browser screenshot/DOM; see runtime-pages or runtime-secondary
+resources/views/purchases/show.blade.php,page/view; see route-inventory and audit coverage,1,cb2e752c3164,source only: no purchase order fixture
+resources/views/reports/ai-analysis.blade.php,page/view; see route-inventory and audit coverage,486,f8b3d83eeb59,"route checked, returned expected 403 for Growth; Scale fixture absent"
+resources/views/reports/exports-list.blade.php,page/view; see route-inventory and audit coverage,194,753e64d6158c,browser screenshot/DOM; see runtime-pages or runtime-secondary
+resources/views/reports/index.blade.php,page/view; see route-inventory and audit coverage,530,6055e512a0d4,browser screenshot/DOM; see runtime-pages or runtime-secondary
+resources/views/reports/partials/cash-summary.blade.php,partial; source inventory,80,4f2296a6bf14,not standalone route; host page or source inspected
+resources/views/services/index.blade.php,page/view; see route-inventory and audit coverage,66,b0e891288214,browser screenshot/DOM; see runtime-pages or runtime-secondary
+resources/views/settings/index.blade.php,page/view; see route-inventory and audit coverage,303,959052ca3ca2,browser screenshot/DOM; see runtime-pages or runtime-secondary
+resources/views/shifts/index.blade.php,page/view; see route-inventory and audit coverage,326,f63322e438f6,browser screenshot/DOM; see runtime-pages or runtime-secondary
+resources/views/stocktakes/index.blade.php,page/view; see route-inventory and audit coverage,1,e3ee917f9603,browser screenshot/DOM; see runtime-pages or runtime-secondary
+resources/views/stocktakes/show.blade.php,page/view; see route-inventory and audit coverage,1,eaeb1c1935f3,browser screenshot/DOM; see runtime-pages or runtime-secondary
+resources/views/suppliers/index.blade.php,page/view; see route-inventory and audit coverage,301,362b6d66dc17,browser screenshot/DOM; see runtime-pages or runtime-secondary
+resources/views/tenants/add.blade.php,page/view; see route-inventory and audit coverage,19,a99b17537c7c,browser screenshot/DOM; see runtime-pages or runtime-secondary
+resources/views/tenants/create.blade.php,page/view; see route-inventory and audit coverage,18,b6f3075ea960,source only: admin without tenant fixture not exercised
+resources/views/tenants/edit.blade.php,page/view; see route-inventory and audit coverage,127,6665ec31810a,browser screenshot/DOM; see runtime-pages or runtime-secondary
+resources/views/tenants/index.blade.php,page/view; see route-inventory and audit coverage,243,88054a3847cb,browser screenshot/DOM; see runtime-pages or runtime-secondary
+resources/views/tenants/partials-form.blade.php,partial; source inventory,29,f0b834a161ec,included by tenants/create and tenants/add; host add view observed
+resources/views/vendor/notifications/email.blade.php,framework pagination template; excluded from product UI judgment,200,9fe3fc3237ae,not standalone GrowPOS UI; framework pagination implementation
+resources/views/vendor/pagination/bootstrap-3.blade.php,framework pagination template; excluded from product UI judgment,1,61b8c49277fe,not standalone GrowPOS UI; framework pagination implementation
+resources/views/vendor/pagination/bootstrap-4.blade.php,framework pagination template; excluded from product UI judgment,1,61b8c49277fe,not standalone GrowPOS UI; framework pagination implementation
+resources/views/vendor/pagination/bootstrap-5.blade.php,framework pagination template; excluded from product UI judgment,1,61b8c49277fe,not standalone GrowPOS UI; framework pagination implementation
+resources/views/vendor/pagination/semantic-ui.blade.php,framework pagination template; excluded from product UI judgment,1,61b8c49277fe,not standalone GrowPOS UI; framework pagination implementation
+resources/views/vendor/pagination/simple-bootstrap-3.blade.php,framework pagination template; excluded from product UI judgment,1,5afbf551ef77,not standalone GrowPOS UI; framework pagination implementation
+resources/views/vendor/pagination/simple-bootstrap-4.blade.php,framework pagination template; excluded from product UI judgment,1,5afbf551ef77,not standalone GrowPOS UI; framework pagination implementation
+resources/views/vendor/pagination/simple-bootstrap-5.blade.php,framework pagination template; excluded from product UI judgment,1,5afbf551ef77,not standalone GrowPOS UI; framework pagination implementation
+resources/views/vendor/pagination/simple-tailwind.blade.php,framework pagination template; excluded from product UI judgment,25,b3980b073195,not standalone GrowPOS UI; framework pagination implementation
+resources/views/vendor/pagination/tailwind.blade.php,framework pagination template; excluded from product UI judgment,111,b2479608dfe0,not standalone GrowPOS UI; framework pagination implementation
+resources/views/workspace/settings.blade.php,page/view; see route-inventory and audit coverage,74,d4e3ac2f53eb,browser screenshot/DOM; see runtime-pages or runtime-secondary

@@ -8,6 +8,8 @@ class StockMovementController extends Controller
 {
     public function index()
     {
-        return StockMovement::with(['product', 'material', 'user'])->latest()->paginate(20);
+        $movements = StockMovement::with(['product', 'material', 'user'])->latest()->paginate(20);
+
+        return view('inventory.history', compact('movements'));
     }
 }

@@ -105,7 +105,7 @@
                                 Bayar Sekarang
                             </button>
                             <button id="btnCheckStatus" onclick="checkInvoiceStatus()"
-                                class="px-4 py-2 text-xs font-semibold underline text-ink-500 hover:text-ink-700">
+                                class="app-action-link text-xs text-ink-700">
                                 Sudah bayar? Cek status manual
                             </button>
                         @else
@@ -123,9 +123,9 @@
                             </a>
                         </div>
                     @elseif ($invoice->status === 'paid')
-                        <div role="status" class="w-full p-4 border rounded-xl bg-amber-50 border-amber-200 text-amber-900">Pembayaran diterima. Aktivasi paket sedang diperiksa; jangan membayar ulang. <button id="btnCheckStatus" onclick="checkInvoiceStatus()" class="block mt-3 font-semibold underline">Periksa aktivasi</button></div>
+                        <div role="status" class="w-full p-4 border rounded-xl bg-amber-50 border-amber-200 text-amber-900">Pembayaran diterima. Aktivasi paket sedang diperiksa; jangan membayar ulang. <button id="btnCheckStatus" onclick="checkInvoiceStatus()" class="app-action-link mt-3 text-xs">Periksa aktivasi</button></div>
                     @else
-                        <div role="status" class="w-full p-4 border rounded-xl bg-red-50 border-red-200 text-red-800">Tagihan {{ $invoice->status === 'expired' ? 'kedaluwarsa' : 'dibatalkan atau gagal' }}. Jika saldo sudah terpotong, periksa status sebelum membuat tagihan baru. <button id="btnCheckStatus" onclick="checkInvoiceStatus()" class="block mt-3 font-semibold underline">Periksa pembayaran</button></div>
+                        <div role="status" class="w-full p-4 border rounded-xl bg-red-50 border-red-200 text-red-800">Tagihan {{ $invoice->status === 'expired' ? 'kedaluwarsa' : 'dibatalkan atau gagal' }}. Jika saldo sudah terpotong, periksa status sebelum membuat tagihan baru. <button id="btnCheckStatus" onclick="checkInvoiceStatus()" class="app-action-link mt-3 text-xs">Periksa pembayaran</button></div>
                     @endif
                     <p data-payment-feedback role="status" aria-live="polite" class="hidden w-full rounded-lg border border-amber-200 bg-amber-50 p-3 text-left text-sm text-amber-900"></p>
                 </div>

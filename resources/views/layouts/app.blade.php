@@ -29,7 +29,15 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
-<body class="antialiased font-body text-ink-900 bg-surface-100 selection:bg-primary-100 selection:text-primary-700">
+@php
+    $cashierWorkspace = auth()->user()->role === 'kasir'
+        && request()->routeIs('kitchen.*', 'services.*');
+    $currentCashierWorkspace = request()->routeIs('kitchen.*')
+        ? 'kitchen'
+        : (request()->routeIs('services.*') ? 'services' : 'pos');
+@endphp
+
+<body class="antialiased font-body text-ink-900 {{ $cashierWorkspace ? 'bg-pos-canvas' : 'bg-surface-100' }} selection:bg-primary-100 selection:text-primary-700">
 
     <!-- Offline Mode Banner -->
     <div x-data="{ isOffline: !navigator.onLine }" x-init="window.addEventListener('online', () => isOffline = false);
@@ -43,16 +51,20 @@
 
         <div x-show="sidebarOpen" x-cloak @click="sidebarOpen = false"
             class="fixed inset-0 z-40 bg-black/30 lg:hidden" aria-hidden="true"></div>
-        @if (auth()->user()->role === 'kasir')
-            @include('layouts.cashier-sidebar')
-        @else
-            @include('layouts.sidebar')
+        @unless ($cashierWorkspace)
+            @if (auth()->user()->role === 'kasir')
+                @include('layouts.cashier-sidebar')
+            @else
+                @include('layouts.sidebar')
+            @endif
         @endif
 
         <div class="flex flex-col flex-1 min-w-0 overflow-hidden">
 
             @if (auth()->user()->role !== 'kasir')
                 @include('layouts.navbar')
+            @elseif ($cashierWorkspace)
+                <x-cashier-workspace-header :current="$currentCashierWorkspace" />
             @else
                 <header class="flex items-center h-16 gap-3 px-4 border-b bg-surface-0 border-border-200 shrink-0">
                     <button type="button" aria-label="Buka navigasi kasir" aria-controls="cashier-navigation"
@@ -72,15 +84,17 @@
 
             <!-- Main Content Area -->
             <main id="main-content"
-                class="flex-1 overflow-y-auto scroll-smooth focus:outline-none bg-surface-100 [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar-track]:bg-surface-100 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-ink-400">
-                <turbo-frame id="app-content" data-turbo-action="advance" class="block min-h-full">
-                    <div data-page-context data-route-name="{{ request()->route()?->getName() }}"
-                        data-page-title="GrowPOS - @yield('title', 'SaaS POS UMKM')" class="min-h-full">
+                class="flex-1 overflow-y-auto scroll-smooth focus:outline-none {{ $cashierWorkspace ? 'bg-pos-canvas [&::-webkit-scrollbar-track]:bg-pos-canvas' : 'bg-surface-100 [&::-webkit-scrollbar-track]:bg-surface-100' }} [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-ink-400">
+                <a href="#page-content" class="skip-link">Lewati ke konten utama</a>
+                <turbo-frame id="app-content" @unless ($cashierWorkspace) data-turbo-action="advance" @endunless class="block min-h-full {{ $cashierWorkspace ? 'bg-pos-canvas' : '' }}">
+                    <div id="page-content" tabindex="-1" data-page-context data-route-name="{{ request()->route()?->getName() }}"
+                        @if ($cashierWorkspace) data-workspace-route="{{ $currentCashierWorkspace }}" @endif
+                        data-page-title="GrowPOS - @yield('title', 'SaaS POS UMKM')" class="min-h-full {{ $cashierWorkspace ? 'bg-pos-canvas' : '' }}">
 
                     @if ($errors->any())
-                        <div role="alert" class="p-4 m-4 border border-red-200 rounded-lg bg-red-50">
-                            <p class="font-semibold">Periksa kembali isian berikut.</p>
-                            <ul class="list-disc list-inside">
+                        <div id="form-error-summary" role="alert" tabindex="-1" class="p-4 m-4 border border-red-200 rounded-lg bg-red-50">
+                            <p class="font-semibold">Periksa kembali isian berikut. Pilih pesan untuk menuju kolomnya.</p>
+                            <ul class="mt-2 space-y-1 list-disc list-inside">
                                 @foreach ($errors->getMessages() as $field => $messages)
                                     <li id="error-{{ str_replace('.', '-', $field) }}"
                                         data-field-error="{{ $field }}">{{ implode(' ', $messages) }}</li>

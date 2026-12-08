@@ -1,10 +1,10 @@
 <x-app-layout>
-@section('title', 'Pengaturan usaha')
+@section('title', 'Jenis usaha & fitur')
 <div class="[max-width:1280px] [margin:auto] p-7 [color:#18372d] max-[701px]:[padding:20px_16px]">
     <x-page-header>
         <div>
             <div class="[font-size:11px] font-bold [letter-spacing:0.14em] uppercase [color:#647c72]">GROWPOS UNTUK USAHAMU</div>
-            <h1 class="[font-size:clamp(24px,_3vw,_34px)] font-bold [letter-spacing:-0.04em] [line-height:1.2] [margin:8px_0]">Satu usaha, fitur sesuai kebutuhan.</h1>
+            <h1 class="[font-size:clamp(24px,_3vw,_34px)] font-bold [letter-spacing:-0.04em] [line-height:1.2] [margin:8px_0]">Jenis usaha &amp; fitur</h1>
             <p class="[color:#65796f] [font-size:13px] [line-height:1.6]">Jenis usaha mengatur istilah dan contoh katalog. Pilih fitur operasional secara terpisah; barang dan jasa tetap bisa dijual bersama. Perubahan ini tidak menghapus data lama.</p>
         </div>
     </x-page-header>
@@ -14,7 +14,7 @@
             @foreach($types as $value => $label)<option value="{{ $value }}" @selected(old('business_type', $tenant->businessType()) === $value)>{{ $label }}</option>@endforeach
         </select></label>
         <fieldset class="grid [gap:18px]"><legend class="font-semibold mb-3">Fitur operasional</legend>
-            @foreach(['goods' => ['Barang & persediaan', 'Stok, pengadaan dan supplier untuk barang fisik.'], 'services' => ['Layanan jasa', 'Katalog jasa tanpa pemotongan stok barang.'], 'food' => ['Kuliner & dapur', 'Meja, topping, resep bahan, dan antrean dapur.']] as $key => [$label, $description])
+            @foreach(['goods' => ['Barang & persediaan', 'Stok, pengadaan, dan pemasok barang.'], 'services' => ['Layanan jasa', 'Katalog jasa tanpa pemotongan stok barang.'], 'food' => ['Kuliner & dapur', 'Meja, topping, resep bahan, dan antrean dapur.']] as $key => [$label, $description])
             <label class="bg-white [border:1px_solid_#e1e9e4] rounded-lg [padding:22px] [box-shadow:0_2px_5px_#17392c03] max-[701px]:[padding:18px]"><input type="checkbox" name="business_modules[]" value="{{ $key }}" @checked(in_array($key, old('business_modules', $tenant->businessModules())))> <strong>{{ $label }}</strong><p class="[color:#65796f] [font-size:13px] [line-height:1.6] mt-2">{{ $description }}</p></label>
             @endforeach
         </fieldset>

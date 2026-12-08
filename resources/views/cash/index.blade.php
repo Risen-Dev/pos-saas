@@ -23,11 +23,16 @@
                 </p>
             </div>
 
-            <a href="{{ route('shifts.index') }}"
-                class="inline-flex items-center justify-center h-10 gap-2 px-4 text-xs font-semibold transition-colors border rounded-md border-border-200 text-ink-700 bg-surface-0 hover:bg-surface-100">
-                <x-icon class="fa-solid fa-user-clock" />
-                Sesi kasir
-            </a>
+            <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="openGrowposDialog('cashExpenseModal')"
+                    class="inline-flex items-center justify-center h-10 gap-2 px-4 text-xs font-semibold text-white transition-colors rounded-md bg-primary-600 hover:bg-primary-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600">
+                    <x-icon class="fa-solid fa-plus" /> Catat pengeluaran
+                </button>
+                <a href="{{ route('shifts.index') }}"
+                    class="inline-flex items-center justify-center h-10 gap-2 px-4 text-xs font-semibold transition-colors border rounded-md border-border-200 text-ink-700 bg-surface-0 hover:bg-surface-100">
+                    <x-icon class="fa-solid fa-user-clock" /> Sesi kasir
+                </a>
+            </div>
         </x-page-header>
 
         @if ($errors->any())
@@ -77,53 +82,8 @@
             </div>
         </div>
 
-        <div class="grid grid-cols-1 gap-6 lg:grid-cols-3" data-motion-stagger>
-            <section class="self-start p-5 border rounded-lg shadow-sm bg-surface-0 border-border-200 lg:sticky lg:top-6">
-                <div class="flex items-start gap-3 pb-4 mb-5 border-b border-border-200">
-                    <div class="flex items-center justify-center w-10 h-10 rounded-md bg-red-50 text-semantic-danger shrink-0"><x-icon class="fa-solid fa-receipt" /></div>
-                    <div>
-                        <h2 class="text-base font-semibold font-heading text-ink-900">Catat Pengeluaran Tunai</h2>
-                        <p class="mt-0.5 text-[11px] leading-relaxed text-ink-400">Pengeluaran akan mengurangi saldo shift admin yang sedang terbuka.</p>
-                    </div>
-                </div>
-
-                @if (!$currentShift)
-                    <div class="p-3 mb-4 text-xs leading-relaxed border rounded-md bg-accent-100/50 border-accent-500/20 text-accent-700">
-                        <x-icon class="mr-1 fa-solid fa-triangle-exclamation" /> Mulai jualan terlebih dahulu sebelum mencatat pengeluaran.
-                    </div>
-                @endif
-
-                <form action="{{ route('cash.expenses') }}" method="POST" class="space-y-4">
-                    @csrf
-                    <input type="hidden" name="operation_key" value="{{ old('operation_key', (string) Illuminate\Support\Str::uuid()) }}">
-
-                    <div>
-                        <label for="cash_amount" class="block mb-1.5 text-xs font-semibold text-ink-700">Nominal Pengeluaran</label>
-                        <div class="relative">
-                            <span class="absolute text-xs font-semibold -translate-y-1/2 left-3 top-1/2 text-ink-400">Rp</span>
-                            <input id="cash_amount" type="text" data-rupiah-input name="amount" min="1" max="999999999999" required value="{{ old('amount') }}"
-                                class="w-full h-11 pl-10 pr-3 text-sm border rounded-md border-border-200 bg-surface-0 text-ink-900 focus:border-primary-500 focus:ring-primary-500"
-                                placeholder="0">
-                        </div>
-                    </div>
-
-                    <div>
-                        <label for="cash_reason" class="block mb-1.5 text-xs font-semibold text-ink-700">Keperluan / Bukti Pengeluaran</label>
-                        <textarea id="cash_reason" name="reason" maxlength="500" required rows="4"
-                            class="w-full px-3 py-2.5 text-sm border rounded-md resize-none border-border-200 bg-surface-0 text-ink-900 focus:border-primary-500 focus:ring-primary-500"
-                            placeholder="Contoh: pembelian gas, parkir, biaya kirim...">{{ old('reason') }}</textarea>
-                        <p class="mt-1 text-[10px] text-ink-400">Tuliskan alasan yang cukup jelas agar mudah direkonsiliasi saat tutup penjualan.</p>
-                    </div>
-
-                    <button type="submit" @disabled(!$currentShift)
-                        class="inline-flex items-center justify-center w-full h-11 gap-2 text-xs font-semibold text-white transition-colors rounded-md shadow-sm bg-primary-600 hover:bg-primary-700 disabled:cursor-not-allowed disabled:opacity-50">
-                        <x-icon class="fa-solid fa-plus" />
-                        Simpan Pengeluaran
-                    </button>
-                </form>
-            </section>
-
-            <section class="overflow-hidden border rounded-lg shadow-sm bg-surface-0 border-border-200 lg:col-span-2">
+        <div data-motion-stagger>
+            <section class="overflow-hidden border rounded-lg shadow-sm bg-surface-0 border-border-200">
                 <div class="flex flex-col justify-between gap-3 p-5 border-b sm:flex-row sm:items-center border-border-200">
                     <div>
                         <h2 class="text-base font-semibold font-heading text-ink-900">Riwayat Mutasi Kas</h2>
@@ -135,7 +95,7 @@
                 </div>
 
                 <div class="overflow-x-auto">
-                    <table class="w-full text-left">
+                    <div class="data-table-frame" role="region" tabindex="0" aria-label="Tabel data. Geser horizontal untuk melihat kolom lainnya."><table class="data-table w-full text-left">
                         <thead class="border-b bg-surface-100 border-border-200">
                             <tr>
                                 <th class="px-5 py-3 text-[10px] font-bold tracking-wider uppercase text-ink-400">Waktu</th>
@@ -164,7 +124,7 @@
                                     </td>
                                     <td class="px-5 py-4 whitespace-nowrap">
                                         @if($entry->order)
-                                            <a href="{{ route('orders.show', $entry->order) }}" class="text-xs font-semibold text-primary-600 hover:underline">{{ $entry->order->invoice_number }}</a>
+                                            <a href="{{ route('orders.show', $entry->order) }}" class="app-inline-link text-xs">{{ $entry->order->invoice_number }}</a>
                                         @else
                                             <span class="text-xs text-ink-400">Operasional</span>
                                         @endif
@@ -183,13 +143,62 @@
                                 </td></tr>
                             @endforelse
                         </tbody>
-                    </table>
+                    </table></div>
                 </div>
 
                 @if($entries->hasPages())
                     <div class="px-5 py-4 border-t border-border-200">{{ $entries->links() }}</div>
                 @endif
             </section>
+        </div>
+
+        <div data-dialog id="cashExpenseModal"
+            @class(['fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink-900/40 backdrop-blur-[2px]', 'hidden' => !$errors->any()])>
+            <div class="w-full max-w-lg max-h-[90vh] overflow-y-auto p-5 border rounded-lg shadow-xl bg-surface-0 border-border-200">
+                <div class="flex items-start justify-between gap-4 pb-4 mb-4 border-b border-border-200">
+                    <div>
+                        <h2 class="text-base font-semibold font-heading text-ink-900">Catat pengeluaran</h2>
+                        <p class="mt-1 text-xs leading-relaxed text-ink-400">Pengeluaran mengurangi saldo shift yang aktif.</p>
+                    </div>
+                    <button type="button" data-dialog-close onclick="closeGrowposDialog('cashExpenseModal')"
+                        class="inline-flex items-center justify-center w-9 h-9 text-ink-500 rounded-md hover:bg-surface-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-600"
+                        aria-label="Tutup">&times;</button>
+                </div>
+
+                @if (!$currentShift)
+                    <div class="p-3 mb-4 text-xs leading-relaxed border rounded-md bg-accent-100/50 border-accent-500/20 text-accent-700">
+                        <x-icon class="mr-1 fa-solid fa-triangle-exclamation" /> Mulai shift terlebih dahulu untuk mencatat pengeluaran.
+                    </div>
+                @endif
+
+                <form action="{{ route('cash.expenses') }}" method="POST" class="space-y-4">
+                    @csrf
+                    <input type="hidden" name="operation_key" value="{{ old('operation_key', (string) Illuminate\Support\Str::uuid()) }}">
+                    <div>
+                        <label for="cash_amount" class="block mb-1.5 text-xs font-semibold text-ink-700">Nominal</label>
+                        <div class="relative">
+                            <span class="absolute text-xs font-semibold -translate-y-1/2 left-3 top-1/2 text-ink-400">Rp</span>
+                            <input id="cash_amount" type="text" data-rupiah-input name="amount" min="1" max="999999999999" required value="{{ old('amount') }}"
+                                class="w-full h-11 pl-10 pr-3 text-sm border rounded-md border-border-200 bg-surface-0 text-ink-900 focus:border-primary-500 focus:ring-primary-500"
+                                placeholder="0">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="cash_reason" class="block mb-1.5 text-xs font-semibold text-ink-700">Keperluan</label>
+                        <textarea id="cash_reason" name="reason" maxlength="500" required rows="3"
+                            class="w-full px-3 py-2.5 text-sm border rounded-md resize-none border-border-200 bg-surface-0 text-ink-900 focus:border-primary-500 focus:ring-primary-500"
+                            placeholder="Contoh: beli gas, parkir, ongkir">{{ old('reason') }}</textarea>
+                    </div>
+                    <div class="flex justify-end gap-2 pt-1">
+                        <button type="button" data-dialog-close onclick="closeGrowposDialog('cashExpenseModal')"
+                            class="h-10 px-4 text-xs font-semibold border rounded-md border-border-200 text-ink-700 hover:bg-surface-100">Batal</button>
+                        <button type="submit" @disabled(!$currentShift)
+                            class="inline-flex items-center justify-center h-10 gap-2 px-4 text-xs font-semibold text-white transition-colors rounded-md bg-primary-600 hover:bg-primary-700 disabled:cursor-not-allowed disabled:opacity-50">
+                            Simpan pengeluaran
+                        </button>
+                    </div>
+                </form>
+            </div>
         </div>
     </div>
 </x-app-layout>

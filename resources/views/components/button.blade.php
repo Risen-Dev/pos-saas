@@ -2,14 +2,14 @@
 
 @php
     $classes = [
-        'primary' => 'bg-blue-600 hover:bg-blue-700 text-white',
-        'danger' => 'bg-red-500 hover:bg-red-600 text-white',
-        'success' => 'bg-green-600 hover:bg-green-700 text-white',
-        'secondary' => 'bg-gray-200 hover:bg-gray-300 text-gray-800',
-    ][$variant];
+        'primary' => 'border-primary-600 bg-primary-600 text-white hover:bg-primary-700 active:bg-primary-900 focus-visible:ring-primary-100',
+        'danger' => 'border-semantic-danger bg-semantic-danger text-white hover:opacity-90 active:opacity-80 focus-visible:ring-red-100',
+        'success' => 'border-semantic-success bg-semantic-success text-white hover:opacity-90 active:opacity-80 focus-visible:ring-green-100',
+        'secondary' => 'border-border-200 bg-surface-0 text-ink-700 hover:bg-surface-100 active:bg-border-200 focus-visible:ring-primary-100',
+    ][$variant] ?? 'border-primary-600 bg-primary-600 text-white hover:bg-primary-700 active:bg-primary-900 focus-visible:ring-primary-100';
 @endphp
 
 <button type="{{ $type }}"
-    {{ $attributes->merge(['class' => "px-4 py-2 rounded-lg font-medium transition duration-150 $classes"]) }}>
+    {{ $attributes->merge(['class' => "inline-flex min-h-11 items-center justify-center gap-2 rounded-md border px-4 py-2 text-sm font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-white disabled:cursor-not-allowed disabled:opacity-50 $classes"]) }}>
     {{ $slot }}
 </button>

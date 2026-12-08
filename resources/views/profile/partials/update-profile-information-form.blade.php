@@ -41,7 +41,7 @@
                         {{ __('Alamat email Anda belum terverifikasi.') }}
 
                         <button form="send-verification"
-                            class="font-semibold underline text-amber-900 hover:text-ink-900">
+                            class="app-inline-link">
                             {{ __('Klik di sini untuk mengirim ulang email verifikasi.') }}
                         </button>
                     </p>

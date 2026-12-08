@@ -10,9 +10,29 @@ class KitchenController extends Controller
 {
     public function index()
     {
-        $orders = Order::with('items')->where('payment_status', 'paid')->where('order_status', 'completed')->whereIn('kitchen_status', ['queued', 'preparing', 'ready'])->oldest()->get();
+        $statuses = ['queued', 'preparing', 'ready'];
+        $baseQuery = Order::where('payment_status', 'paid')
+            ->where('order_status', 'completed')
+            ->whereIn('kitchen_status', $statuses);
+        $kitchenCounts = (clone $baseQuery)
+            ->select('kitchen_status', DB::raw('COUNT(*) as total'))
+            ->groupBy('kitchen_status')
+            ->pluck('total', 'kitchen_status')
+            ->map(fn ($total) => (int) $total)
+            ->all();
+        $queues = [];
 
-        return view('kitchen.index', compact('orders'));
+        foreach ($statuses as $status) {
+            $queues[$status] = (clone $baseQuery)
+                ->with('items')
+                ->where('kitchen_status', $status)
+                ->orderBy('created_at')
+                ->orderBy('id')
+                ->cursorPaginate(20, ['*'], $status.'_cursor')
+                ->withQueryString();
+        }
+
+        return view('kitchen.index', compact('queues', 'kitchenCounts'));
     }
 
     public function update(Request $request, Order $order)

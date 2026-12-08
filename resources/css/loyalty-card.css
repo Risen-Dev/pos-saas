@@ -995,10 +995,41 @@ button {
     color: var(--loyalty-ink);
     background: transparent;
     box-shadow: 0 24px 90px rgba(24, 19, 12, 0.28);
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+    transition:
+        opacity 180ms ease,
+        transform 180ms cubic-bezier(0.2, 0.7, 0.2, 1),
+        overlay 180ms allow-discrete,
+        display 180ms allow-discrete;
+    transition-behavior: allow-discrete;
+}
+.qr-dialog[open] {
+    opacity: 1;
+    transform: translateY(0) scale(1);
 }
 .qr-dialog::backdrop {
     background: rgba(22, 20, 17, 0.56);
     backdrop-filter: blur(7px);
+    transition: background-color 180ms ease;
+}
+.qr-dialog:not([open])::backdrop {
+    background: rgba(22, 20, 17, 0);
+}
+@starting-style {
+    .qr-dialog[open] {
+        opacity: 0;
+        transform: translateY(6px) scale(0.98);
+    }
+    .qr-dialog[open]::backdrop {
+        background: rgba(22, 20, 17, 0);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .qr-dialog,
+    .qr-dialog::backdrop {
+        transition-duration: 0.01ms;
+    }
 }
 .dialog-card {
     padding: 27px;

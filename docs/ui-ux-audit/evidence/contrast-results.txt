@@ -1,0 +1,8 @@
+
+FOREGROUND  #8B9994
+BACKGROUNDS
+  #FFFFFF                              2.97:1   normal FAIL large FAIL non-text FAIL  <- FAIL
+      -> #6B7974 clears 4.5 on #FFFFFF at 4.55:1 (same hue, lightness shifted)
+  #F7F9F8                              2.80:1   normal FAIL large FAIL non-text FAIL  <- FAIL
+      -> #677570 clears 4.5 on #F7F9F8 at 4.56:1 (same hue, lightness shifted)
+

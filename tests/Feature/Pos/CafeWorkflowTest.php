@@ -62,6 +62,45 @@ class CafeWorkflowTest extends PosTestCase
         $this->assertSame('served', $order->fresh()->kitchen_status);
     }
 
+    public function test_kitchen_queues_are_cursor_paginated_with_global_status_counts(): void
+    {
+        $user = $this->shop();
+        foreach (range(1, 25) as $index) {
+            Order::create([
+                'tenant_id' => $user->tenant_id,
+                'user_id' => $user->id,
+                'invoice_number' => 'KITCHEN-'.$index,
+                'payment_status' => 'paid',
+                'order_status' => 'completed',
+                'kitchen_status' => 'queued',
+            ]);
+        }
+        foreach (['preparing', 'ready'] as $status) {
+            Order::create([
+                'tenant_id' => $user->tenant_id,
+                'user_id' => $user->id,
+                'invoice_number' => 'KITCHEN-'.$status,
+                'payment_status' => 'paid',
+                'order_status' => 'completed',
+                'kitchen_status' => $status,
+            ]);
+        }
+
+        $firstPage = $this->actingAs($user)->get('/kitchen')->assertOk();
+        $firstQueues = $firstPage->viewData('queues');
+        $this->assertCount(20, $firstQueues['queued']);
+        $this->assertTrue($firstQueues['queued']->hasMorePages());
+        $this->assertSame(25, $firstPage->viewData('kitchenCounts')['queued']);
+        $this->assertSame(1, $firstPage->viewData('kitchenCounts')['preparing']);
+
+        $nextUrl = $firstQueues['queued']->nextPageUrl();
+        $secondPage = $this->get(parse_url($nextUrl, PHP_URL_PATH).'?'.parse_url($nextUrl, PHP_URL_QUERY))->assertOk();
+        $secondQueues = $secondPage->viewData('queues');
+        $this->assertCount(5, $secondQueues['queued']);
+        $this->assertFalse($secondQueues['queued']->hasMorePages());
+        $this->assertSame(25, $secondPage->viewData('kitchenCounts')['queued']);
+    }
+
     public function test_combined_recipe_demand_rolls_back_all_items_when_insufficient(): void
     {
         $user = $this->shop();

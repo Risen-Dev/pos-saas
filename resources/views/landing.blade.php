@@ -14,12 +14,12 @@
     <link rel="manifest" href="/site.webmanifest">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
-<body class="font-sans antialiased bg-white text-ink-900 selection:bg-primary-100">
+<body class="font-body antialiased bg-white text-ink-900 selection:bg-primary-100">
     <a href="#main-content"
         class="sr-only focus:not-sr-only focus:absolute focus:z-[100] focus:bg-white focus:p-3">Lewati navigasi</a>
     <x-landing.navbar />
@@ -35,7 +35,7 @@
                 <div class="lg:col-span-5">
                     <p class="mb-5 text-xs font-bold uppercase tracking-[.22em] text-primary-600">DEMO SINGKAT GROWPOS
                     </p>
-                    <h2 class="text-4xl font-extrabold leading-[1.12] tracking-[-.055em] text-[#172E24] sm:text-5xl">
+                    <h2 class="font-heading text-4xl font-extrabold leading-[1.12] tracking-[-.055em] text-[#172E24] sm:text-5xl">
                         Lihat alur usaha jadi lebih sederhana.
                     </h2>
                     <p class="mt-6 max-w-md text-base leading-8 text-[#65766B]">
@@ -104,7 +104,7 @@
                         <p class="mb-4 text-xs font-bold uppercase tracking-[.22em] text-primary-600">SATU SISTEM, LEBIH
                             SEDERHANA</p>
                         <h2
-                            class="max-w-2xl text-4xl font-extrabold leading-[1.12] tracking-[-.055em] text-[#172E24] sm:text-5xl">
+                            class="font-heading max-w-2xl text-4xl font-extrabold leading-[1.12] tracking-[-.055em] text-[#172E24] sm:text-5xl">
                             Lebih sedikit urusan.<br><span class="text-primary-600">Lebih banyak kemajuan.</span></h2>
                     </div>
                     <p class="max-w-xs text-sm leading-7 text-[#65766B]">Mulai dari transaksi di kasir hingga laporan
@@ -120,7 +120,7 @@
                             desc="Pantau barang masuk, keluar, dan perubahan persediaan dalam satu alur." /></div>
                     <div class="lg:col-span-5"><x-landing.feature-card variant="light" eyebrow="03 / OPERASIONAL"
                             title="Semua lebih tertata."
-                            desc="Kelola produk, supplier, dan aktivitas toko tanpa berpindah aplikasi." /></div>
+                            desc="Kelola produk, pemasok, dan aktivitas toko dalam satu tempat." /></div>
                     <div class="lg:col-span-7"><x-landing.feature-card variant="large" eyebrow="04 / LAPORAN"
                             title="Angka yang mudah dipahami."
                             desc="Lihat hasil penjualan dan ringkasan operasional dari transaksi yang tercatat."
@@ -132,7 +132,7 @@
             <div class="px-5 mx-auto max-w-7xl sm:px-8">
                 <div class="max-w-2xl mx-auto text-center mb-14">
                     <p class="mb-4 text-xs font-bold uppercase tracking-[.22em] text-primary-600">HARGA TRANSPARAN</p>
-                    <h2 class="text-4xl font-extrabold tracking-[-.055em] text-[#172E24] sm:text-5xl">Pilih yang pas
+                    <h2 class="font-heading text-4xl font-extrabold tracking-[-.055em] text-[#172E24] sm:text-5xl">Pilih yang pas
                         untuk usahamu.</h2>
                     <p class="mt-5 text-sm leading-7 text-[#65766B]">Bandingkan fitur dan kapasitas paket sebelum
                         memulai.</p>

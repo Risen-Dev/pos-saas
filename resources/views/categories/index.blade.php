@@ -4,53 +4,22 @@
     <div class="px-4 py-6 mx-auto md:px-6 lg:px-8 max-w-desktop" x-data="{ showDeleteModal: false, deleteUrl: '', categoryName: '' }">
 
         <!-- Header Halaman -->
-        <x-page-header>
-            <h1 class="font-heading font-bold text-2xl md:text-[28px] text-ink-900 leading-tight">
-                Kategori Produk
-            </h1>
-            <p class="mt-1 text-xs font-body md:text-sm text-ink-700">
-                Kelola pengelompokan menu & item barang untuk mempercepat navigasi pencarian di Kasir.
-            </p>
+        <x-page-header split>
+            <div>
+                <h1 class="font-heading font-bold text-2xl md:text-[28px] text-ink-900 leading-tight">Kategori Produk</h1>
+                <p class="mt-1 text-xs font-body md:text-sm text-ink-700">Kelola kategori produk Anda.</p>
+            </div>
+            <button type="button" onclick="openGrowposDialog('addCategoryModal')"
+                class="inline-flex items-center justify-center h-10 gap-2 px-4 text-xs font-semibold text-white transition-colors rounded-md bg-primary-600 hover:bg-primary-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600">
+                <x-icon class="fa-solid fa-plus" /> Tambah kategori
+            </button>
         </x-page-header>
 
-        <!-- 2 Column Grid Layout -->
-        <div class="grid grid-cols-1 gap-6 lg:grid-cols-3" data-motion-stagger>
-
-            <!-- Column 1: Form Tambah Kategori Sidebar -->
-            <div class="lg:col-span-1">
-                <div class="sticky p-6 border rounded-lg shadow-sm bg-surface-0 border-border-200 top-6">
-                    <div class="flex items-center gap-2.5 pb-4 mb-4 border-b border-border-200">
-                        <div
-                            class="flex items-center justify-center w-8 h-8 text-xs font-bold rounded-md bg-primary-50 text-primary-600 font-heading">
-                            <x-icon class="text-xs fa-solid fa-folder-plus" />
-                        </div>
-                        <h3 class="text-base font-semibold font-heading text-ink-900">Tambah Kategori</h3>
-                    </div>
-
-                    <form action="{{ route('categories.store') }}" method="POST" class="space-y-4">
-                        @csrf
-                        <div>
-                            <label for="field-name" class="block font-body text-xs font-semibold text-ink-900 mb-1.5">
-                                Nama Kategori <span class="text-semantic-danger">*</span>
-                            </label>
-                            <input id="field-name" type="text" name="name" placeholder="Contoh: Minuman Dingin, Espresso" required
-                                class="w-full px-3 text-xs transition-all border rounded-sm outline-none h-11 font-body text-ink-900 placeholder-ink-400 bg-surface-0 border-border-200 focus:border-primary-600 focus:ring-2 focus:ring-primary-100">
-                        </div>
-
-                        <button type="submit"
-                            class="inline-flex items-center justify-center w-full gap-2 text-xs font-semibold text-white transition-colors rounded-md shadow-sm h-11 bg-primary-600 hover:bg-primary-700 active:bg-primary-900 font-body">
-                            <x-icon class="text-xs fa-solid fa-check" />
-                            <span>Simpan Kategori</span>
-                        </button>
-                    </form>
-                </div>
-            </div>
-
-            <!-- Column 2: Data Table Kategori -->
-            <div class="lg:col-span-2">
+        <div data-motion-stagger>
+            <div>
                 <div class="mb-4 overflow-hidden border rounded-lg shadow-sm bg-surface-0 border-border-200">
                     <div class="w-full overflow-x-auto [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar-track]:bg-surface-100 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-ink-400">
-                        <table class="w-full text-left border-collapse whitespace-nowrap">
+                        <div class="data-table-frame" role="region" tabindex="0" aria-label="Tabel data. Geser horizontal untuk melihat kolom lainnya."><table class="data-table w-full text-left border-collapse whitespace-nowrap">
                             <thead>
                                 <tr
                                     class="h-12 text-xs font-semibold tracking-wider uppercase border-b bg-surface-100 border-border-200 font-heading text-ink-700">
@@ -113,15 +82,14 @@
                                                 <p class="text-sm font-semibold font-heading text-ink-900">Belum ada
                                                     kategori produk</p>
                                                 <p class="font-body text-xs text-ink-700 mt-0.5 max-w-xs">
-                                                    Gunakan form di sebelah kiri untuk mendaftarkan grup kategori
-                                                    pertama Anda.
+                                                    Tambahkan kategori pertama Anda.
                                                 </p>
                                             </div>
                                         </td>
                                     </tr>
                                 @endforelse
                             </tbody>
-                        </table>
+                        </table></div>
                     </div>
                 </div>
 
@@ -131,6 +99,36 @@
                         {{ $categories->links() }}
                     </div>
                 @endif
+            </div>
+        </div>
+
+        <div data-dialog id="addCategoryModal"
+            @class(['fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink-900/40 backdrop-blur-[2px]', 'hidden' => !$errors->any()])>
+            <div class="w-full max-w-md p-5 border rounded-lg shadow-xl bg-surface-0 border-border-200">
+                <div class="flex items-start justify-between gap-4 pb-4 mb-4 border-b border-border-200">
+                    <div>
+                        <h2 class="text-base font-semibold font-heading text-ink-900">Tambah kategori</h2>
+                        <p class="mt-1 text-xs text-ink-400">Beri nama yang mudah dikenali.</p>
+                    </div>
+                    <button type="button" data-dialog-close onclick="closeGrowposDialog('addCategoryModal')"
+                        class="inline-flex items-center justify-center w-9 h-9 text-ink-500 rounded-md hover:bg-surface-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-600"
+                        aria-label="Tutup">&times;</button>
+                </div>
+                <form action="{{ route('categories.store') }}" method="POST" class="space-y-4">
+                    @csrf
+                    <div>
+                        <label for="field-name" class="block mb-1.5 font-body text-xs font-semibold text-ink-900">Nama kategori</label>
+                        <input id="field-name" type="text" name="name" value="{{ old('name') }}" placeholder="Contoh: Minuman" required
+                            class="w-full h-11 px-3 text-sm border rounded-md outline-none font-body text-ink-900 placeholder-ink-400 bg-surface-0 border-border-200 focus:border-primary-600 focus:ring-2 focus:ring-primary-100">
+                    </div>
+                    <div class="flex justify-end gap-2">
+                        <button type="button" data-dialog-close onclick="closeGrowposDialog('addCategoryModal')"
+                            class="h-10 px-4 text-xs font-semibold border rounded-md border-border-200 text-ink-700 hover:bg-surface-100">Batal</button>
+                        <button type="submit" class="inline-flex items-center justify-center h-10 gap-2 px-4 text-xs font-semibold text-white rounded-md bg-primary-600 hover:bg-primary-700">
+                            <x-icon class="fa-solid fa-check" /> Simpan
+                        </button>
+                    </div>
+                </form>
             </div>
         </div>
 

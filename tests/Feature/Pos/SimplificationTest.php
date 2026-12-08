@@ -128,7 +128,7 @@ class SimplificationTest extends PosTestCase
         $this->assertDatabaseCount('cash_entries', 0);
         $this->postJson('/inventory/quick', array_replace($data, ['quantity' => 20]))->assertUnprocessable();
         $this->postJson('/inventory/quick', array_replace($data, ['operation_key' => (string) Str::uuid(), 'product_id' => $foreign->id]))->assertNotFound();
-        $this->get('/inventory?search=Kopi')->assertOk()->assertSee('Tambah stok cepat');
+        $this->get('/inventory?search=Kopi')->assertOk()->assertSee('Tambah stok');
     }
 
     public function test_quick_stock_without_cost_preserves_cost_and_variant_uses_existing_workflow(): void

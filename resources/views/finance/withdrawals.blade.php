@@ -43,7 +43,7 @@
             </div>
 
             <div class="overflow-x-auto">
-                <table class="w-full text-sm">
+                <div class="data-table-frame" role="region" tabindex="0" aria-label="Tabel data. Geser horizontal untuk melihat kolom lainnya."><table class="data-table w-full text-sm">
                     <thead class="text-xs uppercase bg-surface-100 text-ink-700">
                         <tr>
                             <th class="px-5 py-3 font-semibold text-left">Referensi</th>
@@ -88,7 +88,7 @@
                             </tr>
                         @endforelse
                     </tbody>
-                </table>
+                </table></div>
             </div>
 
             @if ($requests->hasPages())
@@ -101,13 +101,15 @@
         {{-- Modal Ajukan Penarikan --}}
         <div data-dialog x-show="modalOpen" x-cloak class="[&[x-cloak]]:!hidden fixed inset-0 z-[90] flex items-center justify-center px-4"
             x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0"
-            x-transition:enter-end="opacity-100">
+            x-transition:enter-end="opacity-100" x-transition:leave="transition ease-in duration-150"
+            x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0">
 
             <div class="absolute inset-0 bg-ink-900/40" @click="closeModal()"></div>
 
             <div class="relative w-full p-6 rounded-lg shadow-lg bg-surface-0 max-w-modal-sm"
                 x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 scale-95"
-                x-transition:enter-end="opacity-100 scale-100">
+                x-transition:enter-end="opacity-100 scale-100" x-transition:leave="transition ease-in duration-150"
+                x-transition:leave-start="opacity-100 scale-100" x-transition:leave-end="opacity-0 scale-95">
 
                 <div class="flex items-center justify-between mb-4">
                     <h3 class="font-sans text-base font-semibold text-ink-900">Ajukan Penarikan Dana</h3>

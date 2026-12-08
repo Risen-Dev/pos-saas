@@ -15,7 +15,7 @@
             </div>
         @else
             <div class="mt-4 space-y-4" data-motion-stagger>
-                <section aria-labelledby="business-access-heading" class="p-5 bg-white border rounded-lg border-border-200">
+                <section aria-labelledby="business-access-heading" class="content-card p-4 sm:p-5">
                     <h2 id="business-access-heading" class="text-base font-semibold text-ink-900">Bisnis &amp; akses</h2>
                     <ul class="mt-3 divide-y divide-border-200">
                         <li>
@@ -32,15 +32,15 @@
                         </li>
                         <li>
                             <a href="{{ route('employees.index') }}" class="flex items-center justify-between gap-4 py-3 rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-600">
-                                <span><span class="block text-sm font-semibold text-ink-900">Pegawai &amp; akses</span><span class="block mt-1 text-xs text-ink-700">Kelola pemilik, pengelola, dan kasir.</span></span>
+                                <span><span class="block text-sm font-semibold text-ink-900">Manajemen pegawai &amp; akses</span><span class="block mt-1 text-xs text-ink-700">Kelola pemilik, pengelola, dan kasir.</span></span>
                                 <x-icon class="text-xs text-ink-400 fa-solid fa-chevron-right" />
                             </a>
                         </li>
                     </ul>
                 </section>
 
-                <section aria-labelledby="sales-settings-heading" class="p-5 bg-white border rounded-lg border-border-200">
-                    <h2 id="sales-settings-heading" class="text-base font-semibold text-ink-900">Aturan penjualan &amp; paket</h2>
+                <section aria-labelledby="sales-settings-heading" class="content-card p-4 sm:p-5">
+                    <h2 id="sales-settings-heading" class="text-base font-semibold text-ink-900">Aturan penjualan</h2>
                     <ul class="mt-3 divide-y divide-border-200">
                         <li>
                             <a href="{{ route('settings.index') }}" class="flex items-center justify-between gap-4 py-3 rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-600">
@@ -48,6 +48,12 @@
                                 <x-icon class="text-xs text-ink-400 fa-solid fa-chevron-right" />
                             </a>
                         </li>
+                    </ul>
+                </section>
+
+                <section aria-labelledby="subscription-heading" class="content-card p-4 sm:p-5">
+                    <h2 id="subscription-heading" class="text-base font-semibold text-ink-900">Paket &amp; tagihan</h2>
+                    <ul class="mt-3 divide-y divide-border-200">
                         <li>
                             <a href="{{ route('billing.index') }}" class="flex items-center justify-between gap-4 py-3 rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-600">
                                 <span><span class="block text-sm font-semibold text-ink-900">Paket &amp; langganan</span><span class="block mt-1 text-xs text-ink-700">Lihat paket, masa aktif, dan tagihan.</span></span>
@@ -57,7 +63,7 @@
                     </ul>
                 </section>
 
-                <section aria-labelledby="activity-heading" class="p-5 bg-white border rounded-lg border-border-200">
+                <section aria-labelledby="activity-heading" class="content-card p-4 sm:p-5">
                     <h2 id="activity-heading" class="text-base font-semibold text-ink-900">Aktivitas usaha</h2>
                     <ul class="mt-3 divide-y divide-border-200">
                         <li>

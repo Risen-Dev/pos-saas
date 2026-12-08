@@ -21,7 +21,7 @@
             class="mb-6 inline-flex w-fit rounded-full bg-[#D8F1E0] px-3 py-1 text-[10px] font-extrabold uppercase tracking-widest text-[#155B39]">Pilihan
             populer</span>
     @endif
-    <h3 class="text-xl font-extrabold tracking-tight">{{ $title }}</h3>
+    <h3 class="font-heading text-xl font-extrabold tracking-tight">{{ $title }}</h3>
     <p @class([
         'mt-2 min-h-12 text-sm leading-6',
         'text-white/70' => $popular,

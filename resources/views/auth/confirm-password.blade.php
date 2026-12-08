@@ -3,7 +3,7 @@
     <x-auth.shell eyebrow="SECURITY CHECKPOINT" heading="Akses penting membutuhkan konfirmasi." description="Konfirmasi identitas Anda sebelum melanjutkan ke area sensitif.">
         <div x-data="{showPassword:false,submitting:false}">
             <p class="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary-600">VERIFIKASI KEAMANAN</p>
-            <h1 class="text-4xl font-semibold tracking-[-0.055em]">Konfirmasi identitas.</h1>
+            <h1 class="font-heading text-4xl font-semibold tracking-[-0.055em]">Konfirmasi identitas.</h1>
             <p class="mb-8 mt-3 text-sm leading-7 text-ink-700">Area ini dilindungi. Masukkan kembali kata sandi Anda untuk melanjutkan.</p>
             <form method="POST" action="{{ route('password.confirm') }}" class="space-y-6" @submit="submitting=true">
                 @csrf

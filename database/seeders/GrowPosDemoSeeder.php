@@ -24,6 +24,7 @@ use App\Models\Supplier;
 use App\Models\Tenant;
 use App\Models\TenantWallet;
 use App\Models\User;
+use App\Support\BusinessProfile;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
@@ -57,9 +58,9 @@ class GrowPosDemoSeeder extends Seeder
 
         $this->command?->newLine();
         $this->command?->info('Data demo GrowPOS siap digunakan.');
-        $this->command?->line('Password semua akun: ' . (env('GROWPOS_DEMO_PASSWORD') ? '[GROWPOS_DEMO_PASSWORD]' : $this->password));
+        $this->command?->line('Password semua akun: '.(env('GROWPOS_DEMO_PASSWORD') ? '[GROWPOS_DEMO_PASSWORD]' : $this->password));
         foreach ($this->businesses() as $business) {
-            $this->command?->line($business['label'] . ': ' . $business['owner_email'] . ' (owner), ' . $business['cashier_email'] . ' (kasir)');
+            $this->command?->line($business['label'].': '.$business['owner_email'].' (owner), '.$business['cashier_email'].' (kasir)');
         }
     }
 
@@ -111,6 +112,28 @@ class GrowPosDemoSeeder extends Seeder
                 'customers' => [['name' => 'Pak Hendra', 'phone' => '081300002001'], ['name' => 'Maya Lestari', 'phone' => '081300002002'], ['name' => 'Toko Berkah', 'phone' => '081300002003']],
             ],
             [
+                'key' => 'kelontong-berkah',
+                'label' => 'Kelontong Berkah (Dagang / sembako)',
+                'type' => 'grocery',
+                'modules' => BusinessProfile::defaults('grocery'),
+                'name' => 'Kelontong Berkah Demo',
+                'owner_name' => 'Hendra Wijaya',
+                'cashier_name' => 'Lina Kasir',
+                'owner_email' => 'owner.kelontong@growpos.test',
+                'cashier_email' => 'kasir.kelontong@growpos.test',
+                'phone' => '081200004001',
+                'address' => 'Jl. Pasar No. 4, Semarang',
+                'categories' => ['Sembako', 'Minuman', 'Kebutuhan Rumah'],
+                'products' => [
+                    ['sku' => 'DEMO-KELONTONG-001', 'name' => 'Gula Pasir 1 kg', 'category' => 'Sembako', 'cost' => 14000, 'price' => 17000, 'stock' => 40, 'unit' => 'bungkus', 'type' => 'product'],
+                    ['sku' => 'DEMO-KELONTONG-002', 'name' => 'Beras Curah', 'category' => 'Sembako', 'cost' => 11000, 'price' => 14000, 'stock' => 90, 'unit' => 'kg', 'type' => 'product', 'fraction' => true],
+                    ['sku' => 'DEMO-KELONTONG-003', 'name' => 'Minyak Goreng 1 L', 'category' => 'Sembako', 'cost' => 15000, 'price' => 18000, 'stock' => 25, 'unit' => 'botol', 'type' => 'product'],
+                    ['sku' => 'DEMO-KELONTONG-004', 'name' => 'Teh Celup', 'category' => 'Minuman', 'cost' => 5000, 'price' => 7000, 'stock' => 6, 'unit' => 'kotak', 'type' => 'product'],
+                ],
+                'supplier' => ['name' => 'Grosir Pasar Berkah Demo', 'phone' => '081200004101'],
+                'customers' => [['name' => 'Bu Ningsih', 'phone' => '081300004001'], ['name' => 'Pak Amir', 'phone' => '081300004002'], ['name' => 'Warung Melati', 'phone' => '081300004003']],
+            ],
+            [
                 'key' => 'laundry-ceria',
                 'label' => 'Laundry Ceria (Jasa)',
                 'type' => 'service',
@@ -132,6 +155,28 @@ class GrowPosDemoSeeder extends Seeder
                 'supplier' => ['name' => 'Kimia Laundry Sejahtera Demo', 'phone' => '081200003101'],
                 'customers' => [['name' => 'Dewi Anggraini', 'phone' => '081300003001'], ['name' => 'Andi Saputra', 'phone' => '081300003002'], ['name' => 'Kost Harmoni', 'phone' => '081300003003']],
             ],
+            [
+                'key' => 'studio-serbaguna',
+                'label' => 'Studio Serbaguna (Usaha campuran)',
+                'type' => 'mixed',
+                'modules' => BusinessProfile::defaults('mixed'),
+                'name' => 'Studio Serbaguna Demo',
+                'owner_name' => 'Fira Rahma',
+                'cashier_name' => 'Deni Kasir',
+                'owner_email' => 'owner.campuran@growpos.test',
+                'cashier_email' => 'kasir.campuran@growpos.test',
+                'phone' => '081200005001',
+                'address' => 'Jl. Sudirman No. 5, Jakarta',
+                'categories' => ['Perlengkapan', 'Layanan', 'Aksesori'],
+                'products' => [
+                    ['sku' => 'DEMO-CAMPURAN-001', 'name' => 'Kabel Data USB-C', 'category' => 'Perlengkapan', 'cost' => 18000, 'price' => 35000, 'stock' => 30, 'unit' => 'pcs', 'type' => 'product'],
+                    ['sku' => 'DEMO-CAMPURAN-002', 'name' => 'Adaptor Charger', 'category' => 'Aksesori', 'cost' => 42000, 'price' => 75000, 'stock' => 14, 'unit' => 'pcs', 'type' => 'product'],
+                    ['sku' => 'DEMO-CAMPURAN-003', 'name' => 'Jasa Pasang Aksesori', 'category' => 'Layanan', 'cost' => 5000, 'price' => 25000, 'stock' => 0, 'unit' => 'layanan', 'type' => 'service'],
+                    ['sku' => 'DEMO-CAMPURAN-004', 'name' => 'Jasa Pemeriksaan Perangkat', 'category' => 'Layanan', 'cost' => 10000, 'price' => 40000, 'stock' => 0, 'unit' => 'layanan', 'type' => 'service'],
+                ],
+                'supplier' => ['name' => 'Aksesori Nusantara Demo', 'phone' => '081200005101'],
+                'customers' => [['name' => 'Tari Lestari', 'phone' => '081300005001'], ['name' => 'Rifki Akbar', 'phone' => '081300005002'], ['name' => 'Mira Putri', 'phone' => '081300005003']],
+            ],
         ];
     }
 
@@ -145,7 +190,7 @@ class GrowPosDemoSeeder extends Seeder
             'email_verified_at' => now(),
         ]);
 
-        $tenant = Tenant::updateOrCreate(['slug' => $business['key'] . '-demo'], [
+        $tenant = Tenant::updateOrCreate(['slug' => $business['key'].'-demo'], [
             'user_id' => $owner->id,
             'name' => $business['name'],
             'business_type' => $business['type'],
@@ -197,7 +242,7 @@ class GrowPosDemoSeeder extends Seeder
         foreach ($business['categories'] as $index => $name) {
             $categories[$name] = Category::updateOrCreate(
                 ['tenant_id' => $tenant->id, 'name' => $name],
-                ['slug' => Str::slug($business['key'] . '-' . $name) . '-' . ($index + 1)]
+                ['slug' => Str::slug($business['key'].'-'.$name).'-'.($index + 1)]
             );
         }
 
@@ -205,7 +250,7 @@ class GrowPosDemoSeeder extends Seeder
         foreach ($business['products'] as $index => $data) {
             $products[] = Product::updateOrCreate(['tenant_id' => $tenant->id, 'sku' => $data['sku']], [
                 'category_id' => $categories[$data['category']]->id,
-                'barcode' => '899' . str_pad((string) ($tenant->id * 100 + $index + 1), 10, '0', STR_PAD_LEFT),
+                'barcode' => '899'.str_pad((string) ($tenant->id * 100 + $index + 1), 10, '0', STR_PAD_LEFT),
                 'product_name' => $data['name'],
                 'type' => $data['type'],
                 'cost_price' => $data['cost'],
@@ -215,7 +260,11 @@ class GrowPosDemoSeeder extends Seeder
                 'min_stock' => $data['stock'] > 0 ? min(8, $data['stock']) : 0,
                 'base_unit' => $data['unit'],
                 'allow_fraction' => $data['fraction'] ?? ($data['type'] === 'service' && $data['unit'] === 'kg'),
-                'price_tiers' => $data['sku'] === 'DEMO-TOKO-001' ? [['min_quantity' => 6, 'price' => 4500], ['min_quantity' => 24, 'price' => 4000]] : null,
+                'price_tiers' => match ($data['sku']) {
+                    'DEMO-TOKO-001' => [['min_quantity' => 6, 'price' => 4500], ['min_quantity' => 24, 'price' => 4000]],
+                    'DEMO-KELONTONG-001' => [['min_quantity' => 10, 'price' => 16000], ['min_quantity' => 30, 'price' => 15000]],
+                    default => null,
+                },
                 'requires_preparation' => $data['prep'] ?? false,
                 'desc' => 'Data contoh untuk pengujian GrowPOS.',
                 'is_active' => true,
@@ -223,12 +272,13 @@ class GrowPosDemoSeeder extends Seeder
         }
 
         if ($business['type'] === 'food') {
+            $products[0]->variants()->updateOrCreate(['sku' => 'DEMO-KEDAI-001-LARGE'], ['name' => 'Large', 'price' => 27000, 'stock' => 18]);
             $products[0]->addons()->updateOrCreate(['name' => 'Extra shot'], ['price' => 5000, 'cost' => 1500]);
             $products[0]->addons()->updateOrCreate(['name' => 'Susu oat'], ['price' => 6000, 'cost' => 2500]);
         }
-        if ($business['type'] === 'retail') {
-            $products[0]->units()->updateOrCreate(['name' => 'Dus isi 24'], ['factor' => 24, 'price' => 108000]);
-            $products[1]->units()->updateOrCreate(['name' => 'Karung 5 kg'], ['factor' => 5, 'price' => 72000]);
+        if (in_array($business['type'], ['retail', 'grocery'], true)) {
+            $products[0]->units()->updateOrCreate(['name' => 'Dus isi 24'], ['factor' => 24, 'price' => $business['type'] === 'grocery' ? 384000 : 108000]);
+            $products[1]->units()->updateOrCreate(['name' => 'Karung 5 kg'], ['factor' => 5, 'price' => $business['type'] === 'grocery' ? 67500 : 72000]);
         }
 
         $customers = [];
@@ -247,7 +297,7 @@ class GrowPosDemoSeeder extends Seeder
 
         $supplier = Supplier::updateOrCreate(['tenant_id' => $tenant->id, 'name' => $business['supplier']['name']], [
             'phone' => $business['supplier']['phone'],
-            'email' => 'supplier+' . Str::slug($business['key']) . '@growpos.test',
+            'email' => 'supplier+'.Str::slug($business['key']).'@growpos.test',
             'address' => 'Alamat pemasok demo',
         ]);
 
@@ -264,20 +314,21 @@ class GrowPosDemoSeeder extends Seeder
                 'cash_expected' => 875000,
                 'cash_actual' => 870000,
                 'cash_difference' => -5000,
-                'status' => 'closed'
+                'status' => 'closed',
             ]
         );
 
         $paidOrders = [];
         foreach (
             [
-                ['invoice' => strtoupper(substr($business['key'], 0, 4)) . '-DEMO-001', 'days' => 0, 'method' => 'cash', 'shift' => $openShift, 'customer' => $customers[0], 'product' => $products[0], 'quantity' => 2, 'paid' => true],
-                ['invoice' => strtoupper(substr($business['key'], 0, 4)) . '-DEMO-002', 'days' => 2, 'method' => $business['type'] === 'food' ? 'qris' : 'transfer', 'shift' => $closedShift, 'customer' => $customers[1], 'product' => $products[1], 'quantity' => $business['type'] === 'retail' ? 1.5 : 1, 'paid' => true],
-                ['invoice' => strtoupper(substr($business['key'], 0, 4)) . '-DEMO-003', 'days' => 1, 'method' => 'credit', 'shift' => $openShift, 'customer' => $customers[1], 'product' => $products[2], 'quantity' => 1, 'paid' => false],
+                ['invoice' => strtoupper(substr($business['key'], 0, 4)).'-DEMO-001', 'days' => 0, 'method' => 'cash', 'shift' => $openShift, 'customer' => $customers[0], 'product' => $products[0], 'quantity' => 2, 'paid' => true],
+                ['invoice' => strtoupper(substr($business['key'], 0, 4)).'-DEMO-002', 'days' => 2, 'method' => $business['type'] === 'food' ? 'qris' : 'transfer', 'shift' => $closedShift, 'customer' => $customers[1], 'product' => $products[1], 'quantity' => in_array($business['type'], ['retail', 'grocery'], true) ? 1.5 : 1, 'paid' => true],
+                ['invoice' => strtoupper(substr($business['key'], 0, 4)).'-DEMO-003', 'days' => 1, 'method' => 'credit', 'shift' => $openShift, 'customer' => $customers[1], 'product' => $products[2], 'quantity' => 1, 'paid' => false],
             ] as $index => $sale
         ) {
             $quantity = (float) $sale['quantity'];
-            $subtotal = (int) round($sale['product']->sell_price * $quantity);
+            $mixedGood = $business['type'] === 'mixed' && $index === 2 ? $products[0] : null;
+            $subtotal = (int) round($sale['product']->sell_price * $quantity) + ($mixedGood?->sell_price ?? 0);
             $discount = $index === 0 ? min(2000, $subtotal) : 0;
             $grandTotal = $subtotal - $discount;
             $soldAt = now()->subDays($sale['days'])->setTime(10 + $index, 15);
@@ -285,7 +336,11 @@ class GrowPosDemoSeeder extends Seeder
                 'user_id' => $index === 1 ? $cashier->id : $owner->id,
                 'customer_id' => $sale['customer']->id,
                 'shift_id' => $sale['shift']->id,
-                'order_type' => $business['type'] === 'food' ? 'takeaway' : 'regular',
+                'order_type' => $business['type'] === 'food' ? ($index === 0 ? 'dine_in' : 'takeaway') : 'regular',
+                'table_number' => $business['type'] === 'food' && $index === 0 ? '3' : null,
+                'kitchen_status' => $business['type'] === 'food' ? ['queued', 'preparing', 'served'][$index] : null,
+                'service_status' => $sale['product']->type === 'service' ? ($index === 2 ? 'working' : 'queued') : null,
+                'assigned_user_id' => $sale['product']->type === 'service' && $index === 2 ? $cashier->id : null,
                 'subtotal' => $subtotal,
                 'discount' => $discount,
                 'tax' => 0,
@@ -298,7 +353,7 @@ class GrowPosDemoSeeder extends Seeder
                 'cash_tracked' => $sale['method'] === 'cash',
                 'sold_at' => $soldAt,
                 'note' => 'Transaksi demo untuk pengujian.',
-                'service_due_at' => $business['type'] === 'service' ? $soldAt->copy()->addDay() : null,
+                'service_due_at' => $sale['product']->type === 'service' ? $soldAt->copy()->addDay() : null,
             ]);
 
             OrderItem::firstOrCreate(
@@ -307,30 +362,47 @@ class GrowPosDemoSeeder extends Seeder
                     'product_name' => $sale['product']->product_name,
                     'quantity' => $quantity,
                     'price' => $sale['product']->sell_price,
-                    'subtotal' => $subtotal,
+                    'subtotal' => (int) round($sale['product']->sell_price * $quantity),
                     'unit_cost' => $sale['product']->cost_price,
                     'unit_name' => $sale['product']->base_unit,
                     'unit_factor' => 1,
                     'allow_fraction' => $sale['product']->allow_fraction,
-                    'requires_preparation' => $sale['product']->requires_preparation
+                    'requires_preparation' => $sale['product']->requires_preparation,
                 ]
             );
+
+            if ($mixedGood) {
+                OrderItem::firstOrCreate(
+                    ['order_id' => $order->id, 'product_id' => $mixedGood->id],
+                    [
+                        'product_name' => $mixedGood->product_name,
+                        'quantity' => 1,
+                        'price' => $mixedGood->sell_price,
+                        'subtotal' => $mixedGood->sell_price,
+                        'unit_cost' => $mixedGood->cost_price,
+                        'unit_name' => $mixedGood->base_unit,
+                        'unit_factor' => 1,
+                        'allow_fraction' => false,
+                        'requires_preparation' => false,
+                    ]
+                );
+            }
 
             if ($sale['paid']) {
                 $paidOrders[] = $order;
                 Payment::updateOrCreate(
-                    ['order_id' => $order->id, 'reference_number' => 'DEMO-PAY-' . $order->invoice_number],
+                    ['order_id' => $order->id, 'reference_number' => 'DEMO-PAY-'.$order->invoice_number],
                     [
                         'tenant_id' => $tenant->id,
                         'user_id' => $order->user_id,
                         'payment_method' => $sale['method'] === 'qris' ? 'qris' : ($sale['method'] === 'transfer' ? 'transfer' : 'cash'),
                         'amount' => $grandTotal,
-                        'paid_at' => $soldAt
+                        'paid_at' => $soldAt,
                     ]
                 );
             }
 
-            if ($business['type'] === 'service') {
+            if ($sale['product']->type === 'service') {
                 ServiceOrder::updateOrCreate(['tenant_id' => $tenant->id, 'order_id' => $order->id], [
                     'service_status' => $index === 2 ? 'washing' : 'received',
                     'estimated_finish' => $soldAt->copy()->addDay(),
@@ -348,12 +420,12 @@ class GrowPosDemoSeeder extends Seeder
                     'order_id' => $order->id,
                     'kind' => 'sale',
                     'amount' => $order->grand_total,
-                    'reason' => 'Penjualan tunai demo ' . $order->invoice_number,
+                    'reason' => 'Penjualan tunai demo '.$order->invoice_number,
                 ]);
             }
             if ($order->customer_id && $order->customer->is_member) {
                 LoyaltyPointTransaction::updateOrCreate(
-                    ['operation_key' => 'demo-earned-' . $order->id],
+                    ['operation_key' => 'demo-earned-'.$order->id],
                     [
                         'tenant_id' => $tenant->id,
                         'customer_id' => $order->customer_id,
@@ -361,7 +433,7 @@ class GrowPosDemoSeeder extends Seeder
                         'type' => 'earned',
                         'points_delta' => 10,
                         'amount' => $order->grand_total,
-                        'description' => 'Poin dari transaksi demo ' . $order->invoice_number
+                        'description' => 'Poin dari transaksi demo '.$order->invoice_number,
                     ]
                 );
             }
@@ -375,7 +447,7 @@ class GrowPosDemoSeeder extends Seeder
                 'order_id' => null,
                 'kind' => 'expense',
                 'amount' => -25000,
-                'reason' => 'Belanja operasional demo'
+                'reason' => 'Belanja operasional demo',
             ]
         );
 
@@ -388,7 +460,7 @@ class GrowPosDemoSeeder extends Seeder
         ]);
         $discount->products()->sync([$products[0]->id, $products[1]->id]);
 
-        $purchase = PurchaseOrder::updateOrCreate(['tenant_id' => $tenant->id, 'number' => strtoupper(substr($business['key'], 0, 4)) . '-PO-DEMO-001'], [
+        $purchase = PurchaseOrder::updateOrCreate(['tenant_id' => $tenant->id, 'number' => strtoupper(substr($business['key'], 0, 4)).'-PO-DEMO-001'], [
             'supplier_id' => $supplier->id,
             'created_by' => $owner->id,
             'status' => 'ordered',
@@ -396,12 +468,13 @@ class GrowPosDemoSeeder extends Seeder
             'expected_at' => today()->addDays(2),
             'note' => 'Purchase order demo.',
         ]);
+        $purchasedProduct = collect($products)->first(fn (Product $product) => $product->type === 'product');
         PurchaseOrderItem::firstOrCreate(
-            ['purchase_order_id' => $purchase->id, 'product_id' => $products[0]->id],
-            ['quantity' => 24, 'received_quantity' => 8, 'unit_cost' => $products[0]->cost_price]
+            ['purchase_order_id' => $purchase->id, 'product_id' => $purchasedProduct->id],
+            ['quantity' => 24, 'received_quantity' => 8, 'unit_cost' => $purchasedProduct->cost_price]
         );
 
-        $stocktake = Stocktake::updateOrCreate(['tenant_id' => $tenant->id, 'number' => strtoupper(substr($business['key'], 0, 4)) . '-ST-DEMO-001'], [
+        $stocktake = Stocktake::updateOrCreate(['tenant_id' => $tenant->id, 'number' => strtoupper(substr($business['key'], 0, 4)).'-ST-DEMO-001'], [
             'created_by' => $owner->id,
             'status' => 'open',
             'note' => 'Sesi opname demo. Hitung stok fisik dan simpan untuk mencoba alur rekonsiliasi.',
@@ -415,6 +488,6 @@ class GrowPosDemoSeeder extends Seeder
             }
         }
 
-        $this->command?->line('Seeded: ' . $business['label'] . ' — ' . $tenant->slug);
+        $this->command?->line('Seeded: '.$business['label'].' — '.$tenant->slug);
     }
 }

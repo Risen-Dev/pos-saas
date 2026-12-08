@@ -3,9 +3,72 @@
 namespace Tests\Feature\Pos;
 
 use App\Models\Order;
+use DOMDocument;
+use DOMXPath;
 
 class CashierWorkspaceTest extends PosTestCase
 {
+    public function test_cashier_navigation_stays_the_same_across_pos_kitchen_and_services(): void
+    {
+        $cashier = $this->shop('kasir');
+        $cashier->tenant->update(['business_type' => 'cafe', 'business_modules' => ['goods', 'food', 'services']]);
+        $this->actingAs($cashier);
+
+        $expectedLabels = ['Kasir', 'Dapur', 'Riwayat', 'Shift', 'Jasa'];
+        foreach (['/pos' => 'Kasir', '/kitchen' => 'Dapur', '/services' => 'Jasa'] as $url => $activeLabel) {
+            $response = $this->get($url)->assertOk();
+            $dom = new DOMDocument;
+            @$dom->loadHTML($response->getContent());
+            $xpath = new DOMXPath($dom);
+            $navigation = $xpath->query('//nav[@aria-label="Navigasi kasir"]');
+
+            $this->assertSame(1, $navigation->length, $url);
+            $nav = $navigation->item(0);
+            $cashierGroup = $xpath->query('.//*[@role="group" and @aria-label="Kasir dan dapur"]', $nav);
+            $operationsGroup = $xpath->query('.//*[@role="group" and @aria-label="Riwayat, shift, dan jasa"]', $nav);
+            $this->assertSame(1, $cashierGroup->length, $url);
+            $this->assertSame(1, $operationsGroup->length, $url);
+            $this->assertSame(['Kasir', 'Dapur'], array_map(static fn ($item) => trim($item->textContent), iterator_to_array($xpath->query('.//a | .//span[@aria-disabled="true"]', $cashierGroup->item(0)))), $url);
+            $this->assertSame(['Riwayat', 'Shift', 'Jasa'], array_map(static fn ($item) => trim($item->textContent), iterator_to_array($xpath->query('.//a | .//span[@aria-disabled="true"]', $operationsGroup->item(0)))), $url);
+            $labels = [];
+            foreach ($xpath->query('.//a | .//span[@aria-disabled="true"]', $nav) as $item) {
+                $labels[] = trim($item->textContent);
+            }
+            $this->assertSame($expectedLabels, $labels, $url);
+            $active = $xpath->query('.//*[@aria-current="page"]', $nav);
+            $this->assertSame(1, $active->length, $url);
+            $this->assertSame($activeLabel, trim($active->item(0)->textContent), $url);
+            $this->assertStringContainsString('/pos?panel=history', $nav->textContent.$response->getContent());
+            $this->assertStringContainsString('/pos?panel=shift', $response->getContent());
+        }
+    }
+
+    public function test_cashier_navigation_keeps_the_same_disabled_module_items_on_every_page(): void
+    {
+        $cashier = $this->shop('kasir');
+        $cashier->tenant->update(['business_modules' => ['goods']]);
+        $this->actingAs($cashier);
+
+        $expectedLabels = ['Kasir', 'Dapur', 'Riwayat', 'Shift', 'Jasa'];
+        foreach (['/pos', '/kitchen', '/services'] as $url) {
+            $response = $this->get($url)->assertOk();
+            $dom = new DOMDocument;
+            @$dom->loadHTML($response->getContent());
+            $xpath = new DOMXPath($dom);
+            $navigation = $xpath->query('//nav[@aria-label="Navigasi kasir"]');
+
+            $this->assertSame(1, $navigation->length, $url);
+            $nav = $navigation->item(0);
+            $labels = [];
+            foreach ($xpath->query('.//a | .//span[@aria-disabled="true"]', $nav) as $item) {
+                $labels[] = trim($item->textContent);
+            }
+            $this->assertSame($expectedLabels, $labels, $url);
+            $this->assertSame(2, $xpath->query('.//span[@aria-disabled="true"]', $nav)->length, $url);
+            $this->assertSame(0, $xpath->query('.//a[contains(@href, "/kitchen") or contains(@href, "/services")]', $nav)->length, $url);
+        }
+    }
+
     public function test_cashier_operational_pages_never_render_backoffice_navigation(): void
     {
         $cashier = $this->shop('kasir');
@@ -18,9 +81,9 @@ class CashierWorkspaceTest extends PosTestCase
 
         $this->get('/services')
             ->assertOk()
-            ->assertSee('Mode Kasir')
+            ->assertSee('Pengerjaan Jasa')
             ->assertSee('Navigasi kasir')
-            ->assertSee('Jual')
+            ->assertSee('Kasir')
             ->assertSee('Riwayat')
             ->assertSee('Shift')
             ->assertSee('/pos?panel=history')

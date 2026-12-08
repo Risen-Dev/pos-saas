@@ -1,7 +1,7 @@
 <x-app-layout>
     @section('title', 'Pelanggan & Bon')
 
-    <div class="px-4 py-6 mx-auto md:px-6 lg:px-8 max-w-desktop" x-data="{ showDeleteModal: false, deleteUrl: '', customerName: '' }">
+    <div class="px-4 py-6 mx-auto md:px-6 lg:px-8 max-w-desktop">
 
         <!-- Header Halaman & Tombol Tambah Pelanggan -->
         <x-page-header split>
@@ -15,7 +15,7 @@
             </div>
 
             <!-- Button Primary: Height 44px, Radius-md (10px), Emerald Green -->
-            <button onclick="document.getElementById('addCustomerModal').classList.remove('hidden')"
+            <button onclick="openGrowposDialog('addCustomerModal')"
                 class="inline-flex items-center justify-center gap-2 px-5 text-xs font-semibold text-white transition-colors rounded-md shadow-sm h-11 bg-primary-600 hover:bg-primary-700 active:bg-primary-900 font-body md:text-sm shrink-0">
                 <x-icon class="text-xs fa-solid fa-user-plus" />
                 <span>Registrasi Pelanggan</span>
@@ -60,7 +60,7 @@
         <!-- Table Container (Spesifikasi GrowPOS: Row Height 48px, bg surface-100 header) -->
         <div class="mb-6 overflow-hidden border rounded-lg shadow-sm bg-surface-0 border-border-200">
             <div class="w-full overflow-x-auto [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar-track]:bg-surface-100 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-ink-400">
-                <table class="w-full text-left border-collapse whitespace-nowrap">
+                <div class="data-table-frame" role="region" tabindex="0" aria-label="Tabel data. Geser horizontal untuk melihat kolom lainnya."><table class="data-table w-full text-left border-collapse whitespace-nowrap">
                     <thead>
                         <tr
                             class="h-12 text-xs font-semibold tracking-wider uppercase border-b bg-surface-100 border-border-200 font-heading text-ink-700">
@@ -75,7 +75,11 @@
                     </thead>
                     <tbody class="text-xs divide-y font-body md:text-sm text-ink-900 divide-border-200">
                         @forelse($customers as $c)
-                            <tr class="h-12 transition-colors hover:bg-surface-100/60">
+                            <tr class="h-12 transition-colors cursor-pointer hover:bg-surface-100/60"
+                                tabindex="0" aria-label="Lihat detail {{ $c->name }}"
+                                data-customer-href="{{ route('customers.show', $c) }}"
+                                onclick="if (!event.target.closest('a, button, form')) window.location.href = this.dataset.customerHref"
+                                onkeydown="if ((event.key === 'Enter' || event.key === ' ') && !event.target.closest('a, button, form')) { event.preventDefault(); window.location.href = this.dataset.customerHref }">
 
                                 <!-- Customer Avatar, Name & Phone -->
                                 <td class="px-5 py-3">
@@ -85,8 +89,7 @@
                                             {{ substr($c->name, 0, 1) }}
                                         </div>
                                         <div class="min-w-0">
-                                            <span
-                                                class="block font-semibold leading-tight truncate text-ink-900"><a class="font-semibold underline" href="{{ route('customers.show', $c) }}">{{ $c->name }}</a></span>
+                                            <span class="block font-semibold leading-tight truncate text-ink-900">{{ $c->name }}</span>
                                             <span
                                                 class="font-mono text-[11px] font-normal text-ink-400 mt-0.5 block truncate">
                                                 <x-icon
@@ -139,15 +142,11 @@
                                 <td class="px-5 py-3 text-center">
                                     <div class="flex items-center justify-center gap-1.5">
                                         <button type="button"
-                                            class="p-2 transition-colors rounded-md text-ink-700 hover:text-primary-600 bg-surface-100 hover:bg-primary-50"
-                                            title="Lihat Detail Pelanggan">
-                                            <x-icon class="text-xs fa-solid fa-eye" />
-                                        </button>
-
-                                        <button type="button"
-                                            @click="showDeleteModal = true; deleteUrl = '{{ route('customers.destroy', $c->id) }}'; customerName = '{{ $c->name }}'"
+                                            onclick="openGrowposDeleteDialog(this, 'deleteCustomerModal')"
+                                            data-delete-url="{{ route('customers.destroy', $c->id) }}"
+                                            data-delete-name="{{ $c->name }}"
                                             class="p-2 transition-colors rounded-md text-ink-700 hover:text-semantic-danger bg-surface-100 hover:bg-red-50"
-                                            title="Hapus Data Pelanggan">
+                                            aria-label="Hapus {{ $c->name }}" title="Hapus data pelanggan">
                                             <x-icon class="text-xs fa-solid fa-trash-can" />
                                         </button>
                                     </div>
@@ -173,7 +172,7 @@
                             </tr>
                         @endforelse
                     </tbody>
-                </table>
+                </table></div>
             </div>
         </div>
 
@@ -189,7 +188,7 @@
 
                 <div class="flex items-center justify-between pb-3 mb-4 border-b border-border-200">
                     <h3 class="text-lg font-semibold font-heading text-ink-900">Registrasi Pelanggan Baru</h3>
-                    <button type="button" onclick="document.getElementById('addCustomerModal').classList.add('hidden')"
+                    <button type="button" onclick="closeGrowposDialog('addCustomerModal')"
                         class="p-1 text-ink-400 hover:text-ink-900">
                         <x-icon class="text-base fa-solid fa-xmark" />
                     </button>
@@ -230,7 +229,7 @@
                     <!-- Action Buttons -->
                     <div class="flex items-center gap-3 pt-3">
                         <button type="button"
-                            onclick="document.getElementById('addCustomerModal').classList.add('hidden')"
+                            onclick="closeGrowposDialog('addCustomerModal')"
                             class="flex-1 text-xs font-semibold transition-colors rounded-md h-11 bg-surface-100 hover:bg-border-200 text-ink-900 font-body">
                             Batal
                         </button>
@@ -244,14 +243,11 @@
         </div>
 
         <!-- Modal Confirm Delete Pelanggan -->
-        <div data-dialog x-show="showDeleteModal" x-transition:enter="transition ease-out duration-200"
-            x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"
-            x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100"
-            x-transition:leave-end="opacity-0"
-            class="[&[x-cloak]]:!hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink-900/40 backdrop-blur-[2px]" x-cloak>
+        <div data-dialog id="deleteCustomerModal"
+            onclick="if (event.target === this) closeGrowposDialog('deleteCustomerModal')"
+            class="fixed inset-0 z-50 flex items-center justify-center hidden p-4 bg-ink-900/40 backdrop-blur-[2px]">
 
-            <div class="w-full p-6 border rounded-lg shadow-lg max-w-modal-sm bg-surface-0 border-border-200"
-                @click.away="showDeleteModal = false">
+            <div class="w-full p-6 border rounded-lg shadow-lg max-w-modal-sm bg-surface-0 border-border-200">
 
                 <div
                     class="flex items-center justify-center w-12 h-12 mx-auto mb-4 rounded-full bg-red-50 text-semantic-danger">
@@ -261,18 +257,17 @@
                 <div class="mb-6 text-center">
                     <h3 class="text-lg font-semibold font-heading text-ink-900">Hapus Data Pelanggan?</h3>
                     <p class="mt-2 text-xs leading-relaxed font-body text-ink-700">
-                        Apakah Anda yakin ingin menghapus pelanggan <span class="font-semibold text-ink-900"
-                            x-text="customerName"></span>? Riwayat poin dan data pelanggan ini akan terhapus.
+                        Apakah Anda yakin ingin menghapus pelanggan <span class="font-semibold text-ink-900" data-dialog-delete-name></span>? Riwayat poin dan data pelanggan ini akan terhapus.
                     </p>
                 </div>
 
                 <div class="flex items-center gap-3">
-                    <button type="button" @click="showDeleteModal = false"
+                    <button type="button" data-dialog-close onclick="closeGrowposDialog('deleteCustomerModal')"
                         class="flex-1 text-xs font-semibold transition-colors rounded-md h-11 bg-surface-100 hover:bg-border-200 text-ink-900 font-body">
                         Batal
                     </button>
 
-                    <form :action="deleteUrl" method="POST" class="flex-1">
+                    <form data-dialog-delete-form action="" method="POST" class="flex-1">
                         @csrf
                         @method('DELETE')
                         <button type="submit"

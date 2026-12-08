@@ -6,6 +6,11 @@ use App\Models\Setting;
 
 class InventorySafetyTest extends PosTestCase
 {
+    public function test_inventory_history_renders_for_authenticated_owner(): void
+    {
+        $this->actingAs($this->shop())->get('/inventory/history')->assertOk();
+    }
+
     public function test_restock_updates_checkout_stock_and_physical_count_can_be_zero(): void
     {
         $user = $this->shop();

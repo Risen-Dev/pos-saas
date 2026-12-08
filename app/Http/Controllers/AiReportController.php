@@ -430,7 +430,7 @@ Petunjuk Jawab:
             if (str_contains($msgLower, 'diskon') || str_contains($msgLower, 'promo') || str_contains($msgLower, 'menu mana')) {
                 $reply = "Untuk program promo, sebaiknya berikan diskon atau paket bundling pada produk slow-moving seperti {$bottomProdukStr}, disandingkan dengan produk favorit pelanggan ({$topProdukStr}). Ini efektif melikuidasi stok lama tanpa menggerus margin.";
             } elseif (str_contains($msgLower, 'stok') || str_contains($msgLower, 'habis') || str_contains($msgLower, 'restock') || str_contains($msgLower, 'bahan')) {
-                $reply = "Status stok bahan baku Anda saat ini: {$bahanKritisStr}. Disarankan segera melakukan order pembelian (PO) ke supplier.";
+                $reply = "Stok bahan baku menipis: {$bahanKritisStr}. Segera buat pesanan ke pemasok.";
             } elseif (str_contains($msgLower, 'omzet') || str_contains($msgLower, 'naik') || str_contains($msgLower, 'sepi')) {
                 $reply = "Omzet hari ini di {$namaToko} mencapai {$omsetFormatted} dari {$totalNotaHariIni} nota. Untuk mendongkrak penjualan, terapkan strategi 'Happy Hour' di jam sepi atau paket kombo hemat.";
             } elseif (str_contains($msgLower, 'hai') || str_contains($msgLower, 'halo')) {

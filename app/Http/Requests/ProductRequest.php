@@ -9,6 +9,51 @@ use Illuminate\Validation\Rule;
 
 class ProductRequest extends FormRequest
 {
+    public function messages(): array
+    {
+        return [
+            'required' => ':attribute wajib diisi.',
+            'numeric' => ':attribute harus berupa angka.',
+            'integer' => ':attribute harus berupa bilangan bulat.',
+            'boolean' => ':attribute harus berupa ya atau tidak.',
+            'string' => ':attribute harus berupa teks.',
+            'decimal' => ':attribute harus memiliki maksimal :decimal angka di belakang koma.',
+            'min.numeric' => ':attribute minimal :min.',
+            'max.numeric' => ':attribute maksimal :max.',
+            'min.string' => ':attribute minimal :min karakter.',
+            'max.string' => ':attribute maksimal :max karakter.',
+            'max.array' => ':attribute maksimal berisi :max pilihan.',
+            'unique' => ':attribute sudah digunakan.',
+            'exists' => ':attribute yang dipilih tidak tersedia.',
+            'in' => ':attribute yang dipilih tidak tersedia.',
+            'image' => ':attribute harus berupa gambar.',
+            'mimes' => ':attribute harus berformat :values.',
+        ];
+    }
+
+    public function attributes(): array
+    {
+        return [
+            'product_name' => 'nama katalog',
+            'sell_price' => 'harga jual',
+            'category_name' => 'nama kategori',
+            'category_id' => 'kategori',
+            'sku' => 'kode SKU',
+            'barcode' => 'barcode',
+            'type' => 'jenis item',
+            'cost_price' => 'harga modal',
+            'stock' => 'stok awal',
+            'min_stock' => 'peringatan stok minimum',
+            'image' => 'foto',
+            'base_unit' => 'satuan dasar',
+            'units.*.name' => 'nama satuan jual',
+            'units.*.factor' => 'isi satuan jual',
+            'units.*.price' => 'harga satuan jual',
+            'price_tiers.*.min_quantity' => 'jumlah minimum harga grosir',
+            'price_tiers.*.price' => 'harga grosir',
+        ];
+    }
+
     public function authorize(): bool
     {
         return in_array($this->user()?->role, ['admin', 'manager'], true);

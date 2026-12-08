@@ -33,7 +33,7 @@ class SupplierController extends Controller
             'address' => $request->address,
         ]);
 
-        return redirect()->back()->with('success', 'Supplier berhasil ditambahkan');
+        return redirect()->back()->with('success', 'Pemasok berhasil ditambahkan.');
     }
 
     public function destroy(Supplier $supplier)
@@ -45,6 +45,6 @@ class SupplierController extends Controller
 
         $supplier->delete();
 
-        return redirect()->back()->with('success', 'Supplier berhasil dihapus');
+        return redirect()->back()->with('success', 'Pemasok berhasil dihapus.');
     }
 }
