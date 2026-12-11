@@ -1,8 +1,8 @@
 <x-guest-layout>
     @section('title', 'Atur Ulang Kata Sandi')
-    <x-auth.shell eyebrow="ACCOUNT SECURITY" heading="Keamanan akun, tanpa kompromi." description="Gunakan kata sandi baru yang kuat untuk melindungi akses bisnis Anda.">
+    <x-auth.shell eyebrow="Keamanan akun" heading="Buat kata sandi baru." description="Pakai minimal 8 karakter yang sulit ditebak, supaya data tokomu tetap aman.">
         <div x-data="{showPassword:false,showConfirmation:false,password:'',confirmation:'',submitting:false}">
-            <p class="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary-600">KEAMANAN AKUN</p>
+            <p class="mb-3 text-sm font-medium text-primary-600">Keamanan akun</p>
             <h1 class="font-heading text-4xl font-semibold tracking-[-0.055em]">Buat kata sandi baru.</h1>
             <p class="mb-8 mt-3 text-sm leading-7 text-ink-700">Masukkan email terdaftar dan tentukan kata sandi baru untuk akun Anda.</p>
             <form method="POST" action="{{ route('password.store') }}" class="space-y-5" @submit="submitting=true">
@@ -33,7 +33,7 @@
                     </p>
                     <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
                 </div>
-                <button type="submit" :disabled="submitting || (password.length>0 && (password.length<8 || confirmation!==password))" class="w-full rounded-xl bg-primary-600 px-5 py-3.5 text-sm font-semibold text-white hover:bg-primary-700 disabled:opacity-60"><span x-text="submitting ? 'Menyimpan...' : 'Simpan kata sandi baru →'"></span></button>
+                <button type="submit" :disabled="submitting || (password.length>0 && (password.length<8 || confirmation!==password))" class="w-full rounded-xl bg-brand-forest px-5 py-3.5 text-sm font-semibold text-white hover:bg-brand-forest-hover disabled:opacity-60"><span x-text="submitting ? 'Menyimpan...' : 'Simpan kata sandi baru →'"></span></button>
             </form>
             <p class="mt-7 text-center text-sm"><a href="{{ route('login') }}" class="font-semibold text-primary-600 app-inline-link">Kembali ke halaman masuk</a></p>
         </div>

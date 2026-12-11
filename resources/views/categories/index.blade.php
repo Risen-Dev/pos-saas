@@ -6,11 +6,11 @@
         <!-- Header Halaman -->
         <x-page-header split>
             <div>
-                <h1 class="font-heading font-bold text-2xl md:text-[28px] text-ink-900 leading-tight">Kategori Produk</h1>
+                <h1 class="tracking-[-0.03em] font-heading font-semibold text-2xl md:text-[28px] text-ink-900 leading-tight">Kategori Produk</h1>
                 <p class="mt-1 text-xs font-body md:text-sm text-ink-700">Kelola kategori produk Anda.</p>
             </div>
             <button type="button" onclick="openGrowposDialog('addCategoryModal')"
-                class="inline-flex items-center justify-center h-10 gap-2 px-4 text-xs font-semibold text-white transition-colors rounded-md bg-primary-600 hover:bg-primary-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600">
+                class="inline-flex items-center justify-center h-10 gap-2 px-4 text-xs font-semibold text-white transition-colors rounded-md bg-brand-forest hover:bg-brand-forest-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600">
                 <x-icon class="fa-solid fa-plus" /> Tambah kategori
             </button>
         </x-page-header>
@@ -124,7 +124,7 @@
                     <div class="flex justify-end gap-2">
                         <button type="button" data-dialog-close onclick="closeGrowposDialog('addCategoryModal')"
                             class="h-10 px-4 text-xs font-semibold border rounded-md border-border-200 text-ink-700 hover:bg-surface-100">Batal</button>
-                        <button type="submit" class="inline-flex items-center justify-center h-10 gap-2 px-4 text-xs font-semibold text-white rounded-md bg-primary-600 hover:bg-primary-700">
+                        <button type="submit" class="inline-flex items-center justify-center h-10 gap-2 px-4 text-xs font-semibold text-white rounded-md bg-brand-forest hover:bg-brand-forest-hover">
                             <x-icon class="fa-solid fa-check" /> Simpan
                         </button>
                     </div>

@@ -26,7 +26,7 @@
         <div data-motion-item class="py-2 pl-3 border-l-2 border-border-200 flex flex-col justify-between">
             <div class="flex items-center justify-between mb-1 text-ink-700">
                 <span class="text-xs font-semibold">Penerimaan</span>
-                <x-icon class="text-xs fa-solid fa-arrow-down-left text-semantic-success" />
+                <x-icon class="text-xs fa-solid fa-arrow-down-left text-primary-600" />
             </div>
             <strong class="text-base font-bold sm:text-lg text-ink-900">
                 Rp {{ number_format($cashSummary['receipts'], 0, ',', '.') }}
@@ -62,7 +62,7 @@
                 <x-icon class="text-xs fa-solid fa-scale-balanced text-primary-600" />
             </div>
             <strong
-                class="text-base sm:text-lg font-bold {{ $cashSummary['net'] >= 0 ? 'text-semantic-success' : 'text-semantic-danger' }}">
+                class="text-base sm:text-lg font-bold {{ $cashSummary['net'] >= 0 ? 'text-primary-600' : 'text-semantic-danger' }}">
                 {{ $cashSummary['net'] < 0 ? '-Rp ' . number_format(abs($cashSummary['net']), 0, ',', '.') : 'Rp ' . number_format($cashSummary['net'], 0, ',', '.') }}
             </strong>
         </div>

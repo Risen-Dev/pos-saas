@@ -2,6 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\ActivityLog;
+use App\Notifications\BankAccountChangedNotification;
+use Carbon\Carbon;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -12,6 +15,9 @@ use Illuminate\Support\Str;
 
 class FinanceController extends Controller
 {
+    /** Hours a payout stays blocked after an existing bank account is replaced. */
+    public const BANK_CHANGE_HOLD_HOURS = 24;
+
     /**
      * Menampilkan Halaman Utama Keuangan Tenant
      */
@@ -81,6 +87,10 @@ class FinanceController extends Controller
                     return response()->json(['success' => false, 'message' => 'Informasi rekening bank tujuan belum dilengkapi.'], 422);
                 }
 
+                if ($wallet->bank_account_changed_at && now()->lt(Carbon::parse($wallet->bank_account_changed_at)->addHours(self::BANK_CHANGE_HOLD_HOURS))) {
+                    return response()->json(['success' => false, 'message' => 'Rekening pencairan baru saja diubah. Demi keamanan, penarikan dapat diajukan '.self::BANK_CHANGE_HOLD_HOURS.' jam setelah perubahan.'], 423);
+                }
+
                 if ($wallet->balance < $amountToWithdraw) {
                     return response()->json(['success' => false, 'message' => 'Saldo Anda tidak mencukupi untuk melakukan penarikan ini.'], 422);
                 }
@@ -130,34 +140,82 @@ class FinanceController extends Controller
      */
     public function updateSettings(Request $request)
     {
-        $request->validate([
+        $data = $request->validate([
             'bank_name' => 'required|string|max:50',
-            'account_number' => 'required|string|max:30',
+            'account_number' => ['required', 'string', 'max:30', 'regex:/^[0-9]{5,30}$/'],
             'account_name' => 'required|string|max:100',
+            'current_password' => ['required', 'string', 'current_password:web'],
+        ], [
+            'account_number.regex' => 'Nomor rekening hanya berisi angka, tanpa spasi atau strip.',
+            'current_password.required' => 'Masukkan password akun Anda untuk mengubah rekening.',
+            'current_password.current_password' => 'Password tidak sesuai. Akun yang masuk lewat Google dapat membuat password melalui menu Lupa password.',
         ]);
 
-        $tenantId = Auth::user()->tenant_id;
+        $user = $request->user();
+        $tenant = $user->tenant;
 
         try {
-            DB::table('tenant_wallets')->updateOrInsert(
-                ['tenant_id' => $tenantId],
-                [
-                    'bank_name' => $request->bank_name,
-                    'account_number' => $request->account_number,
-                    'account_name' => $request->account_name,
-                    'updated_at' => now(),
-                ]
-            );
+            $result = DB::transaction(function () use ($tenant, $data) {
+                DB::table('tenant_wallets')->insertOrIgnore(['tenant_id' => $tenant->id, 'balance' => 0, 'created_at' => now(), 'updated_at' => now()]);
+                $wallet = DB::table('tenant_wallets')->where('tenant_id', $tenant->id)->lockForUpdate()->first();
+                $hadAccount = filled($wallet->account_number);
+                $changed = $wallet->bank_name !== $data['bank_name']
+                    || $wallet->account_number !== $data['account_number']
+                    || $wallet->account_name !== $data['account_name'];
+                if (! $changed) {
+                    return ['changed' => false, 'first' => ! $hadAccount];
+                }
 
-            return response()->json([
-                'success' => true,
-                'message' => 'Pengaturan rekening bank berhasil diperbarui.',
-            ]);
-        } catch (\Exception $e) {
+                DB::table('tenant_wallets')->where('tenant_id', $tenant->id)->update([
+                    'bank_name' => $data['bank_name'],
+                    'account_number' => $data['account_number'],
+                    'account_name' => $data['account_name'],
+                    // The very first account is not a takeover risk; replacing one is.
+                    'bank_account_changed_at' => $hadAccount ? now() : $wallet->bank_account_changed_at,
+                    'updated_at' => now(),
+                ]);
+
+                return ['changed' => true, 'first' => ! $hadAccount];
+            }, 3);
+        } catch (QueryException $e) {
+            report($e);
+
             return response()->json([
                 'success' => false,
                 'message' => 'Pengaturan rekening belum dapat disimpan. Silakan coba lagi.',
             ], 500);
         }
+
+        if (! $result['changed']) {
+            return response()->json(['success' => true, 'message' => 'Rekening tidak berubah.']);
+        }
+
+        $masked = str_repeat('•', max(0, strlen($data['account_number']) - 4)).substr($data['account_number'], -4);
+        ActivityLog::create([
+            'tenant_id' => $tenant->id,
+            'user_id' => $user->id,
+            'action' => $result['first'] ? 'finance.bank_account.added' : 'finance.bank_account.changed',
+            'description' => 'Rekening pencairan '.($result['first'] ? 'ditambahkan' : 'diubah').' ke '.$data['bank_name'].' '.$masked.' a.n. '.$data['account_name'],
+        ]);
+
+        $owner = $tenant->owner;
+        if ($owner) {
+            try {
+                $owner->notify(new BankAccountChangedNotification(
+                    $tenant->name, $data['bank_name'], $masked, $data['account_name'],
+                    $user->name, $result['first'], self::BANK_CHANGE_HOLD_HOURS, (string) $request->ip(),
+                ));
+            } catch (\Throwable $e) {
+                // The change is committed and logged; a mail outage must not hide that from the owner's screen.
+                report($e);
+            }
+        }
+
+        return response()->json([
+            'success' => true,
+            'message' => $result['first']
+                ? 'Rekening pencairan berhasil disimpan.'
+                : 'Rekening berhasil diubah. Penarikan dapat diajukan '.self::BANK_CHANGE_HOLD_HOURS.' jam lagi demi keamanan.',
+        ]);
     }
 }

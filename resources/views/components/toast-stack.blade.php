@@ -33,19 +33,18 @@
             @focusin="pause(notification.id)" @focusout="if (!$el.contains($event.relatedTarget)) resume(notification.id)"
             :role="notification.type === 'error' ? 'alert' : 'status'"
             :aria-label="notification.type === 'success' ? 'Berhasil' : notification.type === 'error' ? 'Terjadi kesalahan' : notification.type === 'warning' ? 'Perhatian' : 'Informasi'"
-            class="pointer-events-auto flex items-start gap-3 rounded-lg border border-border-200 border-l-4 bg-surface-0 px-4 py-3 shadow-lg"
-            :class="notification.type === 'success' ? 'border-l-primary-600' : notification.type === 'error' ? 'border-l-semantic-danger' : notification.type === 'warning' ? 'border-l-amber-500' : 'border-l-sky-600'">
+            class="pointer-events-auto flex items-start gap-3 rounded-lg bg-brand-forest px-4 py-3 text-white shadow-lg">
             <span class="mt-0.5 shrink-0"
-                :class="notification.type === 'success' ? 'text-primary-600' : notification.type === 'error' ? 'text-semantic-danger' : notification.type === 'warning' ? 'text-amber-600' : 'text-sky-600'"
+                :class="notification.type === 'success' ? 'text-brand-lime' : notification.type === 'error' ? 'text-red-300' : notification.type === 'warning' ? 'text-amber-300' : 'text-sky-300'"
                 aria-hidden="true">
                 <x-icon x-show="notification.type === 'success'" class="text-base fa-solid fa-circle-check" />
                 <x-icon x-show="notification.type === 'error'" class="text-base fa-solid fa-circle-exclamation" />
                 <x-icon x-show="notification.type === 'warning'" class="text-base fa-solid fa-triangle-exclamation" />
                 <x-icon x-show="notification.type === 'info'" class="text-base fa-solid fa-circle-info" />
             </span>
-            <p class="flex-1 pt-0.5 text-sm leading-5 text-ink-900" x-text="notification.message"></p>
+            <p class="flex-1 pt-0.5 text-sm leading-5 text-white" x-text="notification.message"></p>
             <button type="button" @click="dismiss(notification.id)" aria-label="Tutup pemberitahuan"
-                class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-ink-400 transition-colors hover:bg-surface-100 hover:text-ink-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-600">
+                class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-white/60 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-lime">
                 <x-icon class="text-xs fa-solid fa-xmark" />
             </button>
         </div>

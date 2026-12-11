@@ -97,18 +97,39 @@ export function initDialogs(root = document) {
         ...root.querySelectorAll("[data-dialog], [data-dialog-portal]"),
     ];
     const portaled = [];
-    for (const element of portalTargets) {
-        if (element.parentElement === document.body) continue;
+    let portalFrame = 0;
+    let portalAttempts = 0;
+    // Pindahkan dialog ke <body> hanya setelah komponen Alpine induknya hidup.
+    // Kalau dipindah lebih dulu (mis. growPos masih di-import secara async),
+    // dialog kehilangan scope induk dan x-show="modal" tidak pernah tampil.
+    const portalWhenReady = (elements) => {
+        const waiting = [];
+        for (const element of elements) {
+            if (!element.isConnected || element.parentElement === document.body)
+                continue;
 
-        const releaseScope = window.Alpine?.addScopeToNode(
-            element,
-            {},
-            element,
-        );
-        document.body.append(element);
-        element.dataset.dialogPortalized = "true";
-        portaled.push({ element, releaseScope });
-    }
+            const host = element.parentElement?.closest("[x-data]");
+            if (host && !host._x_dataStack && portalAttempts < 120) {
+                waiting.push(element);
+                continue;
+            }
+
+            const releaseScope = window.Alpine?.addScopeToNode(
+                element,
+                {},
+                element,
+            );
+            document.body.append(element);
+            element.dataset.dialogPortalized = "true";
+            portaled.push({ element, releaseScope });
+        }
+
+        if (waiting.length) {
+            portalAttempts += 1;
+            portalFrame = requestAnimationFrame(() => portalWhenReady(waiting));
+        }
+    };
+    portalWhenReady(portalTargets);
 
     let active = null;
     let previousFocus = null;
@@ -219,6 +240,7 @@ export function initDialogs(root = document) {
     update();
 
     return () => {
+        cancelAnimationFrame(portalFrame);
         observer.disconnect();
         document.removeEventListener("keydown", onKeydown);
         if (active) restore();

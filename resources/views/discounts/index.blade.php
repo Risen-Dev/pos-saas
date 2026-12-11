@@ -6,7 +6,7 @@
         <!-- Header Halaman & Action Button -->
         <x-page-header split>
             <div>
-                <h1 class="font-heading font-bold text-2xl md:text-[28px] text-ink-900 leading-tight">
+                <h1 class="tracking-[-0.03em] font-heading font-semibold text-2xl md:text-[28px] text-ink-900 leading-tight">
                     Manajemen Diskon & Promo
                 </h1>
                 <p class="mt-1 text-xs font-body md:text-sm text-ink-700">
@@ -16,7 +16,7 @@
 
             <!-- Button Primary: Height 44px, Emerald Green -->
             <a href="{{ route('discounts.create') }}"
-                class="inline-flex items-center justify-center gap-2 px-5 text-xs font-semibold text-white transition-colors rounded-md shadow-sm h-11 bg-primary-600 hover:bg-primary-700 active:bg-primary-900 font-body md:text-sm shrink-0">
+                class="inline-flex items-center justify-center gap-2 px-5 text-xs font-semibold text-white transition-colors rounded-md shadow-sm h-11 bg-brand-forest hover:bg-brand-forest-hover active:bg-brand-forest-hover font-body md:text-sm shrink-0">
                 <x-icon class="text-xs fa-solid fa-plus" />
                 <span>Buat Diskon Baru</span>
             </a>
@@ -44,7 +44,7 @@
                 <div>
                     <span class="text-xs font-semibold tracking-wider uppercase font-body text-ink-700">Sedang
                         Berjalan</span>
-                    <p class="mt-2 font-mono text-2xl font-semibold md:text-3xl text-semantic-success">
+                    <p class="mt-2 font-mono text-2xl font-semibold md:text-3xl text-primary-600">
                         {{ $discounts->filter(fn($d) => $d->isValidNow())->count() }}
                     </p>
                 </div>
@@ -59,7 +59,7 @@
                 <div>
                     <span class="text-xs font-semibold tracking-wider uppercase font-body text-ink-700">Tipe Promo
                         Terbanyak</span>
-                    <p class="mt-2 text-lg font-semibold font-body md:text-xl text-accent-500">
+                    <p class="mt-2 text-lg font-semibold font-body md:text-xl text-accent-700">
                         Persentase (%)
                     </p>
                 </div>
@@ -165,7 +165,7 @@
                                     @if ($discount->isValidNow())
                                         <span
                                             class="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-[11px] font-semibold text-primary-700 bg-primary-100 rounded-full">
-                                            <span class="w-1.5 h-1.5 rounded-full bg-primary-600 animate-pulse"></span>
+                                            <span class="w-1.5 h-1.5 rounded-full bg-brand-forest animate-pulse"></span>
                                             Berjalan
                                         </span>
                                     @else

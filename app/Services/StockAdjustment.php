@@ -91,6 +91,9 @@ class StockAdjustment
                 'purchase_price' => $data['purchase_price'] ?? 0,
             ]);
             Cache::forget("tenant_{$actor->tenant_id}_products_pos");
+            $name = $item instanceof Product ? $item->product_name : ($item->name ?? 'Item');
+            $kind = ['stock_in' => 'Stok masuk', 'stock_out' => 'Stok keluar', 'adjustment' => 'Koreksi stok'][$data['type']];
+            app(AuditTrail::class)->record('stock.'.$data['type'], $kind.' "'.$name.'": '.RetailQuantity::number(RetailQuantity::ticks($before)).' → '.RetailQuantity::number(RetailQuantity::ticks($after)).'. Catatan: '.$data['note'], $actor->tenant_id, $actor->id);
 
             return $movement;
         }, 3);

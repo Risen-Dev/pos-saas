@@ -10,7 +10,7 @@
                 <x-icon class="text-xs fa-solid fa-arrow-left" />
                 <span>Kembali ke Inventaris Produk</span>
             </a>
-            <h1 class="font-heading font-bold text-2xl md:text-[28px] text-ink-900 leading-tight">
+            <h1 class="tracking-[-0.03em] font-heading font-semibold text-2xl md:text-[28px] text-ink-900 leading-tight">
                 Edit Produk
             </h1>
             <p class="mt-1 text-xs font-body md:text-sm text-ink-700">
@@ -19,10 +19,19 @@
             </p>
         </x-page-header>
 
+        @if ($product->type === 'product')
+            @module('goods')
+                <a href="{{ route('products.variant-matrix', $product) }}" data-testid="variant-matrix-link" class="flex items-center justify-between gap-4 p-4 mb-4 border rounded-lg bg-surface-0 border-border-200 hover:border-primary-500">
+                    <span><strong class="block text-sm text-ink-900">Varian ukuran & warna</strong><span class="text-xs text-ink-700">{{ $product->variants()->count() ? $product->variants()->count().' varian · stok per varian' : 'Buat kombinasi ukuran × warna dengan stok masing-masing' }}</span></span>
+                    <x-icon class="fa-solid fa-arrow-right text-ink-500" />
+                </a>
+            @endmodule
+        @endif
+
         <form action="{{ route('products.update', $product->id) }}" method="POST" enctype="multipart/form-data"
             class="space-y-4">
             @csrf
-            <details class="p-4 border rounded-lg border-border-200" @if($errors->any()) open @endif><summary class="font-semibold cursor-pointer">Satuan, kemasan & harga grosir</summary>@include('products.partials.retail')</details>
+            <details class="p-4 border rounded-lg border-border-200" @if($errors->any() || auth()->user()->tenant->hasModule('wholesale')) open @endif><summary class="font-semibold cursor-pointer">Satuan, kemasan & harga grosir</summary>@include('products.partials.retail')</details>
             @method('PUT')
 
             <!-- Section 1: Informasi Dasar -->
@@ -86,10 +95,13 @@
                                 (Stok Dihitung)</option>
                             <option value="service" {{ $product->type == 'service' ? 'selected' : '' }}>Jasa / Layanan
                                 (Non-Stok)</option>
+                            @if (auth()->user()->tenant->hasModule('services') || $product->type === 'package')
+                                <option value="package" {{ $product->type == 'package' ? 'selected' : '' }}>Paket sesi jasa</option>
+                            @endif
                         </select>
                     </div>
 
-                    <label class="block [font-size:12px] font-semibold [color:#536b5e] [&_input]:block [&_input]:w-full [&_input]:[margin-top:7px] [&_input]:[border:1px_solid_#dce5de] [&_input]:[border-radius:9px] [&_input]:[padding:11px] [&_input]:bg-white [&_input]:[font-size:14px] [&_input]:[color:#18372d] [&_input]:min-h-11 [&_select]:block [&_select]:w-full [&_select]:[margin-top:7px] [&_select]:[border:1px_solid_#dce5de] [&_select]:[border-radius:9px] [&_select]:[padding:11px] [&_select]:bg-white [&_select]:[font-size:14px] [&_select]:[color:#18372d] [&_select]:min-h-11 [&_textarea]:block [&_textarea]:w-full [&_textarea]:[margin-top:7px] [&_textarea]:[border:1px_solid_#dce5de] [&_textarea]:[border-radius:9px] [&_textarea]:[padding:11px] [&_textarea]:bg-white [&_textarea]:[font-size:14px] [&_textarea]:[color:#18372d] [&_textarea]:min-h-11 md:col-span-2">Barcode barang (opsional, terpisah dari SKU)
+                    <label class="block [font-size:12px] font-semibold text-pos-muted [&_input]:block [&_input]:w-full [&_input]:[margin-top:7px] [&_input]:[border:1px_solid_#dce5de] [&_input]:[border-radius:9px] [&_input]:[padding:11px] [&_input]:bg-white [&_input]:[font-size:14px] [&_input]:text-ink-900 [&_input]:min-h-11 [&_select]:block [&_select]:w-full [&_select]:[margin-top:7px] [&_select]:[border:1px_solid_#dce5de] [&_select]:[border-radius:9px] [&_select]:[padding:11px] [&_select]:bg-white [&_select]:[font-size:14px] [&_select]:text-ink-900 [&_select]:min-h-11 [&_textarea]:block [&_textarea]:w-full [&_textarea]:[margin-top:7px] [&_textarea]:[border:1px_solid_#dce5de] [&_textarea]:[border-radius:9px] [&_textarea]:[padding:11px] [&_textarea]:bg-white [&_textarea]:[font-size:14px] [&_textarea]:text-ink-900 [&_textarea]:min-h-11 md:col-span-2">Barcode barang (opsional, terpisah dari SKU)
                         <input name="barcode" maxlength="100" value="{{ old('barcode', $product->barcode) }}" placeholder="Pindai barcode kemasan">
                     </label>
                     <div class="md:col-span-2">
@@ -136,8 +148,36 @@
                         <input type="hidden" name="sell_price" id="sell_price" value="{{ $product->sell_price }}">
                     </div>
 
+                    @module('services')
+                        @php($serviceOptions = \App\Models\Product::where('type', 'service')->orderBy('product_name')->get(['id', 'product_name']))
+                        <div id="package_fields" data-testid="package-fields" class="grid grid-cols-1 gap-4 md:col-span-2 md:grid-cols-2 {{ $product->type === 'package' ? '' : 'hidden' }}">
+                            <div>
+                                <label for="package_service_id" class="block font-body text-xs font-semibold text-ink-900 mb-1.5">Layanan dalam paket</label>
+                                <select name="package_service_id" id="package_service_id" class="w-full px-3 text-xs border rounded-sm outline-none h-11 text-ink-900 bg-surface-0 border-border-200 focus:border-primary-600">
+                                    @foreach ($serviceOptions as $option)<option value="{{ $option->id }}" @selected(old('package_service_id', $product->package_service_id) == $option->id)>{{ $option->product_name }}</option>@endforeach
+                                </select>
+                            </div>
+                            <div>
+                                <label for="package_sessions" class="block font-body text-xs font-semibold text-ink-900 mb-1.5">Jumlah sesi</label>
+                                <input type="number" name="package_sessions" id="package_sessions" min="1" max="500" value="{{ old('package_sessions', $product->package_sessions ?? 10) }}" class="w-full px-3 text-xs border rounded-sm outline-none h-11 text-ink-900 bg-surface-0 border-border-200 focus:border-primary-600">
+                                <p class="font-body text-[11px] text-ink-700 mt-1">Paket yang sudah terjual tidak berubah kalau jumlah sesi diganti.</p>
+                            </div>
+                        </div>
+                        <div id="service_fields" data-testid="service-fields" class="grid grid-cols-1 gap-4 md:col-span-2 md:grid-cols-2 {{ $product->type === 'service' ? '' : 'hidden' }}">
+                            <div>
+                                <label for="duration_minutes" class="block font-body text-xs font-semibold text-ink-900 mb-1.5">Durasi layanan (menit)</label>
+                                <input type="number" name="duration_minutes" id="duration_minutes" min="5" max="1440" step="5" value="{{ old('duration_minutes', $product->duration_minutes) }}" placeholder="Mis. 45" class="w-full px-3 text-xs border rounded-sm outline-none h-11 text-ink-900 bg-surface-0 border-border-200 focus:border-primary-600">
+                                <p class="font-body text-[11px] text-ink-700 mt-1">Dipakai untuk jam selesai di daftar booking.</p>
+                            </div>
+                            <div>
+                                <label for="commission_percent" class="block font-body text-xs font-semibold text-ink-900 mb-1.5">Komisi petugas (%)</label>
+                                <input type="number" name="commission_percent" id="commission_percent" min="0" max="100" step="0.5" value="{{ old('commission_percent', $product->commission_percent !== null ? (float) $product->commission_percent : null) }}" placeholder="Ikuti komisi petugas" class="w-full px-3 text-xs border rounded-sm outline-none h-11 text-ink-900 bg-surface-0 border-border-200 focus:border-primary-600">
+                                <p class="font-body text-[11px] text-ink-700 mt-1">Kosongkan untuk memakai persen komisi masing-masing petugas.</p>
+                            </div>
+                        </div>
+                    @endmodule
                     <!-- Manage Stock Toggle Box -->
-                    @if(auth()->user()->tenant->hasBusinessModule('food'))
+                    @if(auth()->user()->tenant->hasModule('food'))
                         <label class="block my-4"><input type="checkbox" name="requires_preparation" value="1" @checked(old('requires_preparation', $product->requires_preparation ?? (auth()->user()->tenant->businessType() === 'food')))> Kirim barang ini ke dapur / bar setelah pembayaran</label>
                     @endif
                     <div id="manage_stock_container"
@@ -195,7 +235,7 @@
                         Batal
                     </a>
                     <button type="submit"
-                        class="inline-flex items-center justify-center px-6 text-xs font-semibold text-white transition-colors rounded-md shadow-sm h-11 bg-primary-600 hover:bg-primary-700 active:bg-primary-900 font-body md:text-sm">
+                        class="inline-flex items-center justify-center px-6 text-xs font-semibold text-white transition-colors rounded-md shadow-sm h-11 bg-brand-forest hover:bg-brand-forest-hover active:bg-brand-forest-hover font-body md:text-sm">
                         Update Produk
                     </button>
                 </div>
@@ -233,10 +273,13 @@
             const inventoryFields = document.getElementById('inventory_fields');
             const manageStockContainer = document.getElementById('manage_stock_container');
             const sectionTitle = document.getElementById('section_title');
+            const serviceFields = document.getElementById('service_fields');
 
             function updateUI() {
-                if (typeSelect.value === 'service') {
-                    sectionTitle.innerText = 'Layanan Jasa';
+                serviceFields?.classList.toggle('hidden', typeSelect.value !== 'service');
+                document.getElementById('package_fields')?.classList.toggle('hidden', typeSelect.value !== 'package');
+                if (typeSelect.value === 'service' || typeSelect.value === 'package') {
+                    sectionTitle.innerText = typeSelect.value === 'package' ? 'Paket Jasa' : 'Layanan Jasa';
                     manageStockContainer.classList.add('hidden');
                     inventoryFields.classList.add('hidden');
                 } else {

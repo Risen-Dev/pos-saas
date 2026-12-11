@@ -38,23 +38,39 @@ class GoogleController extends Controller
                 return redirect()->route('login')->withErrors(['email' => 'Akun dinonaktifkan. Hubungi pemilik usaha.']);
             }
 
+            // Google hanya mengirim email yang sudah diverifikasi pemiliknya.
+            $googleVerified = $this->googleEmailIsVerified($googleUser);
+
             if ($user) {
+                $updates = [];
                 if (! $user->google_id) {
-                    $user->update(['google_id' => $googleUser->getId()]);
+                    $updates['google_id'] = $googleUser->getId();
+                }
+                if ($googleVerified && ! $user->hasVerifiedEmail()) {
+                    // Akun email belum terverifikasi lalu diklaim via Google: pemilik email sah
+                    // adalah pengguna Google ini. Ganti kata sandi agar akun pra-daftar oleh
+                    // pihak lain tidak bisa dipakai masuk (pre-account hijack).
+                    $updates['email_verified_at'] = now();
+                    $updates['password'] = Hash::make(Str::random(40));
+                    $updates['remember_token'] = Str::random(60);
+                }
+                if ($updates) {
+                    $user->forceFill($updates)->save();
                 }
             } else {
-                // 2. Registrasi User Baru (email_verified_at = null)
+                // 2. Registrasi User Baru: email dari Google sudah terverifikasi, tidak perlu email verifikasi.
                 $isNewUser = true;
                 $user = User::create([
                     'name' => $googleUser->getName() ?? $googleUser->getNickname() ?? 'Pengguna GrowPOS',
                     'email' => $googleUser->getEmail(),
                     'google_id' => $googleUser->getId(),
                     'password' => Hash::make(Str::random(32)),
-                    'email_verified_at' => null,
                 ]);
-
-                // Kirim email verifikasi saat user baru dibuat
-                $user->sendEmailVerificationNotification();
+                if ($googleVerified) {
+                    $user->forceFill(['email_verified_at' => now()])->save();
+                } else {
+                    $user->sendEmailVerificationNotification();
+                }
             }
 
             // 3. Login-kan user & regenerasi sesi
@@ -80,5 +96,13 @@ class GoogleController extends Controller
 
             return redirect()->route('login')->with('error', 'Autentikasi Google belum berhasil. Silakan coba lagi.');
         }
+    }
+
+    private function googleEmailIsVerified($googleUser): bool
+    {
+        $raw = method_exists($googleUser, 'getRaw') ? $googleUser->getRaw() : ($googleUser->user ?? []);
+        $flag = $raw['email_verified'] ?? $raw['verified_email'] ?? false;
+
+        return $flag === true || $flag === 'true' || $flag === 1 || $flag === '1';
     }
 }

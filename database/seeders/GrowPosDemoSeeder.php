@@ -58,9 +58,9 @@ class GrowPosDemoSeeder extends Seeder
 
         $this->command?->newLine();
         $this->command?->info('Data demo GrowPOS siap digunakan.');
-        $this->command?->line('Password semua akun: '.(env('GROWPOS_DEMO_PASSWORD') ? '[GROWPOS_DEMO_PASSWORD]' : $this->password));
+        $this->command?->line('Password semua akun: ' . (env('GROWPOS_DEMO_PASSWORD') ? '[GROWPOS_DEMO_PASSWORD]' : $this->password));
         foreach ($this->businesses() as $business) {
-            $this->command?->line($business['label'].': '.$business['owner_email'].' (owner), '.$business['cashier_email'].' (kasir)');
+            $this->command?->line($business['label'] . ': ' . $business['owner_email'] . ' (owner), ' . $business['cashier_email'] . ' (kasir)');
         }
     }
 
@@ -190,7 +190,7 @@ class GrowPosDemoSeeder extends Seeder
             'email_verified_at' => now(),
         ]);
 
-        $tenant = Tenant::updateOrCreate(['slug' => $business['key'].'-demo'], [
+        $tenant = Tenant::updateOrCreate(['slug' => $business['key'] . '-demo'], [
             'user_id' => $owner->id,
             'name' => $business['name'],
             'business_type' => $business['type'],
@@ -242,7 +242,7 @@ class GrowPosDemoSeeder extends Seeder
         foreach ($business['categories'] as $index => $name) {
             $categories[$name] = Category::updateOrCreate(
                 ['tenant_id' => $tenant->id, 'name' => $name],
-                ['slug' => Str::slug($business['key'].'-'.$name).'-'.($index + 1)]
+                ['slug' => Str::slug($business['key'] . '-' . $name) . '-' . ($index + 1)]
             );
         }
 
@@ -250,7 +250,7 @@ class GrowPosDemoSeeder extends Seeder
         foreach ($business['products'] as $index => $data) {
             $products[] = Product::updateOrCreate(['tenant_id' => $tenant->id, 'sku' => $data['sku']], [
                 'category_id' => $categories[$data['category']]->id,
-                'barcode' => '899'.str_pad((string) ($tenant->id * 100 + $index + 1), 10, '0', STR_PAD_LEFT),
+                'barcode' => '899' . str_pad((string) ($tenant->id * 100 + $index + 1), 10, '0', STR_PAD_LEFT),
                 'product_name' => $data['name'],
                 'type' => $data['type'],
                 'cost_price' => $data['cost'],
@@ -297,7 +297,7 @@ class GrowPosDemoSeeder extends Seeder
 
         $supplier = Supplier::updateOrCreate(['tenant_id' => $tenant->id, 'name' => $business['supplier']['name']], [
             'phone' => $business['supplier']['phone'],
-            'email' => 'supplier+'.Str::slug($business['key']).'@growpos.test',
+            'email' => 'supplier+' . Str::slug($business['key']) . '@growpos.test',
             'address' => 'Alamat pemasok demo',
         ]);
 
@@ -321,9 +321,9 @@ class GrowPosDemoSeeder extends Seeder
         $paidOrders = [];
         foreach (
             [
-                ['invoice' => strtoupper(substr($business['key'], 0, 4)).'-DEMO-001', 'days' => 0, 'method' => 'cash', 'shift' => $openShift, 'customer' => $customers[0], 'product' => $products[0], 'quantity' => 2, 'paid' => true],
-                ['invoice' => strtoupper(substr($business['key'], 0, 4)).'-DEMO-002', 'days' => 2, 'method' => $business['type'] === 'food' ? 'qris' : 'transfer', 'shift' => $closedShift, 'customer' => $customers[1], 'product' => $products[1], 'quantity' => in_array($business['type'], ['retail', 'grocery'], true) ? 1.5 : 1, 'paid' => true],
-                ['invoice' => strtoupper(substr($business['key'], 0, 4)).'-DEMO-003', 'days' => 1, 'method' => 'credit', 'shift' => $openShift, 'customer' => $customers[1], 'product' => $products[2], 'quantity' => 1, 'paid' => false],
+                ['invoice' => strtoupper(substr($business['key'], 0, 4)) . '-DEMO-001', 'days' => 0, 'method' => 'cash', 'shift' => $openShift, 'customer' => $customers[0], 'product' => $products[0], 'quantity' => 2, 'paid' => true],
+                ['invoice' => strtoupper(substr($business['key'], 0, 4)) . '-DEMO-002', 'days' => 2, 'method' => $business['type'] === 'food' ? 'qris' : 'transfer', 'shift' => $closedShift, 'customer' => $customers[1], 'product' => $products[1], 'quantity' => in_array($business['type'], ['retail', 'grocery'], true) ? 1.5 : 1, 'paid' => true],
+                ['invoice' => strtoupper(substr($business['key'], 0, 4)) . '-DEMO-003', 'days' => 1, 'method' => 'credit', 'shift' => $openShift, 'customer' => $customers[1], 'product' => $products[2], 'quantity' => 1, 'paid' => false],
             ] as $index => $sale
         ) {
             $quantity = (float) $sale['quantity'];
@@ -391,7 +391,7 @@ class GrowPosDemoSeeder extends Seeder
             if ($sale['paid']) {
                 $paidOrders[] = $order;
                 Payment::updateOrCreate(
-                    ['order_id' => $order->id, 'reference_number' => 'DEMO-PAY-'.$order->invoice_number],
+                    ['order_id' => $order->id, 'reference_number' => 'DEMO-PAY-' . $order->invoice_number],
                     [
                         'tenant_id' => $tenant->id,
                         'user_id' => $order->user_id,
@@ -420,12 +420,12 @@ class GrowPosDemoSeeder extends Seeder
                     'order_id' => $order->id,
                     'kind' => 'sale',
                     'amount' => $order->grand_total,
-                    'reason' => 'Penjualan tunai demo '.$order->invoice_number,
+                    'reason' => 'Penjualan tunai demo ' . $order->invoice_number,
                 ]);
             }
             if ($order->customer_id && $order->customer->is_member) {
                 LoyaltyPointTransaction::updateOrCreate(
-                    ['operation_key' => 'demo-earned-'.$order->id],
+                    ['operation_key' => 'demo-earned-' . $order->id],
                     [
                         'tenant_id' => $tenant->id,
                         'customer_id' => $order->customer_id,
@@ -433,7 +433,7 @@ class GrowPosDemoSeeder extends Seeder
                         'type' => 'earned',
                         'points_delta' => 10,
                         'amount' => $order->grand_total,
-                        'description' => 'Poin dari transaksi demo '.$order->invoice_number,
+                        'description' => 'Poin dari transaksi demo ' . $order->invoice_number,
                     ]
                 );
             }
@@ -460,7 +460,7 @@ class GrowPosDemoSeeder extends Seeder
         ]);
         $discount->products()->sync([$products[0]->id, $products[1]->id]);
 
-        $purchase = PurchaseOrder::updateOrCreate(['tenant_id' => $tenant->id, 'number' => strtoupper(substr($business['key'], 0, 4)).'-PO-DEMO-001'], [
+        $purchase = PurchaseOrder::updateOrCreate(['tenant_id' => $tenant->id, 'number' => strtoupper(substr($business['key'], 0, 4)) . '-PO-DEMO-001'], [
             'supplier_id' => $supplier->id,
             'created_by' => $owner->id,
             'status' => 'ordered',
@@ -468,13 +468,13 @@ class GrowPosDemoSeeder extends Seeder
             'expected_at' => today()->addDays(2),
             'note' => 'Purchase order demo.',
         ]);
-        $purchasedProduct = collect($products)->first(fn (Product $product) => $product->type === 'product');
+        $purchasedProduct = collect($products)->first(fn(Product $product) => $product->type === 'product');
         PurchaseOrderItem::firstOrCreate(
             ['purchase_order_id' => $purchase->id, 'product_id' => $purchasedProduct->id],
             ['quantity' => 24, 'received_quantity' => 8, 'unit_cost' => $purchasedProduct->cost_price]
         );
 
-        $stocktake = Stocktake::updateOrCreate(['tenant_id' => $tenant->id, 'number' => strtoupper(substr($business['key'], 0, 4)).'-ST-DEMO-001'], [
+        $stocktake = Stocktake::updateOrCreate(['tenant_id' => $tenant->id, 'number' => strtoupper(substr($business['key'], 0, 4)) . '-ST-DEMO-001'], [
             'created_by' => $owner->id,
             'status' => 'open',
             'note' => 'Sesi opname demo. Hitung stok fisik dan simpan untuk mencoba alur rekonsiliasi.',
@@ -488,6 +488,6 @@ class GrowPosDemoSeeder extends Seeder
             }
         }
 
-        $this->command?->line('Seeded: '.$business['label'].' — '.$tenant->slug);
+        $this->command?->line('Seeded: ' . $business['label'] . ' — ' . $tenant->slug);
     }
 }

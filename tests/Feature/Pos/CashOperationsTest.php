@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Pos;
 
+use App\Models\ActivityLog;
 use App\Models\Customer;
 use App\Models\Order;
 use Illuminate\Support\Str;
@@ -40,7 +41,7 @@ class CashOperationsTest extends PosTestCase
         $this->getJson('/shifts/summary')->assertJsonPath('cash_expected', 90000);
         $this->postJson('/cash/expenses', array_replace($data, ['operation_key' => (string) Str::uuid(), 'amount' => 100000]))->assertUnprocessable();
         $this->assertDatabaseCount('cash_entries', 1);
-        $this->assertDatabaseCount('activity_logs', 1);
+        $this->assertSame(1, ActivityLog::withoutGlobalScopes()->where('action', 'like', 'cash.%')->count());
     }
 
     public function test_cancel_unpaid_order_restores_stock_and_debt_once(): void
@@ -56,7 +57,7 @@ class CashOperationsTest extends PosTestCase
         $this->assertEquals(10, $product->fresh()->stock);
         $this->assertEquals(0, $customer->fresh()->total_debt);
         $this->assertEquals('cancelled', $order->fresh()->order_status);
-        $this->assertDatabaseCount('activity_logs', 1);
+        $this->assertSame(1, ActivityLog::withoutGlobalScopes()->where('action', 'order.cancel')->count());
         $this->assertDatabaseHas('stock_movements', [
             'product_id' => $product->id,
             'type' => 'return',

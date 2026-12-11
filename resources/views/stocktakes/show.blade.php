@@ -8,7 +8,7 @@
     <div class="max-w-6xl p-4 mx-auto space-y-4 sm:p-6">
         <x-page-header stacked>
             <div>
-                <h1 class="text-2xl font-bold text-ink-900">{{ $stocktake->number }}</h1>
+                <h1 class="tracking-[-0.03em] text-2xl font-semibold text-ink-900">{{ $stocktake->number }}</h1>
                 <p class="mt-1 text-sm text-ink-700">
                     {{ $stocktake->status === 'open' ? 'Catat jumlah fisik. Stok tidak berubah sampai Anda meninjau dan membukukan selisih.' : 'Hitung stok selesai.' }}
                 </p>

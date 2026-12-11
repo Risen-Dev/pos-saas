@@ -4,95 +4,73 @@
     <div class="min-h-screen px-4 py-8 mx-auto space-y-6 max-w-7xl sm:px-6 lg:px-8 bg-surface-100">
 
         <!-- Header & Quick CTA -->
+        @php
+            $hour = now()->hour;
+            $greeting = $hour < 11 ? 'Selamat pagi' : ($hour < 15 ? 'Selamat siang' : ($hour < 18 ? 'Selamat sore' : 'Selamat malam'));
+            $today = now()->toDateString();
+            $presets = [
+                ['label' => 'Hari ini', 'start' => $today, 'end' => $today],
+                ['label' => '7 hari', 'start' => now()->subDays(6)->toDateString(), 'end' => $today],
+                ['label' => '30 hari', 'start' => now()->subDays(29)->toDateString(), 'end' => $today],
+            ];
+            $activePreset = collect($presets)->search(fn ($preset) => $preset['start'] === $start->toDateString() && $preset['end'] === $end->toDateString());
+        @endphp
         <x-page-header split stacked>
             <div>
-                <div class="flex items-center gap-2 text-xs font-bold tracking-wider uppercase text-ink-400">
-                    <span>{{ auth()->user()->tenant->name }}</span>
-                    <span>/</span>
-                    <span class="text-primary-600">Ringkasan Pemilik</span>
-                </div>
-                <h1 class="mt-1 text-2xl font-bold tracking-tight sm:text-3xl text-ink-900">Ringkasan usaha</h1>
-                <p class="flex items-center gap-2 mt-1 text-xs sm:text-sm text-ink-700">
-                    <span class="font-medium">Bagaimana usahamu hari ini?</span>
-                    <span class="text-ink-400">·</span>
-                    <x-icon class="fa-regular fa-clock text-ink-400" />
-                    <span>{{ $start->translatedFormat('d M Y') }} — {{ $end->translatedFormat('d M Y') }}</span>
-                    <span class="text-ink-400">•</span>
-                    <span class="text-ink-700">Ringkasan transaksi lunas untuk rentang tanggal di atas, diperbarui saat halaman dibuka.</span>
-                </p>
+                <p class="text-[13px] text-pos-muted">{{ $greeting }} · {{ $start->translatedFormat('d M Y') }}{{ $start->isSameDay($end) ? '' : ' — ' . $end->translatedFormat('d M Y') }}</p>
+                <h1 class="mt-1 text-[32px] font-semibold leading-tight tracking-[-0.035em] text-ink-900 md:text-[40px]">Ringkasan usaha <span class="block text-primary-600 md:inline">{{ auth()->user()->tenant->name }}.</span></h1>
+                <p class="mt-2 text-sm text-ink-700">Transaksi lunas untuk rentang tanggal terpilih, diperbarui saat halaman dibuka.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2" x-data="{ custom: {{ $activePreset === false ? 'true' : 'false' }} }">
+                <nav aria-label="Rentang waktu" class="flex gap-1 p-1 rounded-md bg-border-200/70">
+                    @foreach ($presets as $index => $preset)
+                        <a href="{{ route('dashboard', ['start_date' => $preset['start'], 'end_date' => $preset['end']]) }}" data-turbo-frame="app-content"
+                            @if ($activePreset === $index) aria-current="true" @endif
+                            class="inline-flex items-center min-h-10 px-3.5 rounded-[9px] text-[13px] font-semibold transition-colors {{ $activePreset === $index ? 'bg-white text-ink-900 shadow-sm' : 'text-pos-muted hover:text-ink-900' }}">{{ $preset['label'] }}</a>
+                    @endforeach
+                    <button type="button" @click="custom = !custom" :aria-expanded="custom.toString()" aria-controls="dashboard-custom-range"
+                        class="inline-flex items-center min-h-10 px-3.5 rounded-[9px] text-[13px] font-semibold transition-colors {{ $activePreset === false ? 'bg-white text-ink-900 shadow-sm' : 'text-pos-muted hover:text-ink-900' }}">Pilih tanggal</button>
+                </nav>
+                <form id="dashboard-custom-range" method="get" x-show="custom" x-cloak class="[&[x-cloak]]:!hidden flex flex-wrap items-end gap-2">
+                    <label class="text-xs font-semibold text-ink-700">Mulai
+                        <input id="field-start_date" type="date" name="start_date" value="{{ $start->toDateString() }}" required
+                            class="block mt-1 min-h-10 py-2 pl-3 pr-2 text-sm border rounded-md text-ink-900 bg-white border-pos-border focus:ring-2 focus:ring-primary-600 focus:border-primary-600">
+                    </label>
+                    <label class="text-xs font-semibold text-ink-700">Sampai
+                        <input id="field-end_date" type="date" name="end_date" value="{{ $end->toDateString() }}" required
+                            class="block mt-1 min-h-10 py-2 pl-3 pr-2 text-sm border rounded-md text-ink-900 bg-white border-pos-border focus:ring-2 focus:ring-primary-600 focus:border-primary-600">
+                    </label>
+                    <button type="submit" class="min-h-10 px-4 text-sm font-semibold text-white rounded-md bg-brand-forest hover:bg-brand-forest-hover">Tampilkan</button>
+                </form>
             </div>
         </x-page-header>
 
-        <!-- Onboarding Banner -->
+        <!-- Langkah pertama -->
         @if (!$hasMenu || !$hasSale)
-            <a href="{{ route('getting-started') }}"
-                class="relative flex flex-col items-start justify-between p-6 transition-all duration-200 border shadow-sm group sm:flex-row sm:items-center rounded-xl bg-primary-50 border-primary-100 hover:border-primary-500/30">
-                <div class="space-y-1">
-                    <span
-                        class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-primary-100 text-primary-700">
-                        <x-icon class="fa-solid fa-flag text-[9px]" /> Langkah Pertama
-                    </span>
-                    <h2 class="text-base font-bold transition-colors text-ink-900 group-hover:text-primary-600">
-                        {{ !$hasMenu ? 'Siapkan menu, lalu mulai berjualan.' : 'Menu sudah siap. Yuk, buat transaksi pertama.' }}
-                    </h2>
-                    <p class="text-xs text-ink-700">Panduan singkat, contoh menu, dan fitur impor Excel.</p>
-                </div>
-                <span
-                    class="inline-flex items-center gap-2 mt-4 text-xs font-semibold transition-transform sm:mt-0 text-primary-600 group-hover:translate-x-1">
-                    Lanjutkan setup <x-icon class="fa-solid fa-arrow-right" />
-                </span>
-            </a>
+            <x-first-steps :has-menu="$hasMenu" :guide="auth()->user()->role === 'admin'" />
         @endif
 
-        <!-- Date Filter Card -->
-        <div class="p-4 border shadow-sm bg-surface-0 border-border-200 rounded-xl">
-            <form method="get" class="flex flex-wrap items-end gap-3 sm:gap-4">
-                <div class="flex-1 min-w-[140px]">
-                    <label for="field-start_date" class="block mb-1 text-xs font-semibold text-ink-700">Mulai</label>
-                    <div class="relative">
-                        <input id="field-start_date" type="date" name="start_date" value="{{ $start->toDateString() }}" required
-                            class="w-full py-2 pl-3 pr-2 text-xs border rounded-lg outline-none sm:text-sm text-ink-900 bg-surface-0 border-border-200 focus:ring-2 focus:ring-primary-600 focus:border-primary-600">
-                    </div>
-                </div>
-                <div class="flex-1 min-w-[140px]">
-                    <label for="field-end_date" class="block mb-1 text-xs font-semibold text-ink-700">Sampai</label>
-                    <div class="relative">
-                        <input id="field-end_date" type="date" name="end_date" value="{{ $end->toDateString() }}" required
-                            class="w-full py-2 pl-3 pr-2 text-xs border rounded-lg outline-none sm:text-sm text-ink-900 bg-surface-0 border-border-200 focus:ring-2 focus:ring-primary-600 focus:border-primary-600">
-                    </div>
-                </div>
-                <div class="flex items-center gap-2">
-                    <button type="submit"
-                        class="px-4 py-2 text-xs font-semibold text-white transition-colors rounded-lg bg-primary-600 hover:bg-primary-700 sm:text-sm">
-                        Tampilkan
-                    </button>
-                    <a href="{{ route('dashboard') }}"
-                        class="px-4 py-2 text-xs font-semibold transition-colors rounded-lg bg-surface-100 hover:bg-border-200 text-ink-700 sm:text-sm">
-                        Hari ini
-                    </a>
-                </div>
-            </form>
-        </div>
+        <x-payment-review-alert :count="$paymentReviewCount ?? 0" />
 
         <!-- Key Metrics Cards -->
-        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4" data-motion-stagger>
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5" data-motion-stagger>
             <!-- Metric 1: Revenue -->
-            <div data-motion-item class="flex flex-col justify-between p-5 border shadow-sm bg-surface-0 rounded-xl border-border-200">
+            <div data-motion-item class="flex flex-col justify-between p-6 text-white shadow-md sm:col-span-2 bg-brand-forest rounded-2xl">
                 <div>
                     <div class="flex items-center justify-between">
-                        <span class="text-xs font-bold tracking-wider uppercase text-ink-400">Penjualan lunas</span>
-                        <span class="p-2 rounded-lg bg-primary-50 text-primary-600">
+                        <span class="text-[13px] font-medium text-white/70">Penjualan lunas</span>
+                        <span class="p-2 rounded-lg bg-white/10 text-brand-lime">
                             <x-icon class="fa-solid fa-wallet" />
                         </span>
                     </div>
-                    <p class="mt-2 text-2xl font-bold text-ink-900">Rp {{ number_format($revenue, 0, ',', '.') }}</p>
-                    <p class="mt-1 text-xs leading-relaxed text-ink-700">Termasuk pajak, sebelum retur. Saldo pencairan dapat berbeda.</p>
+                    <p class="mt-3 text-[40px] font-semibold leading-none tracking-[-0.03em] tabular-nums text-white">Rp {{ number_format($revenue, 0, ',', '.') }}</p>
+                    <p class="mt-3 text-xs leading-relaxed text-white/70">Termasuk pajak, sebelum retur. Saldo pencairan dapat berbeda.</p>
                 </div>
-                <div class="pt-3 mt-3 text-xs border-t border-border-200">
+                <div class="pt-3 mt-3 text-xs border-t border-white/10">
                     @if ($change === null)
-                        <span class="text-ink-400">Belum ada pembanding</span>
+                        <span class="text-white/60">Belum ada pembanding</span>
                     @else
-                        <span class="font-bold {{ $change >= 0 ? 'text-semantic-success' : 'text-semantic-danger' }}">
+                        <span class="font-bold {{ $change >= 0 ? 'text-brand-lime' : 'text-red-300' }}">
                             @if ($change >= 0)
                                 <x-icon class="fa-solid fa-arrow-up text-[10px]" />
                             @else
@@ -100,7 +78,7 @@
                             @endif
                             {{ abs($change) }}%
                         </span>
-                        <span class="text-ink-700"> vs periode lalu</span>
+                        <span class="text-white/70"> vs periode lalu</span>
                     @endif
                 </div>
             </div>
@@ -109,12 +87,12 @@
             <div data-motion-item class="flex flex-col justify-between p-5 border shadow-sm bg-surface-0 rounded-xl border-border-200">
                 <div>
                     <div class="flex items-center justify-between">
-                        <span class="text-xs font-bold tracking-wider uppercase text-ink-400">Transaksi lunas</span>
+                        <span class="text-[13px] font-medium text-pos-muted">Transaksi lunas</span>
                         <span class="p-2 rounded-lg bg-primary-50 text-primary-600">
                             <x-icon class="fa-solid fa-receipt" />
                         </span>
                     </div>
-                    <p class="mt-2 text-2xl font-bold text-ink-900">{{ number_format($orderCount) }}</p>
+                    <p class="mt-3 text-[26px] font-semibold leading-tight tracking-[-0.02em] tabular-nums text-ink-900">{{ number_format($orderCount) }}</p>
                 </div>
                 <div class="pt-3 mt-3 text-xs border-t border-border-200 text-ink-700">
                     Rata-rata: <span
@@ -127,12 +105,12 @@
             <div data-motion-item class="flex flex-col justify-between p-5 border shadow-sm bg-surface-0 rounded-xl border-border-200">
                 <div>
                     <div class="flex items-center justify-between">
-                        <span class="text-xs font-bold tracking-wider uppercase text-ink-400">Estimasi Laba Kotor</span>
+                        <span class="text-[13px] font-medium text-pos-muted">Estimasi Laba Kotor</span>
                         <span class="p-2 rounded-lg bg-accent-100 text-accent-700">
                             <x-icon class="fa-solid fa-chart-line" />
                         </span>
                     </div>
-                    <p class="mt-2 text-2xl font-bold text-ink-900">
+                    <p class="mt-3 text-[26px] font-semibold leading-tight tracking-[-0.02em] tabular-nums text-ink-900">
                         {{ $grossProfit === null ? '—' : 'Rp ' . number_format($grossProfit, 0, ',', '.') }}
                     </p>
                 </div>
@@ -145,13 +123,13 @@
             <div data-motion-item class="flex flex-col justify-between p-5 border shadow-sm bg-surface-0 rounded-xl border-border-200">
                 <div>
                     <div class="flex items-center justify-between">
-                        <span class="text-xs font-bold tracking-wider uppercase text-ink-400">Selisih Kas Shift</span>
+                        <span class="text-[13px] font-medium text-pos-muted">Selisih Kas Shift</span>
                         <span
                             class="p-2 rounded-lg {{ $cashDifference != 0 ? 'bg-amber-100 text-semantic-warning' : 'bg-surface-100 text-ink-400' }}">
                             <x-icon class="fa-solid fa-scale-unbalanced" />
                         </span>
                     </div>
-                    <p class="mt-2 text-2xl font-bold text-ink-900">{{ $cashDifference < 0 ? '-Rp ' . number_format(abs($cashDifference), 0, ',', '.') : 'Rp ' . number_format($cashDifference, 0, ',', '.') }}
+                    <p class="mt-3 text-[26px] font-semibold leading-tight tracking-[-0.02em] tabular-nums text-ink-900">{{ $cashDifference < 0 ? '-Rp ' . number_format(abs($cashDifference), 0, ',', '.') : 'Rp ' . number_format($cashDifference, 0, ',', '.') }}
                     </p>
                 </div>
                 <div class="pt-3 mt-3 text-xs border-t border-border-200">
@@ -172,7 +150,7 @@
                     <div class="flex items-center justify-between pb-4 mb-4 border-b border-border-200">
                         <div class="flex items-center gap-2">
                             <x-icon class="fa-solid fa-circle-exclamation text-semantic-warning" />
-                            <h2 class="text-base font-bold text-ink-900">Perlu Diperhatikan</h2>
+                            <h2 class="text-[17px] font-semibold text-ink-900">Perlu Diperhatikan</h2>
                         </div>
                         <span
                             class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-surface-100 text-ink-700 border border-border-200">
@@ -232,7 +210,7 @@
 
                         @if ($lowStock->isEmpty() && $lowMaterials->isEmpty() && $shiftIssues->isEmpty() && !($change !== null && $change < 0))
                             <div class="py-8 text-center text-ink-400">
-                                <x-icon class="mb-2 text-2xl fa-solid fa-circle-check text-semantic-success" />
+                                <x-icon class="mb-2 text-2xl fa-solid fa-circle-check text-primary-600" />
                                 <p class="text-xs font-semibold">Semua aman! Tidak ada kendala stok atau kas shift.</p>
                             </div>
                         @endif
@@ -245,8 +223,8 @@
                 <div>
                     <div class="flex items-center justify-between pb-4 mb-4 border-b border-border-200">
                         <div class="flex items-center gap-2">
-                            <x-icon class="fa-solid fa-fire text-accent-500" />
-                            <h2 class="text-base font-bold text-ink-900">Produk Terlaris</h2>
+                            <x-icon class="fa-solid fa-fire text-accent-700" />
+                            <h2 class="text-[17px] font-semibold text-ink-900">Produk Terlaris</h2>
                         </div>
                         <span class="text-xs text-ink-400">Berdasarkan volume</span>
                     </div>
@@ -287,7 +265,7 @@
                 <div class="flex items-center justify-between pb-4 mb-4 border-b border-border-200">
                     <div class="flex items-center gap-2">
                         <x-icon class="fa-solid fa-clock-rotate-left text-ink-400" />
-                        <h2 class="text-base font-bold text-ink-900">Transaksi Terbaru</h2>
+                        <h2 class="text-[17px] font-semibold text-ink-900">Transaksi Terbaru</h2>
                     </div>
                     <a href="{{ route('orders.index') }}"
                         class="flex items-center gap-1 text-xs font-semibold text-primary-600 hover:text-primary-700">
@@ -332,7 +310,7 @@
                     <div class="flex items-center justify-between pb-4 mb-4 border-b border-border-200">
                         <div class="flex items-center gap-2">
                             <x-icon class="fa-solid fa-credit-card text-ink-400" />
-                            <h2 class="text-base font-bold text-ink-900">Pembayaran Masuk</h2>
+                            <h2 class="text-[17px] font-semibold text-ink-900">Pembayaran Masuk</h2>
                         </div>
                         <span class="text-xs text-ink-400">Berdasarkan Kanal</span>
                     </div>

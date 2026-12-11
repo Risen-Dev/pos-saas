@@ -69,7 +69,7 @@ class SubscriptionController extends Controller
             }
 
             return Invoice::where('tenant_id', $tenant->id)->where('plan_id', $plan->id)
-                ->where('duration_days', $duration)
+                ->where('duration_days', $duration)->where('amount', $amount)
                 ->where('status', 'pending')->where('due_date', '>=', now())->latest('id')->first()
                 ?? Invoice::create(['tenant_id' => $tenant->id, 'plan_id' => $plan->id,
                     'invoice_number' => 'INV-SAAS-'.Str::uuid(), 'amount' => $amount,

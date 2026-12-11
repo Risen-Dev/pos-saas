@@ -13,7 +13,7 @@
 
         <!-- Header Halaman -->
         <x-page-header>
-            <h1 class="font-heading font-bold text-2xl md:text-[28px] text-ink-900 leading-tight">
+            <h1 class="tracking-[-0.03em] font-heading font-semibold text-2xl md:text-[28px] text-ink-900 leading-tight">
                 Pengaturan Akun & Bisnis
             </h1>
             <p class="mt-1 text-xs font-body md:text-sm text-ink-700">
@@ -67,7 +67,7 @@
                             </a>
                         @else
                             <a href="{{ route('tenants.add') }}"
-                                class="inline-flex items-center justify-center gap-2 px-4 text-xs font-semibold text-white transition-colors rounded-md shadow-sm h-11 bg-primary-600 hover:bg-primary-700 active:bg-primary-900 font-body shrink-0">
+                                class="inline-flex items-center justify-center gap-2 px-4 text-xs font-semibold text-white transition-colors rounded-md shadow-sm h-11 bg-brand-forest hover:bg-brand-forest-hover active:bg-brand-forest-hover font-body shrink-0">
                                 <x-icon class="text-xs fa-solid fa-plus" />
                                 <span>Tambah bisnis</span>
                             </a>
@@ -81,7 +81,7 @@
                                 class="flex items-center justify-between p-4 rounded-md border transition-colors {{ auth()->user()->tenant_id == $tenantItem->id ? 'border-primary-600 bg-primary-50/30' : 'border-border-200 bg-surface-100/50' }}">
                                 <div class="flex items-center gap-3.5 min-w-0 pr-2">
                                     <div
-                                        class="flex items-center justify-center w-10 h-10 text-sm font-bold text-white rounded-md bg-primary-600 font-heading shrink-0">
+                                        class="flex items-center justify-center w-10 h-10 text-sm font-bold text-white rounded-md bg-brand-forest font-heading shrink-0">
                                         {{ strtoupper(substr($tenantItem->name, 0, 1)) }}
                                     </div>
                                     <div class="min-w-0">
@@ -137,7 +137,7 @@
                     </div>
                 </div>
 
-                <div class="relative p-6 overflow-hidden text-white rounded-lg shadow-sm bg-primary-600">
+                <div class="relative p-6 overflow-hidden text-white rounded-lg shadow-sm bg-brand-forest">
                     <div class="relative z-10 max-w-md">
                         <h4 class="mb-1 text-lg font-semibold font-heading">Beberapa bisnis dalam satu akun</h4>
                         <p class="mb-4 text-xs leading-relaxed font-body text-white/80">

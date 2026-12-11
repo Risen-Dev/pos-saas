@@ -6,7 +6,7 @@
         <!-- Header Halaman & Action Buttons -->
         <x-page-header split>
             <div>
-                <h1 class="font-heading font-bold text-2xl md:text-[28px] text-ink-900 leading-tight">
+                <h1 class="tracking-[-0.03em] font-heading font-semibold text-2xl md:text-[28px] text-ink-900 leading-tight">
                     Bahan Baku & Inventori
                 </h1>
                 <p class="mt-1 text-xs font-body md:text-sm text-ink-700">
@@ -16,7 +16,7 @@
 
             <!-- Button Primary: Height 44px, Emerald Green -->
             <button onclick="openGrowposDialog('addMaterialModal')"
-                class="inline-flex items-center justify-center gap-2 px-5 text-xs font-semibold text-white transition-colors rounded-md shadow-sm h-11 bg-primary-600 hover:bg-primary-700 active:bg-primary-900 font-body md:text-sm shrink-0">
+                class="inline-flex items-center justify-center gap-2 px-5 text-xs font-semibold text-white transition-colors rounded-md shadow-sm h-11 bg-brand-forest hover:bg-brand-forest-hover active:bg-brand-forest-hover font-body md:text-sm shrink-0">
                 <x-icon class="text-xs fa-solid fa-plus" />
                 <span>Tambah Bahan Baku</span>
             </button>
@@ -246,7 +246,7 @@
                         Batal
                     </button>
                     <button type="submit"
-                        class="flex-1 text-xs font-semibold text-white transition-colors rounded-md shadow-sm h-11 bg-primary-600 hover:bg-primary-700 active:bg-primary-900 font-body">
+                        class="flex-1 text-xs font-semibold text-white transition-colors rounded-md shadow-sm h-11 bg-brand-forest hover:bg-brand-forest-hover active:bg-brand-forest-hover font-body">
                         Simpan Bahan
                     </button>
                 </div>
@@ -322,7 +322,7 @@
                         Batal
                     </button>
                     <button type="submit"
-                        class="flex-1 text-xs font-semibold text-white transition-colors rounded-md shadow-sm h-11 bg-primary-600 hover:bg-primary-700 active:bg-primary-900 font-body">
+                        class="flex-1 text-xs font-semibold text-white transition-colors rounded-md shadow-sm h-11 bg-brand-forest hover:bg-brand-forest-hover active:bg-brand-forest-hover font-body">
                         Simpan perubahan
                     </button>
                 </div>

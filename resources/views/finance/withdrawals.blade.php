@@ -8,7 +8,7 @@
         {{-- Header --}}
         <x-page-header stacked>
             <div>
-                <h1 class="font-sans text-xl font-bold text-ink-900">Dompet & Penarikan Dana</h1>
+                <h1 class="tracking-[-0.03em] font-sans text-xl font-semibold text-ink-900">Dompet & Penarikan Dana</h1>
                 <p class="text-sm text-ink-700 mt-0.5">Kelola saldo toko dan ajukan penarikan ke rekening bank Anda.</p>
             </div>
         </x-page-header>
@@ -151,7 +151,7 @@
                             Batal
                         </button>
                         <button type="submit" :disabled="submitting"
-                            class="flex-1 text-sm font-semibold text-white transition rounded-md h-11 bg-primary-600 hover:bg-primary-700 disabled:opacity-60">
+                            class="flex-1 text-sm font-semibold text-white transition rounded-md h-11 bg-brand-forest hover:bg-brand-forest-hover disabled:opacity-60">
                             <span x-show="!submitting">Ajukan Sekarang</span>
                             <span x-show="submitting"><x-icon class="fa-solid fa-spinner fa-spin" /> Memproses...</span>
                         </button>

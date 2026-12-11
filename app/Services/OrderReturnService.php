@@ -5,17 +5,22 @@ namespace App\Services;
 use App\Models\ActivityLog;
 use App\Models\CashEntry;
 use App\Models\Customer;
+use App\Models\CustomerPackage;
 use App\Models\Order;
 use App\Models\Product;
 use App\Models\Shift;
 use App\Models\StockMovement;
 use App\Models\Tenant;
 use App\Models\User;
+use App\Support\PaymentMethod;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
 class OrderReturnService
 {
+    /** Metode bayar yang uangnya dipegang toko sendiri, sehingga bisa direfund tunai dari laci kas. */
+    public const REFUNDABLE_METHODS = ['cash', 'transfer', 'qris_manual', 'split'];
+
     /** Return one line partially or fully; each submission has a stable operation key. */
     public function process(User $actor, int $orderId, array $data): void
     {
@@ -32,8 +37,11 @@ class OrderReturnService
 
                 return;
             }
-            if ($order->payment_method !== 'cash' || $order->payment_status !== 'paid' || $order->order_status !== 'completed') {
-                throw ValidationException::withMessages(['item_id' => 'Retur tunai hanya untuk transaksi tunai yang sudah lunas.']);
+            // QRIS toko dan transfer masuk langsung ke toko, jadi refundnya juga dari laci kas toko.
+            // QRIS otomatis (Midtrans) tidak bisa diretur di sini karena dananya lewat saldo GrowPOS.
+            // Nota beberapa metode (tunai + transfer/QRIS toko) mengikuti aturan yang sama: refund tunai dari laci.
+            if (! in_array($order->payment_method, self::REFUNDABLE_METHODS, true) || $order->payment_status !== 'paid' || $order->order_status !== 'completed') {
+                throw ValidationException::withMessages(['item_id' => 'Retur hanya untuk transaksi tunai, transfer, QRIS toko, atau gabungannya yang sudah lunas.']);
             }
             $items = $order->items()->orderBy('id')->get();
             $item = $items->firstWhere('id', (int) $data['item_id']);
@@ -54,12 +62,26 @@ class OrderReturnService
             $hasDiscountSnapshots = $items->every(fn ($row) => $row->discount_amount !== null);
             $lineValue = fn ($row) => (float) $row->subtotal - ($hasDiscountSnapshots ? (float) $row->discount_amount : 0);
             $lineTotal = (float) $items->sum($lineValue);
-            if ($lineTotal <= 0) {
+            $redemption = (bool) $item->customer_package_id;
+            if ($lineTotal <= 0 && ! $redemption) {
                 throw ValidationException::withMessages(['item_id' => 'Transaksi tanpa nilai perlu diperiksa manual.']);
             }
-            $before = (float) $items->takeWhile(fn ($row) => $row->id !== $item->id)->sum($lineValue);
-            $entitlement = (int) round(($before + $lineValue($item)) / $lineTotal * $order->grand_total) - (int) round($before / $lineTotal * $order->grand_total);
-            $amount = (int) round($entitlement * ($previousQty + $quantity) / $item->quantity) - (int) round($entitlement * $previousQty / $item->quantity);
+            if ($redemption) {
+                // Sesi paket tidak dibayar tunai di nota ini: retur mengembalikan sesinya, bukan uang.
+                $amount = 0;
+                app(PackageSessions::class)->restoreForItem($item, $quantity);
+            } else {
+                $before = (float) $items->takeWhile(fn ($row) => $row->id !== $item->id)->sum($lineValue);
+                $entitlement = (int) round(($before + $lineValue($item)) / $lineTotal * $order->grand_total) - (int) round($before / $lineTotal * $order->grand_total);
+                $amount = (int) round($entitlement * ($previousQty + $quantity) / $item->quantity) - (int) round($entitlement * $previousQty / $item->quantity);
+            }
+            $soldPackage = CustomerPackage::where('tenant_id', $actor->tenant_id)->where('order_item_id', $item->id)->where('status', 'active')->lockForUpdate()->first();
+            if ($soldPackage) {
+                if ($soldPackage->sessions_left < $soldPackage->sessions_total || RetailQuantity::ticks($previousQty + $quantity) !== RetailQuantity::ticks($item->quantity)) {
+                    throw ValidationException::withMessages(['quantity' => 'Paket yang sudah dipakai atau sebagian tidak bisa diretur otomatis. Hubungi admin untuk penyesuaian manual.']);
+                }
+                $soldPackage->update(['status' => 'refunded', 'sessions_left' => 0]);
+            }
             $shift = Shift::where('tenant_id', $actor->tenant_id)->where('user_id', $actor->id)->where('status', 'open')->lockForUpdate()->first();
             if (! $shift || $shift->cash_start + app(CashLedger::class)->net($shift) < $amount) {
                 throw ValidationException::withMessages(['quantity' => 'Buka shift dengan kas cukup untuk mengembalikan uang.']);
@@ -81,7 +103,7 @@ class OrderReturnService
             DB::table('order_returns')->insert(['tenant_id' => $actor->tenant_id, 'order_id' => $order->id, 'order_item_id' => $item->id, 'cash_entry_id' => $entry->id, 'quantity' => $quantity, 'amount' => $amount, 'restock' => $restock, 'created_at' => now(), 'updated_at' => now()]);
             app(CustomerPoints::class)->reverseForReturn($order, $amount, (int) $priorRefund, $entry->id);
             app(CustomerStamps::class)->reverseForReturn($order, $amount, (int) $priorRefund, $entry->id);
-            ActivityLog::create(['tenant_id' => $actor->tenant_id, 'user_id' => $actor->id, 'action' => 'order.return', 'description' => 'Order '.$order->id.' item '.$item->id.'; '.$quantity.' unit; Rp '.$amount.'; '.$data['reason']]);
+            ActivityLog::create(['tenant_id' => $actor->tenant_id, 'user_id' => $actor->id, 'action' => 'order.return', 'description' => 'Order '.$order->id.' item '.$item->id.'; '.$quantity.' unit; Rp '.$amount.'; '.$data['reason'].($order->payment_method === 'cash' ? '' : '; dibayar '.PaymentMethod::summary($order).', refund tunai dari kas')]);
         }, 3);
     }
 }

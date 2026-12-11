@@ -10,7 +10,7 @@ class ProductVariantController extends Controller
 {
     private function validated(Request $request, ?int $id = null): array
     {
-        return $request->validate(['name' => 'required|string|max:100', 'sku' => ['required', 'string', 'max:255', Rule::unique('product_variants')->ignore($id)], 'price' => 'required|numeric|min:0|max:100000000', 'stock' => 'required|integer|min:0|max:1000000']);
+        return $request->validate(['name' => 'required|string|max:100', 'sku' => ['required', 'string', 'max:255', Rule::unique('product_variants')->ignore($id)->where(fn ($query) => $query->whereIn('product_id', Product::where('tenant_id', $request->user()->tenant_id)->select('id')))], 'price' => 'required|numeric|min:0|max:100000000', 'stock' => 'required|integer|min:0|max:1000000']);
     }
 
     public function store(Request $request, Product $product)

@@ -11,7 +11,7 @@
                 <span>Kembali ke Manajemen Diskon</span>
             </a>
             <div class="flex items-center justify-between">
-                <h1 class="font-heading font-bold text-2xl md:text-[28px] text-ink-900 leading-tight">
+                <h1 class="tracking-[-0.03em] font-heading font-semibold text-2xl md:text-[28px] text-ink-900 leading-tight">
                     Edit Event Diskon
                 </h1>
                 <span
@@ -143,7 +143,7 @@
                         Batal
                     </a>
                     <button type="submit"
-                        class="inline-flex items-center justify-center px-6 text-xs font-semibold text-white transition-colors rounded-md shadow-sm h-11 bg-primary-600 hover:bg-primary-700 active:bg-primary-900 font-body md:text-sm">
+                        class="inline-flex items-center justify-center px-6 text-xs font-semibold text-white transition-colors rounded-md shadow-sm h-11 bg-brand-forest hover:bg-brand-forest-hover active:bg-brand-forest-hover font-body md:text-sm">
                         Simpan Perubahan
                     </button>
                 </div>

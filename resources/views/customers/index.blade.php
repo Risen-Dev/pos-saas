@@ -6,7 +6,7 @@
         <!-- Header Halaman & Tombol Tambah Pelanggan -->
         <x-page-header split>
             <div>
-                <h1 class="font-heading font-bold text-2xl md:text-[28px] text-ink-900 leading-tight">
+                <h1 class="tracking-[-0.03em] font-heading font-semibold text-2xl md:text-[28px] text-ink-900 leading-tight">
                     Manajemen Pelanggan
                 </h1>
                 <p class="mt-1 text-xs font-body md:text-sm text-ink-700">
@@ -16,7 +16,7 @@
 
             <!-- Button Primary: Height 44px, Radius-md (10px), Emerald Green -->
             <button onclick="openGrowposDialog('addCustomerModal')"
-                class="inline-flex items-center justify-center gap-2 px-5 text-xs font-semibold text-white transition-colors rounded-md shadow-sm h-11 bg-primary-600 hover:bg-primary-700 active:bg-primary-900 font-body md:text-sm shrink-0">
+                class="inline-flex items-center justify-center gap-2 px-5 text-xs font-semibold text-white transition-colors rounded-md shadow-sm h-11 bg-brand-forest hover:bg-brand-forest-hover active:bg-brand-forest-hover font-body md:text-sm shrink-0">
                 <x-icon class="text-xs fa-solid fa-user-plus" />
                 <span>Registrasi Pelanggan</span>
             </button>
@@ -49,6 +49,9 @@
                     <p class="mt-2 font-mono text-2xl font-semibold md:text-3xl text-semantic-danger">
                         Rp {{ number_format($totalDebt, 0, ',', '.') }}
                     </p>
+                    <a href="{{ route('customers.debts') }}" data-turbo-frame="app-content" class="inline-flex items-center gap-1.5 mt-2 text-sm font-semibold text-primary-700 hover:text-primary-900">
+                        Pengingat bon <x-icon class="fa-solid fa-arrow-right" />
+                    </a>
                 </div>
                 <div
                     class="flex items-center justify-center text-lg rounded-md w-11 h-11 bg-red-50 text-semantic-danger shrink-0">
@@ -93,7 +96,7 @@
                                             <span
                                                 class="font-mono text-[11px] font-normal text-ink-400 mt-0.5 block truncate">
                                                 <x-icon
-                                                    class="fa-brands fa-whatsapp text-semantic-success text-[10px] mr-0.5" />
+                                                    class="fa-brands fa-whatsapp text-primary-600 text-[10px] mr-0.5" />
                                                 {{ $c->phone ?? 'Tidak ada kontak' }}
                                             </span>
                                         </div>
@@ -106,7 +109,7 @@
                                     @if ($c->is_member)
                                         <span
                                             class="inline-flex items-center px-2.5 py-0.5 text-xs font-semibold text-primary-700 bg-primary-100 rounded-full">
-                                            <x-icon class="fa-solid fa-crown text-[10px] mr-1 text-accent-500" />
+                                            <x-icon class="fa-solid fa-crown text-[10px] mr-1 text-accent-700" />
                                             Member
                                         </span>
                                     @else
@@ -234,7 +237,7 @@
                             Batal
                         </button>
                         <button type="submit"
-                            class="flex-1 text-xs font-semibold text-white transition-colors rounded-md shadow-sm h-11 bg-primary-600 hover:bg-primary-700 font-body">
+                            class="flex-1 text-xs font-semibold text-white transition-colors rounded-md shadow-sm h-11 bg-brand-forest hover:bg-brand-forest-hover font-body">
                             Simpan Data
                         </button>
                     </div>

@@ -14,7 +14,7 @@
     <link rel="manifest" href="/site.webmanifest">
 
     <title>GrowPOS - @yield('title', 'SaaS POS UMKM')</title>
-    <!-- Google Fonts Google Jakarta Sans, Inter, IBM Plex Mono -->
+    <!-- Google Fonts: Geist -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <script>
@@ -24,27 +24,28 @@
         };
     </script>
     <link
-        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@600&family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap"
         rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
 @php
+    // Cashiers work in their own header shell on the operational pages; the list of
+    // destinations is shared with the cashier sidebar and the phone bottom bar.
     $cashierWorkspace = auth()->user()->role === 'kasir'
-        && request()->routeIs('kitchen.*', 'services.*');
-    $currentCashierWorkspace = request()->routeIs('kitchen.*')
-        ? 'kitchen'
-        : (request()->routeIs('services.*') ? 'services' : 'pos');
+        && request()->routeIs(...\App\Support\CashierNavigation::workspaceRoutes());
+    $currentCashierWorkspace = \App\Support\CashierNavigation::current();
 @endphp
 
 <body class="antialiased font-body text-ink-900 {{ $cashierWorkspace ? 'bg-pos-canvas' : 'bg-surface-100' }} selection:bg-primary-100 selection:text-primary-700">
+    <x-splash />
 
     <!-- Offline Mode Banner -->
     <div x-data="{ isOffline: !navigator.onLine }" x-init="window.addEventListener('online', () => isOffline = false);
     window.addEventListener('offline', () => isOffline = true);" x-show="isOffline" x-cloak
         class="[&[x-cloak]]:!hidden fixed top-0 inset-x-0 z-[110] bg-accent-500 text-white text-xs font-semibold py-2 px-4 text-center flex items-center justify-center gap-2 shadow-sm">
         <x-icon class="fa-solid fa-wifi-slash" />
-        <span>Koneksi terputus. Buka layar kasir untuk melihat draft dan antrean transaksi di perangkat ini.</span>
+        <span>Koneksi terputus. Layar kasir yang pernah dibuka di perangkat ini tetap bisa dipakai untuk transaksi tunai; antrean dikirim otomatis saat online.</span>
     </div>
 
     <div id="app-shell" class="flex h-screen overflow-hidden" x-data="{ sidebarOpen: false, sidebarCollapsed: localStorage.getItem('growpos:sidebar-collapsed') === '1' }" x-init="$watch('sidebarCollapsed', value => localStorage.setItem('growpos:sidebar-collapsed', value ? '1' : '0'))" @keydown.escape.window="sidebarOpen = false">
@@ -84,7 +85,7 @@
 
             <!-- Main Content Area -->
             <main id="main-content"
-                class="flex-1 overflow-y-auto scroll-smooth focus:outline-none {{ $cashierWorkspace ? 'bg-pos-canvas [&::-webkit-scrollbar-track]:bg-pos-canvas' : 'bg-surface-100 [&::-webkit-scrollbar-track]:bg-surface-100' }} [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-ink-400">
+                class="flex-1 overflow-y-auto max-lg:pb-[calc(4rem+env(safe-area-inset-bottom))] scroll-smooth focus:outline-none {{ $cashierWorkspace ? 'bg-pos-canvas [&::-webkit-scrollbar-track]:bg-pos-canvas' : 'bg-surface-100 [&::-webkit-scrollbar-track]:bg-surface-100' }} [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-ink-400">
                 <a href="#page-content" class="skip-link">Lewati ke konten utama</a>
                 <turbo-frame id="app-content" @unless ($cashierWorkspace) data-turbo-action="advance" @endunless class="block min-h-full {{ $cashierWorkspace ? 'bg-pos-canvas' : '' }}">
                     <div id="page-content" tabindex="-1" data-page-context data-route-name="{{ request()->route()?->getName() }}"
@@ -109,6 +110,7 @@
                     </div>
                 </turbo-frame>
             </main>
+            @include('layouts.bottom-nav')
         </div>
     </div>
 </body>

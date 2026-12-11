@@ -5,7 +5,7 @@
 
         <x-page-header stacked>
             <div>
-                <h1 class="font-heading font-bold text-2xl md:text-[28px] text-ink-900 leading-tight">
+                <h1 class="tracking-[-0.03em] font-heading font-semibold text-2xl md:text-[28px] text-ink-900 leading-tight">
                     Laporan
                 </h1>
                 <p class="mt-1 text-xs font-body md:text-sm text-ink-700">
@@ -28,28 +28,28 @@
                 </label>
                 <div class="flex flex-wrap gap-2 lg:justify-end">
                     <button type="submit"
-                        class="min-h-11 px-4 inline-flex items-center gap-1.5 bg-primary-700 hover:bg-primary-800 active:bg-primary-900 text-white font-body font-semibold text-sm rounded-md transition-colors">
+                        class="min-h-11 px-4 inline-flex items-center gap-1.5 bg-primary-700 hover:bg-primary-800 active:bg-brand-forest-hover text-white font-body font-semibold text-sm rounded-md transition-colors">
                         <x-icon class="text-sm fa-solid fa-filter" />
                         <span>Terapkan</span>
                     </button>
                     <a href="{{ route('reports.exports-list') }}"
                         class="min-h-11 px-3 inline-flex items-center gap-1.5 bg-surface-100 hover:bg-border-200 text-ink-900 font-body font-semibold text-sm rounded-md transition-colors">
                         <x-icon class="text-sm fa-solid fa-folder-open" />
-                        <span>Unduhan laporan</span>
+                        <span>File unduhan</span>
                     </a>
 
                     {{-- DILINDUNGI GATE EXPORT EXCEL (Khusus Paket Growth & Scale) --}}
                     @can('feature-crm')
                         <a href="{{ route('reports.export-excel', ['start_date' => $startDate, 'end_date' => $endDate]) }}" data-turbo="false"
-                            class="min-h-11 px-4 inline-flex items-center gap-1.5 bg-emerald-700 hover:bg-emerald-800 text-white font-body font-semibold text-sm rounded-md transition-colors">
+                            class="min-h-11 px-4 inline-flex items-center gap-1.5 bg-brand-forest hover:bg-primary-900 text-white font-body font-semibold text-sm rounded-md transition-colors">
                             <x-icon class="text-sm fa-solid fa-file-excel" />
-                            <span>Export Excel</span>
+                            <span>Ekspor Excel</span>
                         </a>
                     @else
-                        <a href="{{ route('billing.index') }}" title="Fitur Export Excel membutuhkan Paket Growth / Scale"
+                        <a href="{{ route('billing.index') }}" title="Fitur Ekspor Excel membutuhkan Paket Growth / Scale"
                             class="min-h-11 px-3 inline-flex items-center gap-1.5 bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 font-body font-bold text-sm rounded-md transition-colors">
                             <x-icon class="fa-solid fa-lock text-xs text-amber-700" />
-                            <span>Export Excel</span>
+                            <span>Ekspor Excel</span>
                             <span class="px-1.5 py-0.5 text-xs font-extrabold uppercase bg-amber-200 text-amber-900 rounded">Growth</span>
                         </a>
                     @endcan
@@ -86,7 +86,7 @@
                     <p class="font-mono text-xl font-semibold md:text-2xl text-primary-600">
                         Rp {{ number_format($storeNetSales, 0, ',', '.') }}
                     </p>
-                    <p class="font-body text-xs text-ink-700 mt-1">Termasuk pajak, setelah estimasi komisi, sebelum retur.</p>
+                    <p class="font-body text-xs text-ink-700 mt-1">Termasuk pajak, setelah estimasi biaya gateway QRIS, sebelum retur.</p>
                 </div>
             </div>
 
@@ -112,7 +112,7 @@
                 <div class="flex items-center justify-between mb-2">
                     <span class="text-xs font-semibold tracking-wider uppercase font-body text-ink-700">Estimasi laba sebelum retur dan biaya</span>
                     <div
-                        class="flex items-center justify-center w-8 h-8 rounded-md bg-emerald-100 text-emerald-700 shrink-0">
+                        class="flex items-center justify-center w-8 h-8 rounded-md bg-primary-100 text-primary-600 shrink-0">
                         <x-icon class="text-xs fa-solid fa-chart-line" />
                     </div>
                 </div>
@@ -144,11 +144,11 @@
                 </div>
             </div>
 
-            <!-- Card 5: Komisi Platform -->
+            <!-- Card 5: Biaya gateway QRIS -->
             <div class="content-card flex flex-col justify-between p-4">
                 <div class="flex items-center justify-between mb-2">
-                    <span class="text-xs font-semibold tracking-wider uppercase font-body text-ink-700">Komisi
-                        Platform</span>
+                    <span class="text-xs font-semibold tracking-wider uppercase font-body text-ink-700">Biaya
+                        Gateway QRIS</span>
                     <div
                         class="flex items-center justify-center w-8 h-8 rounded-md bg-accent-100 text-accent-700 shrink-0">
                         <x-icon class="text-xs fa-solid fa-percent" />
@@ -158,7 +158,7 @@
                     <p class="font-mono text-xl font-semibold md:text-2xl text-accent-700">
                         Rp {{ number_format($totalPlatformFee, 0, ',', '.') }}
                     </p>
-                    <p class="font-body text-xs text-ink-700 mt-1">Estimasi tarif QRIS, dibulatkan per nota.</p>
+                    <p class="font-body text-xs text-ink-700 mt-1">Tanpa komisi GrowPOS. Estimasi biaya Midtrans, dibulatkan per nota.</p>
                 </div>
             </div>
 
@@ -197,7 +197,7 @@
                             <div class="py-3 border-b border-border-200">
                                 <div class="flex items-center justify-between mb-1">
                                     <div class="flex items-center gap-2">
-                                        <span class="w-2 h-2 rounded-full bg-primary-600"></span>
+                                        <span class="w-2 h-2 rounded-full bg-brand-forest"></span>
                                         <span class="text-xs font-semibold uppercase font-body text-ink-900">Tunai /
                                             Cash</span>
                                     </div>
@@ -209,6 +209,19 @@
                                     <span>Fee Admin:</span>
                                     <span>Rp 0</span>
                                 </div>
+                            </div>
+                        @elseif (in_array($pm->payment_method, ['qris_manual', 'transfer'], true))
+                            <div class="py-3 border-b border-border-200" data-testid="manual-method-{{ $pm->payment_method }}">
+                                <div class="flex items-center justify-between mb-1">
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-2 h-2 rounded-full bg-primary-600"></span>
+                                        <span class="text-xs font-semibold uppercase font-body text-ink-900">{{ \App\Support\PaymentMethod::label($pm->payment_method) }}</span>
+                                    </div>
+                                    <span class="font-mono text-xs font-semibold text-ink-900">
+                                        Rp {{ number_format($pm->total_amount, 0, ',', '.') }}
+                                    </span>
+                                </div>
+                                <p class="pl-4 text-[11px] text-ink-700">Masuk langsung ke rekening toko · tanpa komisi GrowPOS</p>
                             </div>
                         @else
                             @php
@@ -227,12 +240,12 @@
                                 </div>
                                 <div class="space-y-0.5 font-mono text-[11px] pl-4 pt-1 border-t border-accent-500/10">
                                     <div class="flex justify-between text-ink-700">
-                                        <span>Estimasi komisi:</span>
+                                        <span>Estimasi biaya gateway:</span>
                                         <span class="text-semantic-danger">-Rp
                                             {{ number_format($feeThisMethod, 0, ',', '.') }}</span>
                                     </div>
                                     <div class="flex justify-between font-semibold text-ink-900">
-                                        <span>Estimasi setelah komisi:</span>
+                                        <span>Estimasi setelah biaya:</span>
                                         <span class="text-primary-600">Rp
                                             {{ number_format($netThisMethod, 0, ',', '.') }}</span>
                                     </div>
@@ -339,7 +352,7 @@
                                     @if ($s->status === 'open')
                                         <span
                                             class="inline-flex items-center gap-1 px-2.5 py-0.5 text-[11px] font-semibold text-primary-700 bg-primary-100 rounded-full">
-                                            <span class="w-1.5 h-1.5 rounded-full bg-primary-600 animate-pulse"></span>
+                                            <span class="w-1.5 h-1.5 rounded-full bg-brand-forest animate-pulse"></span>
                                             Berjalan
                                         </span>
                                     @else
@@ -454,7 +467,7 @@
                                     return 'Rp ' + new Intl.NumberFormat('id-ID').format(value);
                                 },
                                 font: {
-                                    family: 'IBM Plex Mono',
+                                    family: 'Geist',
                                     size: 10
                                 }
                             }
@@ -465,7 +478,7 @@
                             },
                             ticks: {
                                 font: {
-                                    family: 'Plus Jakarta Sans',
+                                    family: 'Geist',
                                     size: 11
                                 }
                             }
@@ -502,7 +515,7 @@
                             position: 'bottom',
                             labels: {
                                 font: {
-                                    family: 'Plus Jakarta Sans',
+                                    family: 'Geist',
                                     size: 11,
                                     weight: '600'
                                 },

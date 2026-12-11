@@ -28,6 +28,7 @@ class User extends Authenticatable implements MustVerifyEmail
         'password',
         'status',
         'role',
+        'commission_percent',
         'google_id',
         'email_verified_at',
     ];
@@ -51,6 +52,14 @@ class User extends Authenticatable implements MustVerifyEmail
     public function tenants(): HasMany
     {
         return $this->hasMany(Tenant::class, 'user_id');
+    }
+
+    /** True only for the account that owns the active business, not for staff admins. */
+    public function isTenantOwner(): bool
+    {
+        return $this->tenant_id !== null
+            && $this->role === 'admin'
+            && $this->tenant?->user_id === $this->id;
     }
 
     public function orders(): HasMany

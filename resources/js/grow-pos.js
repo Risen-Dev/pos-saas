@@ -1,4 +1,11 @@
-import { money, unitFor, totals, readState, queueOnce } from "./pos-state.js";
+import {
+    money,
+    unitFor,
+    totals,
+    readState,
+    queueOnce,
+    whatsappLink,
+} from "./pos-state.js";
 import { rupiahDigits, rupiahInput } from "./currency-input.js";
 
 export default () => ({
@@ -36,6 +43,7 @@ export default () => ({
     itemNote: "",
     cash: "",
     method: "cash",
+    splitParts: [],
     manualConfirmed: false,
     paymentReference: "",
     busy: false,
@@ -44,6 +52,15 @@ export default () => ({
     online: navigator.onLine,
     error: "",
     receipt: null,
+    receiptPhone: "",
+    debtDueDate: "",
+    staffId: "",
+    splitMode: false,
+    splitKeys: [],
+    customerPackages: [],
+    bookingId: null,
+    bookingLabel: "",
+    exchange: null,
     payment: null,
     shift: null,
     shiftCash: "",
@@ -100,6 +117,11 @@ export default () => ({
             this.table = state.table || "";
             this.customer = state.customer || "";
             this.orderNote = state.orderNote || "";
+            this.staffId = state.staffId || "";
+            this.bookingId = state.bookingId || null;
+            this.bookingLabel = state.bookingLabel || "";
+            this.exchange = state.exchange || null;
+            this.applyBookingPrefill();
             this.persist();
         } catch {
             this.storageReady = false;
@@ -107,7 +129,10 @@ export default () => ({
                 "Penyimpanan perangkat tidak tersedia. Aktifkan penyimpanan browser sebelum menerima transaksi.";
         }
         if (this.customer && this.config.canCredit) this.lookupCustomers();
+        if (this.customer) this.loadPackages(this.customer, false);
         this.$watch("customer", (value) => {
+            this.loadPackages(value, true);
+            this.repriceCart();
             this.pointsToRedeem = 0;
             this.useStampReward = false;
             if (
@@ -122,6 +147,9 @@ export default () => ({
             if (value === "credit") this.useStampReward = false;
         });
         this.$watch("cart", () => this.persist());
+        this.$watch("customerOptions", () => {
+            if (this.config?.wholesale) this.repriceCart();
+        });
         for (const field of ["search", "category", "itemType"]) {
             this.$watch(field, () => {
                 this.visibleLimit = 60;
@@ -257,7 +285,9 @@ export default () => ({
         const q = this.search.toLowerCase().trim();
         return this.products.filter(
             (p) =>
-                (this.itemType === "all" || p.type === this.itemType) &&
+                (this.itemType === "all" ||
+                    p.type === this.itemType ||
+                    (this.itemType === "service" && p.type === "package")) &&
                 (this.category === "all" ||
                     (this.category === "favorites" &&
                         this.favorites.includes(p.id)) ||
@@ -284,7 +314,11 @@ export default () => ({
         this.search = "";
     },
     get amounts() {
-        const amounts = totals(this.cart, this.config?.taxRate || 0);
+        const amounts = totals(
+            this.payLines,
+            this.config?.taxRate || 0,
+            this.config?.serviceRate || 0,
+        );
         const points = Number(this.pointsToRedeem) || 0;
         const step = Number(this.config?.pointRedemptionPoints) || 1;
         const value = Number(this.config?.pointRedemptionValue) || 0;
@@ -327,7 +361,11 @@ export default () => ({
     get canUseStampReward() {
         const goal = Number(this.config?.stampRewardGoal) || 0;
         const reward = Number(this.config?.stampRewardValue) || 0;
-        const payable = totals(this.cart, this.config?.taxRate || 0).total;
+        const payable = totals(
+            this.cart,
+            this.config?.taxRate || 0,
+            this.config?.serviceRate || 0,
+        ).total;
 
         return Boolean(
             this.online &&
@@ -345,7 +383,11 @@ export default () => ({
         const value = Number(this.config?.pointRedemptionValue) || 0;
         const available =
             Math.floor(Number(this.selectedCustomer.points || 0) / step) * step;
-        const payable = totals(this.cart, this.config?.taxRate || 0).total;
+        const payable = totals(
+            this.cart,
+            this.config?.taxRate || 0,
+            this.config?.serviceRate || 0,
+        ).total;
         const affordable =
             value > 0 ? Math.floor(Math.max(0, payable - 1) / value) * step : 0;
 
@@ -398,6 +440,7 @@ export default () => ({
                   this.addonIds,
                   this.saleUnit,
                   Number(this.itemQuantity),
+                  this.priceGroup,
               )
             : { price: 0, discount: 0 };
     },
@@ -415,6 +458,10 @@ export default () => ({
                     table: this.table,
                     customer: this.customer,
                     orderNote: this.orderNote,
+                    staffId: this.staffId,
+                    bookingId: this.bookingId,
+                    bookingLabel: this.bookingLabel,
+                    exchange: this.exchange,
                 }),
             );
             window.dispatchEvent(
@@ -534,8 +581,13 @@ export default () => ({
                 item.addon_ids || [],
                 item.unit_id,
                 item.quantity,
+                this.priceGroup,
             ),
         );
+        if (item.package_id) {
+            item.price = 0;
+            item.discount = 0;
+        }
     },
     quantity(key, delta) {
         const item = this.cart.find((i) => i.key === key);
@@ -635,11 +687,237 @@ export default () => ({
         this.modal = "";
         this.persist();
     },
+    async loadPackages(customerId, reset) {
+        if (reset) {
+            for (const line of this.cart.filter((l) => l.package_id)) {
+                line.package_id = null;
+                this.reprice(line);
+            }
+        }
+        this.customerPackages = [];
+        if (!customerId || !this.config.packagesUrl || !navigator.onLine)
+            return;
+        try {
+            const response = await fetch(
+                this.config.packagesUrl.replace("__ID__", customerId),
+                { headers: { Accept: "application/json" } },
+            );
+            if (!response.ok) return;
+            const data = await response.json();
+            if (String(this.customer) === String(customerId))
+                this.customerPackages = data.packages || [];
+        } catch {
+            this.customerPackages = [];
+        }
+    },
+    packageFor(line) {
+        const used = (id) =>
+            this.cart
+                .filter((l) => l.package_id === id && l.key !== line.key)
+                .reduce((n, l) => n + Number(l.quantity), 0);
+        return (
+            this.customerPackages.find(
+                (p) =>
+                    p.service_product_id === line.id &&
+                    !line.variant_id &&
+                    !line.unit_id &&
+                    !(line.addon_ids || []).length &&
+                    Number.isInteger(Number(line.quantity)) &&
+                    p.sessions_left - used(p.id) >= Number(line.quantity),
+            ) || null
+        );
+    },
+    togglePackage(line) {
+        if (line.package_id) {
+            line.package_id = null;
+            this.reprice(line);
+        } else {
+            const pkg = this.packageFor(line);
+            if (!pkg) return;
+            line.package_id = pkg.id;
+            line.price = 0;
+            line.discount = 0;
+        }
+        this.persist();
+    },
+    get payLines() {
+        return this.splitMode
+            ? this.cart.filter((line) => this.splitKeys.includes(line.key))
+            : this.cart;
+    },
+    toggleSplit() {
+        this.splitMode = !this.splitMode;
+        this.splitKeys = [];
+    },
+    toggleSplitLine(key) {
+        this.splitKeys = this.splitKeys.includes(key)
+            ? this.splitKeys.filter((k) => k !== key)
+            : [...this.splitKeys, key];
+    },
+    finishCheckout() {
+        if (this.splitMode && this.payLines.length < this.cart.length) {
+            const paid = this.splitKeys;
+            this.cart = this.cart.filter((line) => !paid.includes(line.key));
+            this.splitKeys = [];
+            this.splitMode = false;
+            this.cash = "";
+            this.persist();
+            return;
+        }
+        this.splitMode = false;
+        this.splitKeys = [];
+        this.clearCart();
+    },
+    get hasServiceInCart() {
+        return this.cart.some(
+            (line) =>
+                this.products.find((p) => p.id === line.id)?.type === "service",
+        );
+    },
+    applyBookingPrefill() {
+        if (this.config.exchange) {
+            this.exchange = this.config.exchange;
+            if (window.history?.replaceState) {
+                const url = new URL(window.location.href);
+                url.searchParams.delete("exchange");
+                window.history.replaceState(window.history.state, "", url);
+            }
+        }
+        if (this.config.tablePrefill) {
+            this.orderType = "dine_in";
+            this.table = this.config.tablePrefill;
+            if (window.history?.replaceState) {
+                const url = new URL(window.location.href);
+                url.searchParams.delete("table");
+                window.history.replaceState(window.history.state, "", url);
+            }
+        }
+        const prefill = this.config.prefill;
+        if (
+            window.history?.replaceState &&
+            window.location.search.includes("booking=")
+        ) {
+            const url = new URL(window.location.href);
+            url.searchParams.delete("booking");
+            window.history.replaceState(window.history.state, "", url);
+        }
+        if (!prefill || this.bookingId === prefill.booking_id) return;
+        const product = this.products.find((p) => p.id === prefill.product_id);
+        if (!product) return;
+        if (prefill.customer) {
+            if (
+                !this.customerOptions.some(
+                    (person) => Number(person.id) === prefill.customer.id,
+                )
+            )
+                this.customerOptions = [
+                    prefill.customer,
+                    ...this.customerOptions,
+                ];
+            this.customer = String(prefill.customer.id);
+        }
+        this.staffId = prefill.staff_id ? String(prefill.staff_id) : "";
+        this.bookingId = prefill.booking_id;
+        this.bookingLabel = prefill.label;
+        this.choose(product);
+        this.addItem();
+    },
+    get priceGroup() {
+        return this.config?.wholesale
+            ? this.selectedCustomer?.price_group || null
+            : null;
+    },
+    get creditRoom() {
+        const limit = this.selectedCustomer?.credit_limit;
+        if (limit === null || limit === undefined) return null;
+        return Number(limit) - Number(this.selectedCustomer?.total_debt || 0);
+    },
+    repriceCart() {
+        for (const line of this.cart) this.reprice(line);
+    },
+    get exchangeCredit() {
+        return this.exchange && this.method === "cash"
+            ? Number(this.exchange.credit) || 0
+            : 0;
+    },
+    get cashDue() {
+        return Math.max(0, this.amounts.total - this.exchangeCredit);
+    },
+    // Satu nota dibayar beberapa metode: tunai + transfer/QRIS toko. Kembalian hanya dari tunai.
+    get splitPaid() {
+        return this.splitParts.reduce((n, p) => n + (Number(p.amount) || 0), 0);
+    },
+    get splitNonCash() {
+        return this.splitParts
+            .filter((p) => p.method !== "cash")
+            .reduce((n, p) => n + (Number(p.amount) || 0), 0);
+    },
+    get splitRemaining() {
+        return this.amounts.total - this.splitPaid;
+    },
+    get splitHasNonCash() {
+        return this.splitParts.some(
+            (p) => p.method !== "cash" && Number(p.amount) > 0,
+        );
+    },
+    get qrisDue() {
+        if (this.method !== "split") return this.amounts.total;
+        const part = this.splitParts.find((p) => p.method === "qris_manual");
+        return Number(part?.amount) || 0;
+    },
+    get splitError() {
+        const used = this.splitParts.filter((p) => Number(p.amount) > 0);
+        if (used.length < 2) return "Isi minimal dua metode pembayaran.";
+        if (new Set(used.map((p) => p.method)).size !== used.length)
+            return "Setiap metode cukup dipakai sekali.";
+        if (this.splitNonCash > this.amounts.total)
+            return "Bagian transfer/QRIS melebihi total. Kembalian hanya dari tunai.";
+        if (this.splitRemaining > 0)
+            return "Masih kurang " + this.money(this.splitRemaining) + ".";
+        const cash = used.find((p) => p.method === "cash");
+        if (cash && Number(cash.amount) + this.splitRemaining <= 0)
+            return "Bagian non-tunai sudah menutup tagihan. Hapus bagian tunai.";
+        return "";
+    },
+    startSplit() {
+        this.splitParts = [
+            { method: "cash", amount: "" },
+            { method: "qris_manual", amount: "" },
+        ];
+    },
+    addSplitPart() {
+        const free = ["cash", "transfer", "qris_manual"].find(
+            (m) => !this.splitParts.some((p) => p.method === m),
+        );
+        if (free) this.splitParts.push({ method: free, amount: "" });
+    },
+    removeSplitPart(index) {
+        if (this.splitParts.length > 2) this.splitParts.splice(index, 1);
+    },
+    fillSplitRemaining(index) {
+        const part = this.splitParts[index];
+        const others = this.splitPaid - (Number(part.amount) || 0);
+        part.amount = Math.max(0, this.amounts.total - others) || "";
+    },
+    clearExchange() {
+        this.exchange = null;
+        this.persist();
+    },
+    clearBooking() {
+        this.bookingId = null;
+        this.bookingLabel = "";
+        this.persist();
+    },
     clearCart() {
         this.cart = [];
+        this.staffId = "";
+        this.bookingId = null;
+        this.bookingLabel = "";
+        this.exchange = null;
         this.table = "";
         this.customer = "";
         this.orderNote = "";
+        this.debtDueDate = "";
         this.cash = "";
         this.persist();
     },
@@ -653,8 +931,14 @@ export default () => ({
             this.error = "Pilih produk atau layanan terlebih dahulu.";
             return;
         }
+        if (this.splitMode && !this.splitKeys.length) {
+            this.error =
+                "Pilih item yang dibayar sekarang, atau matikan pisah tagihan.";
+            return;
+        }
         this.cash = "";
         this.method = "cash";
+        this.startSplit();
         this.modal = "pay";
     },
     async lookupCustomers() {
@@ -756,7 +1040,7 @@ export default () => ({
         if (this.busy) return;
         this.error = "";
         const total = this.amounts.total;
-        if (!this.shift || !this.cart.length) {
+        if (!this.shift || !this.payLines.length) {
             this.error =
                 "Mulai jualan dan pilih item sebelum mencatat transaksi.";
             return;
@@ -768,7 +1052,18 @@ export default () => ({
             this.error = "Pilih pelanggan untuk mencatat bon.";
             return;
         }
-        if (this.method === "cash" && Number(this.cash) < total) {
+        if (
+            this.method === "credit" &&
+            this.creditRoom !== null &&
+            total > this.creditRoom
+        ) {
+            this.error = `Melebihi batas bon pelanggan. Sisa ruang bon ${this.money(Math.max(0, this.creditRoom))}.`;
+            return;
+        }
+        if (
+            this.method === "cash" &&
+            Number(this.cash) + this.exchangeCredit < total
+        ) {
             this.error = "Uang tunai kurang.";
             return;
         }
@@ -776,7 +1071,24 @@ export default () => ({
             this.error = "QRIS membutuhkan koneksi internet.";
             return;
         }
+        const split = this.method === "split";
+        if (split && !navigator.onLine) {
+            this.error = "Bayar dengan beberapa metode memerlukan koneksi.";
+            return;
+        }
+        if (split && this.splitError) {
+            this.error = this.splitError;
+            return;
+        }
+        if (split && this.splitHasNonCash && !this.manualConfirmed) {
+            this.error =
+                "Periksa dana transfer/QRIS sudah masuk ke toko, lalu centang konfirmasi.";
+            return;
+        }
         const manual = ["transfer", "qris_manual"].includes(this.method);
+        // QRIS toko: tombol "Sudah dibayar" adalah konfirmasi kasir bahwa dana sudah masuk ke toko.
+        if (this.method === "qris_manual" && navigator.onLine)
+            this.manualConfirmed = true;
         if (manual && (!navigator.onLine || !this.manualConfirmed)) {
             this.error =
                 "Periksa dana masuk pada rekening/aplikasi toko dan centang konfirmasi. Pembayaran manual memerlukan koneksi.";
@@ -802,12 +1114,25 @@ export default () => ({
             paid_amount: manual
                 ? total
                 : this.method === "cash"
-                  ? Number(this.cash)
-                  : 0,
-            ...(manual
+                  ? Number(this.cash) + this.exchangeCredit
+                  : split
+                    ? this.splitPaid
+                    : 0,
+            exchange_from_order_id: this.exchange?.order_id || null,
+            ...(manual || (split && this.splitHasNonCash)
                 ? {
                       manual_confirmed: true,
                       payment_reference: this.paymentReference || null,
+                  }
+                : {}),
+            ...(split
+                ? {
+                      splits: this.splitParts
+                          .filter((p) => Number(p.amount) > 0)
+                          .map((p) => ({
+                              method: p.method,
+                              amount: Number(p.amount),
+                          })),
                   }
                 : {}),
             grand_total: total,
@@ -815,12 +1140,22 @@ export default () => ({
             table_number: this.table || null,
             customer_id: this.customer ? Number(this.customer) : null,
             note: this.orderNote || null,
-            items: this.cart.map((i) => ({
+            debt_due_date:
+                this.method === "credit" && this.debtDueDate
+                    ? this.debtDueDate
+                    : null,
+            assigned_user_id:
+                this.hasServiceInCart && this.staffId
+                    ? Number(this.staffId)
+                    : null,
+            booking_id: this.bookingId || null,
+            items: this.payLines.map((i) => ({
                 id: i.id,
                 variant_id: i.variant_id,
                 unit_id: i.unit_id || null,
                 addon_ids: i.addon_ids,
                 note: i.note || null,
+                package_id: i.package_id || null,
                 quantity: i.quantity,
             })),
         };
@@ -828,7 +1163,7 @@ export default () => ({
         if (!this.persist()) return;
         this.busy = true;
         if (!navigator.onLine) {
-            this.clearCart();
+            this.finishCheckout();
             this.modal = "queue";
             this.setNotice(
                 "Transaksi tunai tersimpan di perangkat, belum masuk laporan server.",
@@ -846,7 +1181,7 @@ export default () => ({
             this.queue = this.queue.filter(
                 (i) => i.payload.checkout_key !== payload.checkout_key,
             );
-            this.clearCart();
+            this.finishCheckout();
             this.persist();
             this.showResult(result);
         } catch (e) {
@@ -854,7 +1189,7 @@ export default () => ({
                 (i) => i.payload.checkout_key === payload.checkout_key,
             );
             if (pending) pending.error = e.message;
-            this.clearCart();
+            this.finishCheckout();
             this.persist();
             this.modal = "queue";
             this.error =
@@ -947,8 +1282,12 @@ export default () => ({
             this.modal = "qris";
         } else {
             this.receipt = result;
+            this.receiptPhone = result.customer_phone || "";
             this.modal = "receipt";
         }
+    },
+    get receiptWhatsAppUrl() {
+        return whatsappLink(this.receiptPhone, this.receipt?.receipt_text);
     },
     async copyCardLink() {
         if (!this.receipt?.loyalty_card_url) return;
@@ -1005,6 +1344,7 @@ export default () => ({
             if (paid) {
                 this.receipt =
                     result.payment_status === "paid" ? result : this.payment;
+                this.receiptPhone = this.receipt?.customer_phone || "";
                 this.modal = "receipt";
                 this.setNotice("Pembayaran QRIS terkonfirmasi.");
             } else if (result.status === "cancelled") {

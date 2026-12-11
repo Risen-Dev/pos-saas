@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\ActivityLog;
 use App\Models\Tenant;
 use App\Models\User;
+use App\Services\FreePlanActivator;
 use App\Support\BusinessProfile;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -107,6 +109,10 @@ class TenantController extends Controller
                 'tenant_id' => $tenant->id,
             ]);
 
+            // Bisnis pertama langsung memakai paket gratis, tanpa langkah pilih paket.
+            if ($owned === 0) {
+                app(FreePlanActivator::class)->activate($tenant);
+            }
         }, 3);
 
         return redirect()->route('getting-started')->with('success', 'Bisnis berhasil ditambahkan. Siapkan katalog dan mulai berjualan.');
@@ -169,14 +175,30 @@ class TenantController extends Controller
             abort(403);
         }
 
-        // Hapus file logo dari storage sebelum menghapus data
-        if ($tenant->img_logo && Storage::disk('public')->exists($tenant->img_logo)) {
-            Storage::disk('public')->delete($tenant->img_logo);
+        $blocked = DB::transaction(function () use ($tenant) {
+            $locked = Tenant::whereKey($tenant->id)->lockForUpdate()->firstOrFail();
+            $balance = (int) DB::table('tenant_wallets')->where('tenant_id', $locked->id)->value('balance');
+            if ($balance > 0) {
+                return 'Saldo QRIS bisnis ini masih Rp '.number_format($balance, 0, ',', '.').'. Cairkan saldo terlebih dahulu sebelum mengarsipkan bisnis.';
+            }
+            if (DB::table('withdrawal_requests')->where('tenant_id', $locked->id)->where('status', 'pending')->exists()) {
+                return 'Masih ada pengajuan pencairan yang menunggu diproses. Tunggu hingga selesai sebelum mengarsipkan bisnis.';
+            }
+
+            // Archive only. Transactions, payouts, stock history and the logo stay for
+            // reporting and audit; the business simply disappears from daily use.
+            $locked->update(['status' => 'inactive']);
+            $locked->delete();
+            ActivityLog::create(['tenant_id' => $locked->id, 'user_id' => auth()->id(),
+                'action' => 'tenant.archived', 'description' => 'Bisnis '.$locked->name.' diarsipkan oleh pemilik.']);
+
+            return null;
+        }, 3);
+
+        if ($blocked) {
+            return redirect()->route('tenants.index')->with('error', $blocked);
         }
 
-        $tenant->delete();
-
-        // Jika tenant yang dihapus adalah tenant aktif, set jadi null atau ganti ke tenant lain
         if (auth()->user()->tenant_id == $tenant->id) {
             $nextTenant = auth()->user()->tenants()->first();
             auth()->user()->update([
@@ -184,7 +206,7 @@ class TenantController extends Controller
             ]);
         }
 
-        return redirect()->route('tenants.index')->with('success', 'Bisnis berhasil dihapus!');
+        return redirect()->route('tenants.index')->with('success', 'Bisnis diarsipkan. Riwayat transaksi dan pencairan tetap tersimpan.');
     }
 
     // METHOD BARU UNTUK SWITCH / PINDAH TOKO AKTIF

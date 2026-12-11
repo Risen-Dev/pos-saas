@@ -29,6 +29,7 @@ test("variant price and addons use catalog prices", () => {
     assert.deepEqual(totals([{ ...unit, quantity: 2 }], 10), {
         subtotal: 36000,
         discount: 3000,
+        service: 0,
         tax: 3300,
         total: 36300,
     });
@@ -89,8 +90,60 @@ test("fractional quantity totals are rounded to whole rupiah", () => {
         {
             subtotal: 23250,
             discount: 750,
+            service: 0,
             tax: 2475,
             total: 24975,
         },
     );
+});
+
+test("service charge is taken on the net sale and taxed with it", () => {
+    assert.deepEqual(
+        totals([{ price: 50000, discount: 0, quantity: 2 }], 10, 5),
+        {
+            subtotal: 100000,
+            discount: 0,
+            service: 5000,
+            tax: 10500,
+            total: 115500,
+        },
+    );
+});
+
+test("WhatsApp numbers are normalised for wa.me links", async () => {
+    const { whatsappPhone, whatsappLink } = await import(
+        "../../resources/js/pos-state.js"
+    );
+    assert.equal(whatsappPhone("0812-3456-7890"), "6281234567890");
+    assert.equal(whatsappPhone("+62 812 3456 7890"), "6281234567890");
+    assert.equal(whatsappPhone("81234567890"), "6281234567890");
+    assert.equal(whatsappPhone("123"), "");
+    assert.equal(
+        whatsappLink("", "Total: Rp 5.000"),
+        "https://wa.me/?text=Total%3A%20Rp%205.000",
+    );
+});
+
+test("customer group price skips promo and yields to a cheaper wholesale tier", () => {
+    const product = {
+        id: 3,
+        name: "Gula",
+        price: 18000,
+        discount: 1000,
+        stock: 100,
+        variants: [
+            { id: 9, name: "Besar", price: 30000, discount: 0, stock: 5 },
+        ],
+        units: [],
+        addons: [],
+        price_tiers: [{ min_quantity: 20, price: 15000, discount: 0 }],
+        group_prices: [{ group: "Reseller", price: 16000 }],
+    };
+    const groupUnit = unitFor(product, null, [], null, 2, "reseller");
+    assert.equal(groupUnit.price, 16000);
+    assert.equal(groupUnit.discount, 0);
+    assert.equal(unitFor(product, null, [], null, 20, "Reseller").price, 15000);
+    assert.equal(unitFor(product, null, [], null, 2, null).price, 18000);
+    assert.equal(unitFor(product, null, [], null, 2, "Grosir").price, 18000);
+    assert.equal(unitFor(product, 9, [], null, 2, "Reseller").price, 30000);
 });

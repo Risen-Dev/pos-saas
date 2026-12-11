@@ -26,7 +26,7 @@
 
         <!-- Banner Header Profil Utama -->
         <div class="relative mb-8 overflow-hidden border rounded-lg shadow-sm bg-surface-0 border-border-200">
-            <div class="h-28 bg-primary-600"></div>
+            <div class="h-28 bg-brand-forest"></div>
 
             <div class="relative flex flex-col justify-between gap-4 px-6 pb-6 -mt-12 md:flex-row md:items-end">
                 <div class="flex flex-col items-center gap-4 text-center sm:flex-row sm:items-end sm:text-left">
@@ -37,8 +37,8 @@
                         </div>
                     </div>
 
-                    <div class="pb-1">
-                        <h1 class="text-xl font-bold leading-tight font-heading md:text-2xl text-ink-900">
+                    <div class="pb-1 sm:self-start sm:pt-14">
+                        <h1 class="tracking-[-0.03em] text-xl font-semibold leading-tight font-heading md:text-2xl text-ink-900">
                             {{ auth()->user()->name }}
                         </h1>
                         <p class="font-mono text-xs text-ink-400 mt-0.5">
@@ -47,7 +47,7 @@
                         <div class="flex items-center justify-center gap-2 mt-2 sm:justify-start">
                             <span
                                 class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-primary-100 text-primary-700">
-                                <span class="w-1.5 h-1.5 rounded-full bg-primary-600"></span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-brand-forest"></span>
                                 Akun Terverifikasi
                             </span>
 
@@ -85,13 +85,13 @@
                     </div>
 
                     @if ($currentSubscription && ($remainingDays === null || $remainingDays > 0))
-                        <div class="p-4 space-y-2 border rounded-md bg-emerald-50/50 border-emerald-200">
+                        <div class="p-4 space-y-2 border rounded-md bg-primary-50/50 border-primary-100">
                             <div class="flex items-center justify-between">
-                                <span class="text-xs font-bold tracking-wider uppercase text-emerald-900">
+                                <span class="text-xs font-bold tracking-wider uppercase text-primary-900">
                                     {{ $currentPlan?->name ?? 'Pro Plan' }}
                                 </span>
                                 <span
-                                    class="px-2 py-0.5 text-[10px] font-extrabold bg-emerald-100 text-emerald-800 rounded-full">
+                                    class="px-2 py-0.5 text-[10px] font-extrabold bg-primary-100 text-primary-900 rounded-full">
                                     Aktif
                                 </span>
                             </div>
@@ -134,7 +134,7 @@
                     @if (auth()->user()->tenant)
                         <div class="flex items-center gap-3 p-4 border rounded-md bg-surface-100 border-border-200">
                             <div
-                                class="flex items-center justify-center w-10 h-10 text-sm font-bold text-white rounded-md bg-primary-600 font-heading shrink-0">
+                                class="flex items-center justify-center w-10 h-10 text-sm font-bold text-white rounded-md bg-brand-forest font-heading shrink-0">
                                 {{ strtoupper(substr(auth()->user()->tenant->name, 0, 1)) }}
                             </div>
                             <div class="min-w-0">
@@ -174,7 +174,7 @@
                         <div
                             class="flex items-center justify-between p-3 border rounded-md bg-surface-100 border-border-200">
                             <div class="flex items-center gap-2">
-                                <span class="w-2 h-2 rounded-full bg-primary-600"></span>
+                                <span class="w-2 h-2 rounded-full bg-brand-forest"></span>
                                 <span class="font-semibold text-ink-900">Hash Kata Sandi</span>
                             </div>
                             <span
@@ -186,7 +186,7 @@
                         <div
                             class="flex items-center justify-between p-3 border rounded-md bg-surface-100 border-border-200">
                             <div class="flex items-center gap-2">
-                                <span class="w-2 h-2 rounded-full bg-primary-600"></span>
+                                <span class="w-2 h-2 rounded-full bg-brand-forest"></span>
                                 <span class="font-semibold text-ink-900">Verifikasi Email</span>
                             </div>
                             <span class="font-mono text-[11px] font-semibold text-ink-700">
@@ -233,9 +233,9 @@
             </a>
 
             <div
-                class="p-4 text-center border rounded-lg cursor-not-allowed bg-surface-100 border-border-200 opacity-60">
-                <p class="font-heading text-[11px] font-semibold text-ink-400 uppercase tracking-wider">Log Sesi</p>
-                <p class="mt-1 text-sm font-semibold font-heading text-ink-400">Aktivitas Kasir</p>
+                class="p-4 text-center border rounded-lg cursor-not-allowed bg-surface-100 border-border-200 ">
+                <p class="font-heading text-[11px] font-semibold text-pos-muted uppercase tracking-wider">Log Sesi <span class="ml-1 rounded-full bg-brand-lime-soft px-1.5 py-0.5 text-[10px] normal-case tracking-normal text-primary-600">Segera</span></p>
+                <p class="mt-1 text-sm font-semibold font-heading text-pos-muted">Aktivitas Kasir</p>
             </div>
         </div>
 

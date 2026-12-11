@@ -17,7 +17,7 @@
     <div class="max-w-6xl p-4 mx-auto space-y-4 sm:p-6">
         <x-page-header split stacked>
             <div>
-                <h1 class="text-2xl font-bold text-ink-900">{{ $purchase->number }}</h1>
+                <h1 class="tracking-[-0.03em] text-2xl font-semibold text-ink-900">{{ $purchase->number }}</h1>
                 <p class="mt-1 text-sm text-ink-700">{{ $purchase->supplier?->name ?? 'Tanpa pemasok' }} · Status {{ str($purchase->status)->headline() }}</p>
             </div>
             <a href="{{ route('purchases.index') }}" class="text-sm font-semibold text-primary-700">Kembali ke pembelian</a>

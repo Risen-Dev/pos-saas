@@ -3,10 +3,10 @@
 @php($queueStorageKey = 'growpos:'.auth()->user()->tenant_id.':'.auth()->id().':v1')
 
 <header id="cashier-workspace-header" data-cashier-shell
-    class="relative z-20 mx-4 mt-4 flex min-h-[76px] flex-wrap items-center justify-between gap-4 rounded-xl border border-border-200 bg-surface-0 px-4 py-3 shadow-sm md:px-6">
+    class="relative z-20 flex min-h-[68px] flex-wrap items-center justify-between gap-4 border-b border-pos-border bg-white/85 px-4 py-3 backdrop-blur md:px-6">
     <div class="flex min-w-0 items-center gap-3">
         <a href="{{ route('pos.index') }}" data-turbo-frame="app-content"
-            class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-primary-50 text-primary-700 transition-colors hover:bg-primary-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600"
+            class="grid h-11 w-11 shrink-0 place-items-center rounded-md bg-brand-forest text-brand-lime transition-colors hover:bg-brand-forest-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600 focus-visible:ring-offset-2"
             aria-label="Buka kasir" title="Buka kasir">
             <x-icon class="fa-solid fa-store" />
         </a>
@@ -16,7 +16,7 @@
         </div>
     </div>
 
-    <div class="flex min-w-0 flex-1 flex-wrap items-center justify-end gap-3">
+    <div class="flex w-full min-w-0 flex-wrap items-center justify-between gap-3 md:w-auto md:flex-1 md:justify-end">
         <x-cashier-navigation :current="$current" :has-shift="$hasShift" />
         <div x-data="{
             storageKey: @js($queueStorageKey),
@@ -55,7 +55,7 @@
                 class="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg border border-border-200 bg-surface-0 px-3 text-sm font-semibold text-ink-700 transition-colors hover:bg-surface-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600">
                 <x-icon class="fa-solid fa-cloud-arrow-up" />
                 <span>Antrean</span>
-                <span class="inline-flex min-w-6 items-center justify-center rounded-full bg-primary-50 px-1.5 py-1 text-xs font-bold text-primary-700" x-text="queueCount">0</span>
+                <span class="tabular-nums inline-flex min-w-6 items-center justify-center rounded-full bg-pos-canvas px-1.5 py-1 text-xs font-semibold text-pos-ink" x-text="queueCount">0</span>
             </a>
             <a href="{{ route('help') }}" data-turbo-frame="app-content" data-nav-patterns="help"
                 data-nav-active-class="bg-primary-50 text-primary-700" data-nav-idle-class="text-ink-700 hover:bg-surface-100"

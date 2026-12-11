@@ -30,7 +30,7 @@ class GettingStartedController extends Controller
         DB::transaction(function () use ($rows) {
             $tenant = Tenant::lockForUpdate()->findOrFail(auth()->user()->tenant_id);
             $plan = $tenant->currentPlan();
-            if (! $plan || Product::count() + count($rows) > $plan->max_products) {
+            if (! $plan || ! $plan->allowsProducts(Product::count() + count($rows))) {
                 throw ValidationException::withMessages(['file' => 'Jumlah katalog melebihi batas paket.']);
             }
             foreach ($rows as $row) {

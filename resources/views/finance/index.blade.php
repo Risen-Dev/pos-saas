@@ -5,7 +5,7 @@
 
         <!-- Header Halaman -->
         <x-page-header>
-            <h1 class="font-heading font-bold text-2xl md:text-[28px] text-ink-900 leading-tight">
+            <h1 class="tracking-[-0.03em] font-heading font-semibold text-2xl md:text-[28px] text-ink-900 leading-tight">
                 Keuangan & Dompet Toko
             </h1>
             <p class="mt-1 text-xs font-body md:text-sm text-ink-700">
@@ -64,7 +64,7 @@
             <div
                 class="flex items-center justify-center p-5 border rounded-lg shadow-sm bg-surface-0 border-border-200">
                 <button onclick="openWithdrawModal()"
-                    class="w-full h-11 inline-flex items-center justify-center gap-2 px-5 bg-primary-600 hover:bg-primary-700 active:bg-primary-900 text-white font-body font-semibold text-xs md:text-sm rounded-md shadow-sm transition-colors {{ ($wallet->balance ?? 0) <= 0 || !isset($wallet->account_number) ? 'opacity-50 cursor-not-allowed' : '' }}"
+                    class="w-full h-11 inline-flex items-center justify-center gap-2 px-5 bg-brand-forest hover:bg-brand-forest-hover active:bg-brand-forest-hover text-white font-body font-semibold text-xs md:text-sm rounded-md shadow-sm transition-colors {{ ($wallet->balance ?? 0) <= 0 || !isset($wallet->account_number) ? 'opacity-50 cursor-not-allowed' : '' }}"
                     {{ ($wallet->balance ?? 0) <= 0 || !isset($wallet->account_number) ? 'disabled' : '' }}>
                     <x-icon class="text-xs fa-solid fa-money-bill-transfer" />
                     <span>Tarik Saldo ke Bank</span>
@@ -187,7 +187,7 @@
                     </p>
                 </div>
                 <button onclick="closeWithdrawModal(); openBankSettingsModal();"
-                    class="w-full text-xs font-semibold text-white transition-colors rounded-md shadow-sm h-11 bg-primary-600 hover:bg-primary-700 font-body">
+                    class="w-full text-xs font-semibold text-white transition-colors rounded-md shadow-sm h-11 bg-brand-forest hover:bg-brand-forest-hover font-body">
                     Atur Rekening Sekarang
                 </button>
             @else
@@ -232,7 +232,7 @@
                             Batal
                         </button>
                         <button type="submit" id="btnSubmitWithdraw"
-                            class="flex-1 text-xs font-semibold text-white transition-colors rounded-md shadow-sm h-11 bg-primary-600 hover:bg-primary-700 active:bg-primary-900 font-body">
+                            class="flex-1 text-xs font-semibold text-white transition-colors rounded-md shadow-sm h-11 bg-brand-forest hover:bg-brand-forest-hover active:bg-brand-forest-hover font-body">
                             Kirim Pengajuan
                         </button>
                     </div>
@@ -297,13 +297,22 @@
                         class="w-full px-3 text-xs transition-all border rounded-sm outline-none h-11 font-body text-ink-900 bg-surface-0 border-border-200 focus:border-primary-600">
                 </div>
 
+                <div>
+                    <label for="current_password" class="block font-body text-xs font-semibold text-ink-900 mb-1.5">
+                        Password akun Anda <span class="text-semantic-danger">*</span>
+                    </label>
+                    <input type="password" id="current_password" required autocomplete="current-password"
+                        class="w-full px-3 text-xs transition-all border rounded-sm outline-none h-11 font-body text-ink-900 bg-surface-0 border-border-200 focus:border-primary-600">
+                    <p class="mt-1.5 text-xs text-ink-700">Demi keamanan, mengganti rekening yang sudah ada menahan penarikan selama 24 jam dan pemberitahuan dikirim ke email pemilik.</p>
+                </div>
+
                 <div class="flex items-center gap-3 pt-3">
                     <button type="button" onclick="closeBankSettingsModal()"
                         class="flex-1 text-xs font-semibold transition-colors rounded-md h-11 bg-surface-100 hover:bg-border-200 text-ink-900 font-body">
                         Batal
                     </button>
                     <button type="submit" id="btnSaveBank"
-                        class="flex-1 text-xs font-semibold text-white transition-colors rounded-md shadow-sm h-11 bg-primary-600 hover:bg-primary-700 active:bg-primary-900 font-body">
+                        class="flex-1 text-xs font-semibold text-white transition-colors rounded-md shadow-sm h-11 bg-brand-forest hover:bg-brand-forest-hover active:bg-brand-forest-hover font-body">
                         Simpan Rekening
                     </button>
                 </div>
@@ -348,7 +357,8 @@
             const data = {
                 bank_name: document.getElementById('bank_name').value,
                 account_number: document.getElementById('account_number').value,
-                account_name: document.getElementById('account_name').value
+                account_name: document.getElementById('account_name').value,
+                current_password: document.getElementById('current_password').value
             };
 
             try {
@@ -364,7 +374,7 @@
 
                 const res = await response.json();
                 if (res.success) {
-                    window.growposToast('Informasi rekening bank berhasil disimpan.', 'success', { persistOnReload: true, defer: true });
+                    window.growposToast(res.message || 'Informasi rekening bank berhasil disimpan.', 'success', { persistOnReload: true, defer: true });
                     location.reload();
                 } else {
                     window.growposToast('Gagal: ' + res.message, 'error');

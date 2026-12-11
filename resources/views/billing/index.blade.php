@@ -14,7 +14,7 @@
         {{-- Header Section --}}
         <x-page-header stacked>
             <div>
-                <h1 class="text-2xl font-bold font-heading text-ink-900">Langganan & Penagihan</h1>
+                <h1 class="tracking-[-0.03em] text-2xl font-semibold font-heading text-ink-900">Langganan & Penagihan</h1>
                 <p class="text-sm font-body text-ink-600">Kelola paket berlangganan toko Anda untuk menikmati seluruh
                     fitur operasional GrowPOS.</p>
             </div>
@@ -76,8 +76,8 @@
                             Layanan</span>
                         <div class="mt-1">
                             <span
-                                class="inline-flex items-center px-3 py-1 text-xs font-bold border rounded-full bg-emerald-100 text-emerald-800 border-emerald-200">
-                                <span class="w-2 h-2 mr-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Aktif
+                                class="inline-flex items-center px-3 py-1 text-xs font-bold border rounded-full bg-primary-100 text-primary-900 border-primary-100">
+                                <span class="w-2 h-2 mr-1.5 rounded-full bg-primary-500 animate-pulse"></span> Aktif
                                 Berjalan
                             </span>
                         </div>
@@ -127,15 +127,16 @@
                 <h2 class="text-2xl font-bold text-ink-900">Pilih Paket Pertumbuhan Bisnis</h2>
                 <p class="mt-1 text-sm text-ink-600">Klik paket di bawah untuk melihat rincian limit & mengaktifkan
                     layanan.</p>
+                <p class="mt-3 text-xs leading-5 text-ink-600" data-testid="billing-qris-note">QRIS milik toko sendiri gratis di semua paket, uangnya langsung masuk ke rekening toko. QRIS otomatis yang langsung tercatat lunas tersedia mulai paket Growth.</p>
             </div>
 
             @if ($plans->contains(fn ($plan) => (float) $plan->price > 0))
                 <div class="flex flex-col items-center gap-2 mb-6">
                     <div class="inline-flex gap-1 p-1 border rounded-xl border-border-200 bg-surface-0" role="group" aria-label="Periode pembayaran">
-                        <button type="button" @click="billingPeriod = 'monthly'" :aria-pressed="billingPeriod === 'monthly'" :class="billingPeriod === 'monthly' ? 'bg-primary-600 text-white' : 'text-ink-700 hover:bg-surface-100'" class="px-4 py-2 text-xs font-bold rounded-lg">Bulanan</button>
-                        <button type="button" @click="billingPeriod = 'yearly'" :aria-pressed="billingPeriod === 'yearly'" :class="billingPeriod === 'yearly' ? 'bg-primary-600 text-white' : 'text-ink-700 hover:bg-surface-100'" class="px-4 py-2 text-xs font-bold rounded-lg">Tahunan <span class="ml-1 text-[10px]">Hemat 2 bulan</span></button>
+                        <button type="button" @click="billingPeriod = 'monthly'" :aria-pressed="billingPeriod === 'monthly'" :class="billingPeriod === 'monthly' ? 'bg-brand-forest text-white' : 'text-ink-700 hover:bg-surface-100'" class="px-4 py-2 text-xs font-bold rounded-lg">Bulanan</button>
+                        <button type="button" @click="billingPeriod = 'yearly'" :aria-pressed="billingPeriod === 'yearly'" :class="billingPeriod === 'yearly' ? 'bg-brand-forest text-white' : 'text-ink-700 hover:bg-surface-100'" class="px-4 py-2 text-xs font-bold rounded-lg">Tahunan <span class="ml-1 text-[10px]">Hemat 2 bulan</span></button>
                     </div>
-                    <p class="text-xs text-ink-500">Bayar di muka sesuai periode. Tidak ada perpanjangan otomatis.</p>
+                    <p class="text-xs text-ink-500">Bayar di muka sesuai periode. Tidak ada perpanjangan otomatis. Harga belum termasuk PPN.</p>
                 </div>
             @endif
 
@@ -156,7 +157,7 @@
 
                     <div @class([
                         'bg-surface-0 rounded-2xl p-6 transition-all duration-300 flex flex-col justify-between relative',
-                        'border-2 border-emerald-500 shadow-md ring-2 ring-emerald-500/20' => $isCurrent,
+                        'border-2 border-primary-500 shadow-md ring-2 ring-primary-500/20' => $isCurrent,
                         'border-2 border-primary-600 shadow-lg scale-100 md:scale-105 z-10' =>
                             $isPopular && !$isCurrent,
                         'border border-border-200 shadow-sm hover:border-primary-300' =>
@@ -165,12 +166,12 @@
 
                         @if ($isCurrent)
                             <div
-                                class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-emerald-600 text-white text-[10px] font-extrabold px-3 py-1 rounded-full uppercase tracking-widest shadow-sm">
+                                class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-brand-forest text-white text-[10px] font-extrabold px-3 py-1 rounded-full uppercase tracking-widest shadow-sm">
                                 <x-icon class="mr-1 fa-solid fa-check" /> Paket Anda Saat Ini
                             </div>
                         @elseif ($isPopular)
                             <div
-                                class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-primary-600 text-white text-[10px] font-extrabold px-3 py-1 rounded-full uppercase tracking-widest shadow-sm">
+                                class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-brand-forest text-white text-[10px] font-extrabold px-3 py-1 rounded-full uppercase tracking-widest shadow-sm">
                                 Paling Populer
                             </div>
                         @endif
@@ -187,7 +188,8 @@
                                 <span class="text-xs font-normal text-ink-400" x-text="{{ (float) $plan->price }} === 0 ? 'selamanya' : (billingPeriod === 'yearly' ? '/ tahun' : '/ bulan')"></span>
                             </div>
                             @if ((float) $plan->price > 0)
-                                <p class="text-[11px] text-ink-500" x-show="billingPeriod === 'yearly'">Setara 10 bulan, akses penuh 12 bulan.</p>
+                                <p class="text-[11px] text-ink-500" x-show="billingPeriod === 'yearly'">Bayar 10 bulan, pakai 12 bulan. Setara Rp {{ number_format($plan->yearlyPrice() / 12, 0, ',', '.') }} per bulan.</p>
+                                <p class="text-[11px] text-ink-500" x-show="billingPeriod === 'monthly'">Atau Rp {{ number_format($plan->yearlyPrice(), 0, ',', '.') }} per tahun (hemat 2 bulan).</p>
                             @endif
 
                             <hr class="border-border-100">
@@ -195,19 +197,19 @@
                             {{-- Fitur Ringkas --}}
                             <ul class="space-y-2.5 text-xs text-ink-700">
                                 <li class="flex items-center gap-2">
-                                    <x-icon class="fa-solid fa-check text-emerald-600" />
+                                    <x-icon class="fa-solid fa-check text-primary-600" />
                                     <span>Maksimal <strong>{{ $plan->max_users }}</strong> pengguna (termasuk pemilik)</span>
                                 </li>
                                 <li class="flex items-center gap-2">
-                                    <x-icon class="fa-solid fa-check text-emerald-600" />
-                                    <span>Maksimal <strong>{{ $plan->max_products }}</strong> produk / layanan</span>
+                                    <x-icon class="fa-solid fa-check text-primary-600" />
+                                    <span>@if($plan->hasUnlimitedProducts())<strong>Tanpa batas</strong> produk / layanan @else Maksimal <strong>{{ number_format($plan->max_products, 0, ',', '.') }}</strong> produk / layanan @endif</span>
                                 </li>
                                 <li class="flex items-center gap-2">
-                                    <x-icon class="fa-solid fa-check text-emerald-600" />
+                                    <x-icon class="fa-solid fa-check text-primary-600" />
                                     <span>Maksimal <strong>{{ $plan->max_outlets }}</strong> bisnis per akun, dengan data yang terpisah</span>
                                 </li>
                                 @foreach($plan->advertisedFeatures() as $feature => $included)
-                                    @if($included)<li class="flex items-center gap-2"><x-icon class="fa-solid fa-check text-emerald-600" /><span>{{ $feature }}</span></li>@endif
+                                    @if($included)<li class="flex items-center gap-2"><x-icon class="fa-solid fa-check text-primary-600" /><span>{{ $feature }}</span></li>@endif
                                 @endforeach
                             </ul>
                         </div>
@@ -217,8 +219,8 @@
                             <button type="button" @click="openCheckout({{ json_encode($plan) }})"
                                 @class([
                                     'w-full py-3 rounded-xl font-bold text-xs transition shadow-sm flex items-center justify-center gap-2',
-                                    'bg-emerald-600 hover:bg-emerald-700 text-white' => $isCurrent,
-                                    'bg-primary-600 hover:bg-primary-700 text-white' =>
+                                    'bg-brand-forest hover:bg-primary-600 text-white' => $isCurrent,
+                                    'bg-brand-forest hover:bg-brand-forest-hover text-white' =>
                                         !$isCurrent && !$isDowngrade,
                                     'border border-border-300 bg-surface-100 text-ink-700 hover:bg-surface-200' => $isDowngrade,
                                 ])>
@@ -263,14 +265,14 @@
 
                         <div class="grid grid-cols-2 gap-3 text-xs">
                             <div class="p-3 border rounded-lg bg-surface-0 border-border-200">
-                                <span class="text-ink-500 block mb-0.5">Maksimal Staf/Kasir</span>
+                                <span class="text-ink-500 block mb-0.5">Pengguna (termasuk pemilik)</span>
                                 <strong class="text-sm text-ink-900"
-                                    x-text="selectedPlan.max_users + ' Kasir'"></strong>
+                                    x-text="selectedPlan.max_users + ' pengguna'"></strong>
                             </div>
                             <div class="p-3 border rounded-lg bg-surface-0 border-border-200">
                                 <span class="text-ink-500 block mb-0.5">Maksimal Produk</span>
                                 <strong class="text-sm text-ink-900"
-                                    x-text="selectedPlan.max_products + ' SKU'"></strong>
+                                    x-text="selectedPlan.max_products === null ? 'Tanpa batas' : Number(selectedPlan.max_products).toLocaleString('id-ID') + ' produk'"></strong>
                             </div>
                             <div class="p-3 border rounded-lg bg-surface-0 border-border-200">
                                 <span class="text-ink-500 block mb-0.5">Bisnis per akun</span>
@@ -286,7 +288,7 @@
 
                         <div
                             class="flex items-center justify-between p-4 border rounded-xl bg-primary-50 border-primary-200">
-                            <span class="text-xs font-bold text-primary-900">Total Pembayaran:</span>
+                            <span class="text-xs font-bold text-primary-900">Total Pembayaran: <span class="block font-normal text-ink-700" x-show="Number(selectedPlan.price) > 0">Belum termasuk PPN</span></span>
                             <span class="text-xl font-black text-primary-700"
                                 x-text="Number(selectedPlan.price) == 0 ? 'Rp 0 (Gratis)' : 'Rp ' + Number(Number(selectedPlan.price) * (billingPeriod === 'yearly' ? 10 : 1)).toLocaleString('id-ID')"></span>
                         </div>
@@ -303,7 +305,7 @@
                                     Kembali (Batal)
                                 </button>
                                 <button type="submit"
-                                    class="flex-1 py-3 text-xs font-bold text-white shadow-sm bg-primary-600 hover:bg-primary-700 rounded-xl">
+                                    class="flex-1 py-3 text-xs font-bold text-white shadow-sm bg-brand-forest hover:bg-brand-forest-hover rounded-xl">
                                     Lanjut Ke Pembayaran <x-icon class="ml-1 fa-solid fa-arrow-right" />
                                 </button>
                             </div>

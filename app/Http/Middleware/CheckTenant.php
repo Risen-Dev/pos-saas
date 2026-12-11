@@ -4,6 +4,7 @@ namespace App\Http\Middleware;
 
 use Closure;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Symfony\Component\HttpFoundation\Response;
 
 class CheckTenant
@@ -26,6 +27,15 @@ class CheckTenant
 
             // 2. Jika email SUDAH diverifikasi tapi belum punya tenant
             if (auth()->user()->tenant_id === null || ! auth()->user()->tenant) {
+                // Staff cannot create a business, so sending them to setup would loop.
+                // Their business was archived (or never assigned): end the session clearly.
+                if (auth()->user()->role !== 'admin' && ! $request->is('logout')) {
+                    Auth::guard('web')->logout();
+                    $request->session()->invalidate();
+                    $request->session()->regenerateToken();
+
+                    return redirect()->route('login')->withErrors(['email' => 'Bisnis untuk akun ini sudah tidak aktif. Hubungi pemilik usaha.']);
+                }
                 if (! $request->routeIs('tenants.*') && ! $request->is('logout')) {
                     return redirect()->route('tenants.create');
                 }

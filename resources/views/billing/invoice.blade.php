@@ -18,7 +18,7 @@
                 class="flex flex-col gap-4 p-6 border-b sm:flex-row sm:items-center sm:justify-between bg-amber-50/50 border-amber-200">
                 <div>
                     <span class="text-[10px] font-bold uppercase tracking-wider text-ink-400">Nomor Tagihan</span>
-                    <h1 class="text-xl font-bold font-mono text-ink-900 mt-0.5">{{ $invoice->invoice_number }}</h1>
+                    <h1 class="tracking-[-0.03em] text-xl font-semibold font-mono text-ink-900 mt-0.5">{{ $invoice->invoice_number }}</h1>
                 </div>
 
                 <div>
@@ -29,7 +29,7 @@
                         </span>
                     @elseif ($invoice->status === 'paid')
                         <span
-                            class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">
+                            class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-primary-100 text-primary-900 border border-primary-100">
                             <x-icon class="fa-solid fa-circle-check text-[10px]" /> Lunas
                         </span>
                     @else
@@ -101,7 +101,7 @@
                                 Pilih metode pembayaran: QRIS, Transfer Bank/VA, GoPay, ShopeePay, atau Kartu
                             </p>
                             <button id="btnPay"
-                                class="px-8 py-3 text-sm font-bold text-white transition rounded-lg bg-primary-600 hover:bg-primary-700">
+                                class="px-8 py-3 text-sm font-bold text-white transition rounded-lg bg-brand-forest hover:bg-brand-forest-hover">
                                 Bayar Sekarang
                             </button>
                             <button id="btnCheckStatus" onclick="checkInvoiceStatus()"
@@ -114,11 +114,11 @@
                             </div>
                         @endif
                     @elseif ($invoice->status === 'paid' && $invoice->subscription_id)
-                        <div class="w-full p-4 border bg-emerald-50 text-emerald-800 rounded-xl border-emerald-200">
-                            <x-icon class="mb-2 text-3xl fa-solid fa-circle-check text-emerald-600" />
+                        <div class="w-full p-4 border bg-primary-50 text-primary-900 rounded-xl border-primary-100">
+                            <x-icon class="mb-2 text-3xl fa-solid fa-circle-check text-primary-600" />
                             <p class="text-sm font-bold">Pembayaran Berhasil / Lunas</p>
                             <a href="{{ route('dashboard') }}" data-turbo-frame="app-content"
-                                class="inline-block px-4 py-2 mt-3 text-xs font-bold text-white rounded-lg bg-emerald-600">
+                                class="inline-block px-4 py-2 mt-3 text-xs font-bold text-white rounded-lg bg-brand-forest">
                                 Kembali ke Dashboard
                             </a>
                         </div>

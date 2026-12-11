@@ -3,13 +3,22 @@ import { initDialogs } from "./dialogs.js";
 import connectionStatus from "./connection-status.js";
 import { initRupiahInputs } from "./currency-input.js";
 import { onDomReady } from "./dom-ready.js";
-import { initPageMotion } from "./motion.js";
+import {
+    initHeroMotion,
+    initPageEnter,
+    initPageMotion,
+    initSplash,
+    resetMotion,
+} from "./motion.js";
+import "./skeleton.js";
 import toastStack from "./notifications.js";
+import floorPlan from "./floor-plan.js";
 import "./navigation.js";
 
 window.Alpine = Alpine;
 Alpine.data("connectionStatus", connectionStatus);
 Alpine.data("toastStack", toastStack);
+Alpine.data("floorPlan", floorPlan);
 let growPosRegistered = false;
 
 async function registerGrowPos() {
@@ -68,6 +77,7 @@ document.addEventListener("turbo:before-frame-render", (event) => {
 // Alpine serializes x-for output into Turbo snapshots. Tear down the POS tree
 // before snapshotting so restored catalog cards are not rendered twice.
 document.addEventListener("turbo:before-cache", () => {
+    resetMotion();
     const pos = document.querySelector('[x-data="growPos"]');
     if (pos) window.Alpine?.destroyTree(pos);
 });
@@ -75,9 +85,31 @@ document.addEventListener("turbo:before-cache", () => {
 // Safari/Chrome may restore a page from the back-forward cache. Reloading a
 // restored page forces Laravel auth/tenant middleware to validate the session.
 window.addEventListener("pageshow", (event) => {
-    if (event.persisted) {
+    // Saat offline reload akan gagal; biarkan halaman yang dipulihkan tetap terbuka.
+    if (event.persisted && navigator.onLine) {
         window.location.reload();
     }
+});
+
+// Service worker menjaga layar kasir tetap bisa dibuka ulang saat offline.
+if ("serviceWorker" in navigator && window.isSecureContext) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("/sw.js").catch(() => {});
+    });
+}
+
+// Hapus salinan offline layar kasir saat keluar agar tidak terbaca pengguna lain.
+document.addEventListener("submit", (event) => {
+    const form = event.target;
+    if (!(form instanceof HTMLFormElement)) return;
+    if (
+        !new URL(form.action, window.location.href).pathname.endsWith("/logout")
+    )
+        return;
+    navigator.serviceWorker?.controller?.postMessage({
+        type: "growpos:clear-shell",
+    });
+    window.caches?.delete("growpos-shell-v1").catch(() => {});
 });
 
 const pageCleanups = (window.growposPageCleanups ??= []);
@@ -100,6 +132,7 @@ window.growposPageCleanup = () => {
 function initializePage(root) {
     const dialogCleanup = initDialogs(root);
     const motionCleanup = initPageMotion(root);
+    const enterCleanup = initPageEnter(root);
     const currencyCleanup = initRupiahInputs(root);
     let firstInvalid = null;
     for (const error of root.querySelectorAll("[data-field-error]")) {
@@ -140,7 +173,12 @@ function initializePage(root) {
             firstInvalid.focus({ preventScroll: false }),
         );
     }
-    pageCleanups.push(dialogCleanup, motionCleanup, currencyCleanup);
+    pageCleanups.push(
+        dialogCleanup,
+        motionCleanup,
+        enterCleanup,
+        currencyCleanup,
+    );
 
     const trendChart = root.querySelector("#trendChart");
     if (trendChart) {
@@ -167,9 +205,11 @@ function initializePage(root) {
     }
 }
 
-onDomReady(() =>
-    initializePage(document.getElementById("app-content") || document),
-);
+onDomReady(() => {
+    initSplash();
+    initHeroMotion();
+    initializePage(document.getElementById("app-content") || document);
+});
 
 document.addEventListener("turbo:frame-load", (event) => {
     if (event.target.id === "app-content") initializePage(event.target);

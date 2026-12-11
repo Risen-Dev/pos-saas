@@ -126,9 +126,12 @@ class CashOperationController extends Controller
         $data = $request->validate([
             'operation_key' => 'required|uuid', 'item_id' => 'required|integer',
             'quantity' => 'required|numeric|decimal:0,3|min:0.001|max:100000', 'restock' => 'sometimes|boolean',
-            'reason' => 'required|string|max:255',
+            'reason' => 'required|string|max:255', 'exchange' => 'sometimes|boolean',
         ]);
-        $returns->process($request->user(), $order->id, $data);
+        $returns->process($request->user(), $order->id, collect($data)->except('exchange')->all());
+        if ($request->boolean('exchange')) {
+            return redirect()->route('pos.index', ['exchange' => $order->id])->with('success', 'Retur tercatat. Pilih barang pengganti untuk tukar barang.');
+        }
 
         return back()->with('success', 'Retur dan pengembalian uang tunai tercatat.');
     }

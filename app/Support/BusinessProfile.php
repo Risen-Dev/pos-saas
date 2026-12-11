@@ -12,6 +12,17 @@ final class BusinessProfile
         'mixed' => 'Usaha campuran',
     ];
 
+    /** Every operational module a tenant can switch on. Keys are stored in tenants.business_modules. */
+    public const MODULES = [
+        'goods' => ['Barang & persediaan', 'Stok, pengadaan, dan pemasok barang.'],
+        'wholesale' => ['Satuan & harga grosir', 'Jual per pcs, pak, atau dus dengan harga bertingkat. Ditampilkan di depan saat menambah barang.'],
+        'services' => ['Layanan jasa', 'Katalog jasa tanpa pemotongan stok barang.'],
+        'food' => ['Kuliner & dapur', 'Meja, topping, resep bahan, dan antrean dapur.'],
+    ];
+
+    /** At least one of these must stay on: they decide what the catalog sells. */
+    public const CORE_MODULES = ['goods', 'services', 'food'];
+
     public static function normalize(?string $type): string
     {
         if (isset(self::TYPES[$type])) {
@@ -34,6 +45,7 @@ final class BusinessProfile
             'food' => ['goods', 'food'],
             'service' => ['services'],
             'mixed' => ['goods', 'services'],
+            'grocery' => ['goods', 'wholesale'],
             default => ['goods'],
         };
     }

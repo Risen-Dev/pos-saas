@@ -6,7 +6,7 @@
         <!-- Header Halaman & Action Buttons -->
         <x-page-header split>
             <div>
-                <h1 class="font-heading font-bold text-2xl md:text-[28px] text-ink-900 leading-tight">
+                <h1 class="tracking-[-0.03em] font-heading font-semibold text-2xl md:text-[28px] text-ink-900 leading-tight">
                     Manajemen Shift Kasir
                 </h1>
                 <p class="mt-1 text-xs font-body md:text-sm text-ink-700">
@@ -35,7 +35,7 @@
                     </a>
                 @else
                     <a href="{{ route('pos.index') }}" data-turbo-frame="_top"
-                        class="inline-flex items-center justify-center gap-2 px-5 text-xs font-semibold text-white transition-colors rounded-md shadow-sm h-11 bg-primary-600 hover:bg-primary-700 active:bg-primary-900 font-body md:text-sm">
+                        class="inline-flex items-center justify-center gap-2 px-5 text-xs font-semibold text-white transition-colors rounded-md shadow-sm h-11 bg-brand-forest hover:bg-brand-forest-hover active:bg-brand-forest-hover font-body md:text-sm">
                         <x-icon class="text-xs fa-solid fa-cash-register" />
                         <span>Buka Shift Baru</span>
                     </a>
@@ -56,7 +56,7 @@
                         @if ($activeShift)
                             <span
                                 class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-primary-100 text-primary-700">
-                                <span class="w-1.5 h-1.5 rounded-full bg-primary-600 animate-pulse"></span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-brand-forest animate-pulse"></span>
                                 Aktif
                             </span>
                         @else
@@ -270,7 +270,7 @@
                                     @if ($shift->status === 'open')
                                         <span
                                             class="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-[11px] font-semibold text-primary-700 bg-primary-100 rounded-full">
-                                            <span class="w-1.5 h-1.5 rounded-full bg-primary-600 animate-pulse"></span>
+                                            <span class="w-1.5 h-1.5 rounded-full bg-brand-forest animate-pulse"></span>
                                             Berjalan
                                         </span>
                                     @else

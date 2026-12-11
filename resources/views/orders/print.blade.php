@@ -61,9 +61,9 @@
     </div>
 
     <div class="receipt-header">
-        <h2 class="uppercase">{{ auth()->user()->tenant->name ?? 'GROWPOS STORE' }}</h2>
-        <p>{{ auth()->user()->tenant->address ?? 'Alamat Operasional' }}</p>
-        <p>Telp: {{ auth()->user()->tenant->phone ?? '-' }}</p>
+        <h2 class="uppercase">{{ $order->tenant->name ?? 'GROWPOS STORE' }}</h2>
+        <p>{{ $order->tenant->address ?? '' }}</p>
+        <p>Telp: {{ $order->tenant->phone ?? '-' }}</p>
     </div>
 
     <div class="divider"></div>
@@ -71,10 +71,10 @@
     <table class="info-table">
         <tr>
             <td>No: {{ $order->invoice_number }}</td>
-            <td class="text-right">{{ $order->created_at->format('d/m/y H:i') }}</td>
+            <td class="text-right">{{ ($order->sold_at ?? $order->created_at)->timezone(config('app.timezone'))->format('d/m/y H:i') }}</td>
         </tr>
         <tr>
-            <td>Kasir: {{ auth()->user()->name }}</td>
+            <td>Kasir: {{ $order->user->name ?? '-' }}</td>
             <td class="text-right">{{ $order->customer->name ?? 'Pelanggan Umum' }}</td>
         </tr>
         <tr><td colspan="2">Tipe:
@@ -121,6 +121,12 @@
                 <span>-Rp {{ number_format($order->loyalty_discount, 0, ',', '.') }}</span>
             </div>
         @endif
+        @if ($order->service_charge > 0)
+            <div class="total-row">
+                <span>Service charge:</span>
+                <span>+Rp {{ number_format($order->service_charge, 0, ',', '.') }}</span>
+            </div>
+        @endif
         @if ($order->tax > 0)
             <div class="total-row">
                 <span>Pajak Outlet:</span>
@@ -136,7 +142,7 @@
         <div class="divider"></div>
 
         <div class="total-row">
-            <span>Bayar ({{ \App\Support\PaymentMethod::label($order->payment_method) }}):</span>
+            <span>Bayar ({{ \App\Support\PaymentMethod::summary($order) }}):</span>
             <span>Rp {{ number_format($order->paid_amount, 0, ',', '.') }}</span>
         </div>
         <div class="total-row">

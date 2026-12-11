@@ -1,6 +1,8 @@
 import defaultTheme from "tailwindcss/defaultTheme";
 import forms from "@tailwindcss/forms";
 
+const tone = (name) => `rgb(var(--gp-${name}) / <alpha-value>)`;
+
 /** @type {import('tailwindcss').Config} */
 export default {
     content: [
@@ -15,76 +17,81 @@ export default {
     theme: {
         extend: {
             // === TYPOGRAPHY ===
+            // Satu keluarga huruf: Geist untuk UI & judul, Geist Mono (angka tabular) untuk nominal.
             fontFamily: {
-                // Heading: Plus Jakarta Sans
-                heading: ["'Plus Jakarta Sans'", ...defaultTheme.fontFamily.sans],
-                // Default sans-serif alias
-                sans: ["'Plus Jakarta Sans'", ...defaultTheme.fontFamily.sans],
-                // Body & UI: Inter
-                body: ["'Inter'", ...defaultTheme.fontFamily.sans],
-                // Angka nominal kasir: JetBrains Mono / IBM Plex Mono
-                mono: [
-                    "'JetBrains Mono'",
-                    "'IBM Plex Mono'",
-                    ...defaultTheme.fontFamily.mono,
-                ],
+                heading: ["Geist", ...defaultTheme.fontFamily.sans],
+                sans: ["Geist", ...defaultTheme.fontFamily.sans],
+                body: ["Geist", ...defaultTheme.fontFamily.sans],
+                // Nominal & SKU memakai Geist dengan angka tabular (lihat .font-mono di app.css).
+                mono: ["Geist", ...defaultTheme.fontFamily.sans],
             },
 
-            // === COLOR PALETTE (Hex Presisi) ===
+            // === COLOR TOKENS ===
+            // Sumber tunggal ada di resources/css/app.css (:root --gp-*).
+            // Nama lama (pos-*, primary-*, ink-*, surface-*, border-*) dipertahankan
+            // sebagai alias agar seluruh view ikut palet baru tanpa ganti kelas.
             colors: {
+                brand: {
+                    forest: tone("forest"),
+                    "forest-hover": tone("forest-hover"),
+                    lime: tone("lime"),
+                    "lime-soft": tone("lime-soft"),
+                },
                 pos: {
-                    canvas: "#f5f7f3",
-                    surface: "#ffffff",
-                    primary: "#17694d",
-                    "primary-hover": "#12523d",
-                    "primary-soft": "#edf5ee",
-                    "primary-soft-hover": "#dfeee3",
-                    "primary-strong": "#356649",
-                    ink: "#234a3b",
-                    "ink-strong": "#18372d",
-                    muted: "#65796f",
-                    label: "#536b5e",
-                    hover: "#f1f7f3",
-                    border: "#dae4dd",
-                    "border-soft": "#dce5de",
-                    "border-hover": "#c7d8cd",
-                    focus: "#90b9a5",
-                    "warning-soft": "#fff6df",
-                    "warning-ink": "#81591c",
-                    "danger-soft": "#fff0ee",
-                    "danger-ink": "#a23225",
+                    canvas: tone("canvas"),
+                    surface: tone("surface"),
+                    primary: tone("forest"),
+                    "primary-hover": tone("forest-hover"),
+                    "primary-soft": tone("green-50"),
+                    "primary-soft-hover": tone("green-100"),
+                    "primary-strong": tone("forest"),
+                    ink: tone("ink"),
+                    "ink-strong": tone("ink"),
+                    muted: tone("muted"),
+                    label: tone("muted"),
+                    hover: tone("surface-hover"),
+                    border: tone("line"),
+                    "border-soft": tone("line"),
+                    "border-hover": tone("line-strong"),
+                    focus: tone("green-600"),
+                    "warning-soft": tone("warning-soft"),
+                    "warning-ink": tone("warning-ink"),
+                    "danger-soft": tone("danger-soft"),
+                    "danger-ink": tone("danger-ink"),
                 },
                 primary: {
-                    900: "#0B3D2E",
-                    700: "#12664B",
-                    600: "#16805F", // Main button & nav aktif
-                    500: "#1FA179",
-                    100: "#DCF3E9",
-                    50: "#F1FAF6",
+                    900: tone("forest"),
+                    700: tone("forest-hover"),
+                    600: tone("green-600"),
+                    500: tone("green-500"),
+                    100: tone("green-100"),
+                    50: tone("green-50"),
                 },
                 accent: {
-                    700: "#B45309",
-                    500: "#F0932B", // CTA Sekunder & badge promo
-                    100: "#FDEBD3",
+                    700: tone("warning-ink"),
+                    500: tone("warning"),
+                    100: tone("warning-soft"),
                 },
                 ink: {
-                    900: "#1A2421", // Teks utama
-                    700: "#465550", // Teks sekunder
-                    400: "#8B9994", // Placeholder/disabled
+                    900: tone("ink"),
+                    700: tone("ink-soft"),
+                    500: tone("muted"),
+                    300: tone("line-strong"),
+                    400: tone("subtle"),
                 },
                 surface: {
-                    0: "#FFFFFF", // Card background
-                    100: "#F7F9F8", // Page background
+                    0: tone("surface"),
+                    100: tone("canvas"),
                 },
                 border: {
-                    200: "#E3E9E6", // Divider/border
+                    DEFAULT: tone("line"),
+                    200: tone("line"),
                 },
-                // Semantic Colors
                 semantic: {
-                    success: "#1FA179",
-                    warning: "#F0932B",
-                    danger: "#E24C4B",
-                    info: "#3B82C4",
+                    success: tone("green-500"),
+                    warning: tone("warning"),
+                    danger: tone("danger"),
+                    info: tone("info"),
                 },
             },
 
@@ -106,17 +113,19 @@ export default {
 
             // === BORDER RADIUS ===
             borderRadius: {
-                sm: "6px", // Input, badge kecil
-                md: "10px", // Button, card kecil
-                lg: "16px", // Card utama, modal
+                sm: "8px", // Input, badge kecil
+                md: "12px", // Button, card kecil
+                lg: "18px", // Card utama, modal
+                xl: "20px", // Kartu besar
+                "2xl": "24px", // Panel hero
                 full: "999px", // Pill, FAB, Avatar
             },
 
             // === BOX SHADOW ===
             boxShadow: {
-                sm: "0 1px 2px rgba(26, 36, 33, 0.06)",
-                md: "0 4px 12px rgba(26, 36, 33, 0.08)",
-                lg: "0 12px 32px rgba(26, 36, 33, 0.12)",
+                sm: "0 1px 2px rgb(var(--gp-ink) / 0.05)",
+                md: "0 10px 24px -12px rgb(var(--gp-forest) / 0.28)",
+                lg: "0 24px 48px -20px rgb(var(--gp-forest) / 0.35)",
             },
 
             // === BREAKPOINTS ===

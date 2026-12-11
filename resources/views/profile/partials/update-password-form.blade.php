@@ -45,7 +45,7 @@
 
         <div class="flex items-center gap-3 pt-2">
             <button type="submit"
-                class="px-6 text-xs font-semibold text-white transition-colors rounded-md shadow-sm h-11 bg-primary-600 hover:bg-primary-700 active:bg-primary-900 font-body">
+                class="px-6 text-xs font-semibold text-white transition-colors rounded-md shadow-sm h-11 bg-brand-forest hover:bg-brand-forest-hover active:bg-brand-forest-hover font-body">
                 Perbarui Sandi
             </button>
 

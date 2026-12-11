@@ -12,7 +12,7 @@
     <title>GrowPOS - @yield('title', 'SaaS POS UMKM')</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap"
         rel="stylesheet">
 
     {{-- <title>{{ config('app.name', 'POS SaaS') }}</title> --}}
@@ -24,7 +24,8 @@
 
 {{-- Pastikan class h-full diterapkan pada html dan body agar min-h-screen di child bekerja sempurna --}}
 
-<body class="h-full font-body antialiased text-gray-900">
+<body class="h-full font-body antialiased text-ink-900">
+    <x-splash />
 
     {{-- Slot konten akan merender grid full screen dari login.blade.php --}}
     {{ $slot }}

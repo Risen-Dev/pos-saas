@@ -87,18 +87,42 @@ export function wholesaleSaving(product, qty = 1) {
     return Math.max(0, Math.round((normal - tierPrice) * Number(qty || 0)));
 }
 
+export function groupPriceFor(product, priceGroup) {
+    if (!priceGroup) return null;
+    const wanted = String(priceGroup).trim().toLowerCase();
+    const row = (product.group_prices || []).find(
+        (r) =>
+            r &&
+            String(r.group || "")
+                .trim()
+                .toLowerCase() === wanted,
+    );
+    return row ? Math.round(Number(row.price)) : null;
+}
+
 export function unitFor(
     product,
     variantId,
     addonIds = [],
     unitId = null,
     quantity = 1,
+    priceGroup = null,
 ) {
     const variant = product.variants.find((v) => v.id === Number(variantId));
 
     const saleUnit = (product.units || []).find((u) => u.id === Number(unitId));
 
     const tier = activePriceTier(product, quantity);
+
+    // Harga grup pelanggan (mis. Reseller): tanpa promo, dipakai bila lebih murah dari harga biasa/grosir.
+    const groupPrice =
+        !saleUnit && !variant ? groupPriceFor(product, priceGroup) : null;
+    const regular = tier ? { ...product, ...tier } : product;
+    const regularFinal = Number(regular.price) - Number(regular.discount || 0);
+    const grouped =
+        groupPrice !== null && groupPrice < regularFinal
+            ? { ...product, price: groupPrice, discount: 0 }
+            : null;
 
     /*
      * Prioritas:
@@ -107,8 +131,7 @@ export function unitFor(
      * 3. Harga grosir
      * 4. Harga dasar produk
      */
-    const unit =
-        saleUnit || variant || (tier ? { ...product, ...tier } : product);
+    const unit = saleUnit || variant || grouped || regular;
 
     const extras = product.addons.filter((a) => addonIds.includes(a.id));
 
@@ -132,7 +155,8 @@ export function unitFor(
     };
 }
 
-export function totals(lines, taxRate) {
+// Service charge is taken on the net sale; tax on net sale + service (as restaurants bill it).
+export function totals(lines, taxRate, serviceRate = 0) {
     const subtotal = lines.reduce(
         (sum, line) => sum + Math.round(line.price * line.quantity),
         0,
@@ -143,14 +167,34 @@ export function totals(lines, taxRate) {
         0,
     );
 
-    const tax = Math.round(((subtotal - discount) * taxRate) / 100);
+    const service = Math.round(((subtotal - discount) * serviceRate) / 100);
+    const tax = Math.round(((subtotal - discount + service) * taxRate) / 100);
 
     return {
         subtotal,
         discount,
+        service,
         tax,
-        total: subtotal - discount + tax,
+        total: subtotal - discount + service + tax,
     };
+}
+
+// wa.me needs an international number without "+": 0812… / +62 812… / 812… → 62812….
+export function whatsappPhone(value) {
+    let digits = String(value || "").replace(/\D+/g, "");
+    if (digits.startsWith("0")) digits = "62" + digits.slice(1);
+    else if (digits.startsWith("8")) digits = "62" + digits;
+
+    return digits.length >= 9 ? digits : "";
+}
+
+export function whatsappLink(phone, text) {
+    return (
+        "https://wa.me/" +
+        whatsappPhone(phone) +
+        "?text=" +
+        encodeURIComponent(text || "")
+    );
 }
 
 export function readState(storage, key, fallback) {

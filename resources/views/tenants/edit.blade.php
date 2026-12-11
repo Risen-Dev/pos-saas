@@ -10,7 +10,7 @@
                 <x-icon class="text-xs fa-solid fa-arrow-left" />
                 <span>Kembali ke bisnis yang saya kelola</span>
             </a>
-            <h1 class="font-heading font-bold text-2xl md:text-[28px] text-ink-900 leading-tight">
+            <h1 class="tracking-[-0.03em] font-heading font-semibold text-2xl md:text-[28px] text-ink-900 leading-tight">
                 Edit profil bisnis
             </h1>
             <p class="mt-1 text-xs font-body md:text-sm text-ink-700">
@@ -115,7 +115,7 @@
                 <!-- Action Button Submit -->
                 <div class="pt-2">
                     <button type="submit" :disabled="isSubmitting"
-                        class="inline-flex items-center justify-center w-full gap-2 px-6 text-xs font-semibold text-white transition-all rounded-md shadow-sm h-11 bg-primary-600 hover:bg-primary-700 active:bg-primary-900 font-body md:text-sm disabled:opacity-60 disabled:cursor-not-allowed">
+                        class="inline-flex items-center justify-center w-full gap-2 px-6 text-xs font-semibold text-white transition-all rounded-md shadow-sm h-11 bg-brand-forest hover:bg-brand-forest-hover active:bg-brand-forest-hover font-body md:text-sm disabled:opacity-60 disabled:cursor-not-allowed">
                         <x-icon x-show="isSubmitting" class="[&[x-cloak]]:!hidden text-sm fa-solid fa-circle-notch fa-spin" x-cloak />
                         <span x-text="isSubmitting ? 'Menyimpan Perubahan...' : 'Simpan Perubahan'"></span>
                     </button>

@@ -63,7 +63,7 @@ class ProductController extends Controller
         // Cek Batas Maksimal Produk
         $currentProductCount = Product::where('tenant_id', $tenant->id)->count();
 
-        if ($currentProductCount >= $plan->max_products) {
+        if (! $plan->allowsProducts($currentProductCount + 1)) {
             return back()->with('error', "Gagal menambah produk! Paket {$plan->name} dibatasi maksimal {$plan->max_products} produk. Silakan upgrade paket Anda di menu Billing.");
         }
         $imagePath = null;
@@ -72,7 +72,7 @@ class ProductController extends Controller
         }
         DB::transaction(function () use ($request, $tenant, $plan, $imagePath) {
             Tenant::whereKey($tenant->id)->lockForUpdate()->firstOrFail();
-            abort_if(Product::where('tenant_id', $tenant->id)->count() >= $plan->max_products, 422, 'Batas produk paket tercapai.');
+            abort_if(! $plan->allowsProducts(Product::where('tenant_id', $tenant->id)->count() + 1), 422, 'Batas produk paket tercapai.');
             $catalog = $request->catalogData();
             if ($request->filled('category_name') || empty($catalog['category_id'])) {
                 $category = Category::firstOrCreate(['tenant_id' => $tenant->id, 'name' => $request->input('category_name') ?: 'Umum'], ['slug' => 'kategori-'.Str::uuid()]);

@@ -41,7 +41,7 @@
         <!-- Header Halaman & Action Button -->
         <x-page-header split>
             <div>
-                <h1 class="font-heading font-bold text-2xl md:text-[28px] text-ink-900 leading-tight">
+                <h1 class="tracking-[-0.03em] font-heading font-semibold text-2xl md:text-[28px] text-ink-900 leading-tight">
                     Manajemen pegawai & akses
                 </h1>
                 <p class="mt-1 text-xs font-body md:text-sm text-ink-700">
@@ -57,7 +57,7 @@
                 </button>
             @else
                 <button @click="showAddModal = true"
-                    class="inline-flex items-center justify-center gap-2 px-5 text-xs font-semibold text-white transition-colors rounded-md shadow-sm h-11 bg-primary-600 hover:bg-primary-700 active:bg-primary-900 font-body md:text-sm shrink-0">
+                    class="inline-flex items-center justify-center gap-2 px-5 text-xs font-semibold text-white transition-colors rounded-md shadow-sm h-11 bg-brand-forest hover:bg-brand-forest-hover active:bg-brand-forest-hover font-body md:text-sm shrink-0">
                     <x-icon class="text-xs fa-solid fa-user-plus" />
                     <span>Tambah Pegawai Baru</span>
                 </button>
@@ -99,7 +99,7 @@
                 <div>
                     <span class="text-xs font-semibold tracking-wider uppercase font-body text-ink-700">Manajer &
                         Admin</span>
-                    <p class="mt-2 font-mono text-2xl font-semibold md:text-3xl text-accent-500">
+                    <p class="mt-2 font-mono text-2xl font-semibold md:text-3xl text-accent-700">
                         {{ $employees->whereIn('role', ['admin', 'manager'])->count() }}</p>
                 </div>
                 <div
@@ -247,7 +247,7 @@
                         <button type="button" @click="showAddModal = false"
                             class="flex-1 text-xs font-semibold rounded-md h-11 bg-surface-100 hover:bg-border-200 text-ink-900">Batal</button>
                         <button type="submit"
-                            class="flex-1 text-xs font-semibold text-white rounded-md shadow-sm h-11 bg-primary-600 hover:bg-primary-700">Daftarkan
+                            class="flex-1 text-xs font-semibold text-white rounded-md shadow-sm h-11 bg-brand-forest hover:bg-brand-forest-hover">Daftarkan
                             Pegawai</button>
                     </div>
                 </form>

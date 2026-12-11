@@ -4,7 +4,7 @@
     <div class="max-w-6xl px-4 py-6 mx-auto space-y-5 sm:px-6 lg:px-8">
         <x-page-header stacked>
             <div>
-                <h1 class="text-2xl font-bold text-ink-900">Riwayat perubahan</h1>
+                <h1 class="tracking-[-0.03em] text-2xl font-semibold text-ink-900">Riwayat perubahan</h1>
                 <p class="mt-1 text-sm text-ink-700">Perubahan yang dicatat untuk bisnis ini, terbaru lebih dulu.</p>
             </div>
         </x-page-header>
@@ -46,7 +46,7 @@
                         </time>
                         <div class="min-w-0">
                             <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
-                                <span class="text-sm font-semibold text-ink-900">{{ $log->user?->name ?? 'Pengguna tidak tersedia' }}</span>
+                                <span class="text-sm font-semibold text-ink-900">{{ $log->user?->name ?? ($log->user_id ? 'Pengguna tidak tersedia' : 'Sistem GrowPOS') }}</span>
                                 <span class="px-2 py-0.5 text-xs font-medium rounded-full bg-surface-100 text-ink-700">{{ str($log->action)->replace(['.', '_'], ' ')->headline() }}</span>
                             </div>
                             @if ($log->description)

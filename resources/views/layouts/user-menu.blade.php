@@ -43,7 +43,7 @@
         <div class="px-3 py-2 mt-1 border-t border-border-200" x-data="connectionStatus">
             <p class="flex items-center gap-2 text-xs font-semibold text-ink-900" role="status" aria-live="polite">
                 <span class="w-2 h-2 rounded-full shrink-0"
-                    :class="online ? 'bg-emerald-500' : 'bg-semantic-danger'"></span>
+                    :class="online ? 'bg-primary-500' : 'bg-semantic-danger'"></span>
                 <span x-text="label"></span>
             </p>
             <p class="mt-1 text-[11px] text-ink-700">Status koneksi perangkat</p>

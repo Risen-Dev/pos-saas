@@ -1,13 +1,13 @@
 <x-app-layout>
-    @section('title', 'Unduhan laporan')
+    @section('title', 'File unduhan')
 
     <div class="px-4 py-6 mx-auto md:px-6 lg:px-8 max-w-desktop">
 
         <!-- Header Halaman -->
         <x-page-header split>
             <div>
-                <h1 class="font-heading font-bold text-2xl md:text-[28px] text-ink-900 leading-tight">
-                    Unduhan laporan
+                <h1 class="tracking-[-0.03em] font-heading font-semibold text-2xl md:text-[28px] text-ink-900 leading-tight">
+                    File unduhan
                 </h1>
                 <p class="mt-1 text-xs font-body md:text-sm text-ink-700">
                     Daftar berkas laporan Excel yang diproses otomatis oleh sistem di latar belakang.
@@ -42,7 +42,7 @@
                                 <!-- File Name Type -->
                                 <td class="px-5 py-3 font-semibold text-ink-900">
                                     <div class="flex items-center gap-2.5">
-                                        <x-icon class="text-base fa-solid fa-file-excel text-emerald-600" />
+                                        <x-icon class="text-base fa-solid fa-file-excel text-primary-600" />
                                         <span>{{ $export->report_type }}</span>
                                     </div>
                                 </td>
@@ -69,7 +69,7 @@
                                     @elseif($export->status === 'processing')
                                         <span
                                             class="inline-flex items-center gap-1 px-2.5 py-0.5 text-xs font-semibold text-primary-700 bg-primary-100 rounded-full">
-                                            <span class="w-1.5 h-1.5 rounded-full bg-primary-600 animate-pulse"></span>
+                                            <span class="w-1.5 h-1.5 rounded-full bg-brand-forest animate-pulse"></span>
                                             Sedang Diproses
                                         </span>
                                     @elseif($export->status === 'completed')
@@ -89,7 +89,7 @@
                                 <td class="px-5 py-3 text-center action-button-area">
                                     @if ($export->status === 'completed')
                                         <a href="{{ route('reports.download-file', $export->id) }}" data-turbo="false"
-                                            class="inline-flex items-center gap-1.5 h-8 px-3 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 rounded-md transition-colors">
+                                            class="inline-flex items-center gap-1.5 h-8 px-3 text-xs font-semibold text-white bg-brand-forest hover:bg-primary-600 rounded-md transition-colors">
                                             <x-icon class="text-xs fa-solid fa-download" />
                                             <span>Unduh Excel</span>
                                         </a>
@@ -154,12 +154,12 @@
                             const link = document.createElement('a');
                             link.href = item.download_url;
                             link.dataset.turbo = 'false';
-                            link.className = 'inline-flex items-center gap-1.5 h-8 px-3 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 rounded-md transition-colors';
+                            link.className = 'inline-flex items-center gap-1.5 h-8 px-3 text-xs font-semibold text-white bg-brand-forest hover:bg-primary-600 rounded-md transition-colors';
                             link.textContent = 'Unduh Excel';
                             buttonArea.replaceChildren(link);
                         } else if (item.status === 'processing') {
                             badgeArea.innerHTML =
-                                '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 text-xs font-semibold text-primary-700 bg-primary-100 rounded-full"><span class="w-1.5 h-1.5 rounded-full bg-primary-600 animate-pulse"></span> Sedang Diproses</span>';
+                                '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 text-xs font-semibold text-primary-700 bg-primary-100 rounded-full"><span class="w-1.5 h-1.5 rounded-full bg-brand-forest animate-pulse"></span> Sedang Diproses</span>';
                         } else if (item.status === 'failed') {
                             badgeArea.innerHTML =
                                 '<span class="inline-flex items-center px-2.5 py-0.5 text-xs font-semibold text-semantic-danger bg-red-50 rounded-full">Gagal</span>';

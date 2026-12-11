@@ -12,6 +12,7 @@ use App\Services\SalesDataset;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Gate;
 
 class DashboardController extends Controller
 {
@@ -41,15 +42,16 @@ class DashboardController extends Controller
         $cashDifference = (float) (clone $shifts)->sum('cash_difference');
         $shiftIssueCount = (clone $shifts)->where('cash_difference', '!=', 0)->count();
         $shiftIssues = (clone $shifts)->where('cash_difference', '!=', 0)->with('user')->latest('end_time')->limit(3)->get();
-        $paymentMethods = (clone $period)->select('payment_method')->selectRaw('SUM(grand_total) as amount')->groupBy('payment_method')->get();
+        $paymentMethods = app(\App\Services\PaymentBreakdown::class)->fromOrders(clone $period);
         $topProducts = (clone $costItems)->select('product_name')->selectRaw('SUM(quantity) as quantity')->groupBy('product_name')->orderByDesc('quantity')->limit(5)->get();
         $hasMenu = Product::exists();
         $hasSale = Order::where('payment_status', 'paid')->exists();
+        $paymentReviewCount = Gate::allows('manage-finance') && Gate::allows('feature-qris') ? Order::needsPaymentReview()->count() : 0;
 
         $cashSummary = app(CashPeriodSummary::class)->forTenant($request->user()->tenant_id, $start, $end);
 
         $overview = app(BusinessOverview::class)->forTenant($request->user()->tenant_id, $start, $end);
 
-        return view('dashboard.index', compact('overview', 'cashSummary', 'start', 'end', 'revenue', 'orderCount', 'change', 'previousRevenue', 'recentOrders', 'grossProfit', 'missingCosts', 'lowStock', 'lowMaterials', 'cashDifference', 'shiftIssueCount', 'shiftIssues', 'paymentMethods', 'topProducts', 'hasMenu', 'hasSale'));
+        return view('dashboard.index', compact('overview', 'cashSummary', 'start', 'end', 'revenue', 'orderCount', 'change', 'previousRevenue', 'recentOrders', 'grossProfit', 'missingCosts', 'lowStock', 'lowMaterials', 'cashDifference', 'shiftIssueCount', 'shiftIssues', 'paymentMethods', 'topProducts', 'hasMenu', 'hasSale', 'paymentReviewCount'));
     }
 }

@@ -6,8 +6,8 @@
         @php
             $productCount = $catalogTotal;
             $currentPlan = auth()->user()->tenant?->currentPlan();
-            $maxProducts = $currentPlan?->max_products ?? 100;
-            $isProductFull = $productCount >= $maxProducts;
+            $maxProducts = $currentPlan ? $currentPlan->max_products : 100;
+            $isProductFull = $maxProducts !== null && $productCount >= $maxProducts;
         @endphp
 
         <!-- Banner Kuota Produk Real-Time -->
@@ -24,7 +24,7 @@
                     <p class="text-[11px] text-ink-700 mt-0.5">
                         Terpakai <strong
                             class="{{ $isProductFull ? 'text-semantic-danger' : 'text-primary-600' }}">{{ $productCount }}</strong>
-                        dari maksimal <strong class="text-ink-900">{{ $maxProducts }}</strong> produk terdaftar.
+                        @if ($maxProducts === null) produk terdaftar. Paket ini tanpa batas produk. @else dari maksimal <strong class="text-ink-900">{{ number_format($maxProducts, 0, ',', '.') }}</strong> produk terdaftar. @endif
                     </p>
                 </div>
             </div>
@@ -41,7 +41,7 @@
         <!-- Header Halaman & Action Button -->
         <x-page-header split>
             <div>
-                <h1 class="font-heading font-bold text-2xl md:text-[28px] text-ink-900 leading-tight">
+                <h1 class="tracking-[-0.03em] font-heading font-semibold text-2xl md:text-[28px] text-ink-900 leading-tight">
                     {{ auth()->user()->tenant?->catalogLabel() ?? 'Produk' }}
                 </h1>
                 <p class="mt-1 text-xs font-body md:text-sm text-ink-700">
@@ -57,7 +57,7 @@
                 </button>
             @else
                 <a href="{{ route('products.create') }}"
-                    class="inline-flex items-center justify-center gap-2 px-5 text-xs font-semibold text-white transition-colors rounded-md shadow-sm h-11 bg-primary-600 hover:bg-primary-700 active:bg-primary-900 font-body md:text-sm shrink-0">
+                    class="inline-flex items-center justify-center gap-2 px-5 text-xs font-semibold text-white transition-colors rounded-md shadow-sm h-11 bg-brand-forest hover:bg-brand-forest-hover active:bg-brand-forest-hover font-body md:text-sm shrink-0">
                     <x-icon class="text-xs fa-solid fa-plus" />
                     <span>Tambah Produk Baru</span>
                 </a>
@@ -68,7 +68,7 @@
             <label class="flex-1 min-w-0 text-sm font-semibold">Cari produk<input type="search" name="search" value="{{ request('search') }}" placeholder="Nama, SKU, atau barcode" class="block w-full mt-1 rounded-md border-border-200"></label>
             <label class="text-sm font-semibold">Tipe<select name="type" class="block mt-1 rounded-md border-border-200"><option value="">Semua tipe</option><option value="product" @selected(request('type')==='product')>Barang</option><option value="service" @selected(request('type')==='service')>Jasa</option></select></label>
             <label class="text-sm font-semibold">Status<select name="status" class="block mt-1 rounded-md border-border-200"><option value="">Semua status</option><option value="active" @selected(request('status')==='active')>Aktif</option><option value="inactive" @selected(request('status')==='inactive')>Nonaktif</option><option value="low" @selected(request('status')==='low')>Stok menipis</option></select></label>
-            <button class="px-4 h-11 font-semibold text-white rounded-md bg-primary-600 hover:bg-primary-900">Cari</button><a href="{{ route('products.index') }}" class="app-action-link h-11 px-3">Reset</a>
+            <button class="px-4 h-11 font-semibold text-white rounded-md bg-brand-forest hover:bg-primary-900">Cari</button><a href="{{ route('products.index') }}" class="app-action-link h-11 px-3">Reset</a>
         </form>
         <p class="mb-3 text-sm text-ink-700">Menampilkan {{ $products->firstItem() ?? 0 }}–{{ $products->lastItem() ?? 0 }} dari {{ $products->total() }} hasil.</p>
         <!-- Table Container -->
@@ -132,7 +132,9 @@
                                 <!-- Status Stok Badge PERBAIKAN -->
                                 <!-- Status Stok Badge PERBAIKAN -->
                                 <td class="px-5 py-3 text-center">
-                                    @if (($product->type ?? 'product') === 'service')
+                                    @if (($product->type ?? 'product') === 'package')
+                                        <span class="inline-flex items-center px-2.5 py-0.5 text-xs font-semibold text-primary-700 bg-primary-50 rounded-full">Paket {{ $product->package_sessions }} sesi</span>
+                                    @elseif (($product->type ?? 'product') === 'service')
                                         <span
                                             class="inline-flex items-center px-2.5 py-0.5 text-xs font-semibold text-accent-700 bg-accent-100 rounded-full">
                                             Layanan / Jasa

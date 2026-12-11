@@ -6,7 +6,7 @@
     <div class="px-4 py-6 mx-auto space-y-4 max-w-desktop md:px-6">
 
         <x-page-header stacked>
-            <h1 class="font-sans text-xl font-bold text-ink-900">Pengajuan Penarikan Dana</h1>
+            <h1 class="tracking-[-0.03em] font-sans text-xl font-semibold text-ink-900">Pengajuan Penarikan Dana</h1>
             <p class="text-sm text-ink-700 mt-0.5">Tinjau dan proses permintaan penarikan dana dari seluruh tenant.</p>
         </x-page-header>
 
@@ -48,7 +48,7 @@
                                             onsubmit="return confirm('Setujui penarikan {{ $req->reference_number }} sebesar Rp {{ number_format($req->amount, 0, ',', '.') }}?')">
                                             @csrf
                                             <button type="submit"
-                                                class="inline-flex items-center gap-1.5 bg-primary-600 text-white text-xs font-semibold px-3 py-2 rounded-md hover:bg-primary-700 transition">
+                                                class="inline-flex items-center gap-1.5 bg-brand-forest text-white text-xs font-semibold px-3 py-2 rounded-md hover:bg-brand-forest-hover transition">
                                                 <x-icon class="fa-solid fa-check" /> Setujui
                                             </button>
                                         </form>

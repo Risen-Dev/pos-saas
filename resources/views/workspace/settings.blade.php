@@ -4,16 +4,12 @@
     <div class="max-w-4xl px-4 py-6 mx-auto sm:px-6">
         <x-page-header stacked>
             <div>
-                <h1 class="text-2xl font-bold text-ink-900">Pengaturan usaha</h1>
+                <h1 class="tracking-[-0.03em] text-2xl font-semibold text-ink-900">Pengaturan usaha</h1>
                 <p class="mt-2 text-sm text-ink-700">Atur bisnis aktif, akses tim, dan konfigurasi penjualan.</p>
             </div>
         </x-page-header>
 
-        @if (auth()->user()->role !== 'admin')
-            <div class="p-4 mt-6 text-sm border rounded-md bg-surface-0 border-border-200 text-ink-700">
-                Pengaturan usaha dikelola oleh admin bisnis. Hubungi admin jika Anda memerlukan perubahan.
-            </div>
-        @else
+        {{-- Admin only, same as the route: every page linked here is admin-only. --}}
             <div class="mt-4 space-y-4" data-motion-stagger>
                 <section aria-labelledby="business-access-heading" class="content-card p-4 sm:p-5">
                     <h2 id="business-access-heading" class="text-base font-semibold text-ink-900">Bisnis &amp; akses</h2>
@@ -75,6 +71,5 @@
                     </ul>
                 </section>
             </div>
-        @endif
     </div>
 </x-app-layout>

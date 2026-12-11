@@ -20,6 +20,6 @@ class Setting extends Model
     // Jika kamu ingin menghubungkan kembali ke model Tenant
     public function tenant()
     {
-        return $this->belongsTo(Tenant::class);
+        return $this->belongsTo(Tenant::class)->withTrashed();
     }
 }

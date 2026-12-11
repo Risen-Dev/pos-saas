@@ -6,7 +6,7 @@
         <!-- Header Page Section -->
         <x-page-header split>
             <div>
-                <h1 class="font-heading font-bold text-2xl md:text-[28px] text-ink-900 leading-tight">
+                <h1 class="tracking-[-0.03em] font-heading font-semibold text-2xl md:text-[28px] text-ink-900 leading-tight">
                     Riwayat Transaksi
                 </h1>
                 <p class="mt-1 text-xs font-body md:text-sm text-ink-700">
@@ -15,11 +15,13 @@
             </div>
 
             <a href="{{ route('pos.index') }}" data-turbo-frame="_top"
-                class="inline-flex items-center justify-center gap-2 px-5 text-xs font-semibold text-white transition-colors rounded-md shadow-sm h-11 bg-primary-600 hover:bg-primary-700 active:bg-primary-900 font-body md:text-sm shrink-0">
+                class="inline-flex items-center justify-center gap-2 px-5 text-xs font-semibold text-white transition-colors rounded-md shadow-sm h-11 bg-brand-forest hover:bg-brand-forest-hover active:bg-brand-forest-hover font-body md:text-sm shrink-0">
                 <x-icon class="text-xs fa-solid fa-plus" />
                 <span>Transaksi Baru (POS)</span>
             </a>
         </x-page-header>
+
+        <x-payment-review-alert class="mb-4" />
 
         <!-- Table Container (Spesifikasi GrowPOS: Row Height 48px) -->
         <div class="mb-6 overflow-hidden border rounded-lg shadow-sm bg-surface-0 border-border-200">
@@ -74,7 +76,7 @@
                                     @if ($o->payment_status === 'paid')
                                         <span
                                             class="inline-flex items-center gap-1.5 px-3 py-1 text-[11px] font-semibold text-primary-700 bg-primary-100 rounded-full">
-                                            <span class="w-1.5 h-1.5 rounded-full bg-primary-600"></span>
+                                            <span class="w-1.5 h-1.5 rounded-full bg-brand-forest"></span>
                                             Lunas
                                         </span>
                                     @else
@@ -112,10 +114,9 @@
                                             class="flex items-center justify-center w-12 h-12 mb-2 rounded-full bg-primary-50 text-primary-600">
                                             <x-icon class="text-xl fa-solid fa-receipt" />
                                         </div>
-                                        <p class="text-sm font-semibold font-heading text-ink-900">Belum ada transaksi
-                                            recorded</p>
-                                        <p class="font-body text-xs text-ink-700 mt-0.5">Semua transaksi kasir baru akan
-                                            muncul di sini.</p>
+                                        <p class="text-sm font-semibold font-heading text-ink-900">Belum ada transaksi</p>
+                                        <p class="font-body text-xs text-ink-700 mt-0.5">Begitu kasir menekan bayar, transaksinya
+                                            langsung tercatat di sini.</p>
                                     </div>
                                 </td>
                             </tr>

@@ -23,11 +23,20 @@ class CashLedger
     public function checkout(Order $order): void
     {
         $order->update(['cash_tracked' => true]);
-        if ($order->payment_method === 'cash' && $order->payment_status === 'paid' && $order->grand_total > 0) {
+        if ($order->payment_status !== 'paid') {
+            return;
+        }
+        // Hanya uang tunai yang masuk laci. Nota gabungan: bagian tunai bersih (sudah dikurangi kembalian).
+        $cash = match ($order->payment_method) {
+            'cash' => (float) $order->grand_total,
+            'split' => (float) $order->payments()->where('payment_method', 'cash')->sum('amount'),
+            default => 0.0,
+        };
+        if ($cash > 0) {
             CashEntry::create([
                 'tenant_id' => $order->tenant_id, 'shift_id' => $order->shift_id, 'user_id' => $order->user_id,
                 'order_id' => $order->id, 'operation_key' => (string) Str::uuid(), 'kind' => 'sale',
-                'amount' => $order->grand_total, 'reason' => 'Pembayaran '.$order->invoice_number,
+                'amount' => $cash, 'reason' => 'Pembayaran '.$order->invoice_number.($order->payment_method === 'split' ? ' (bagian tunai)' : ''),
             ]);
         }
     }

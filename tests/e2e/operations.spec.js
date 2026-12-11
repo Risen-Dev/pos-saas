@@ -16,6 +16,32 @@ async function signIn(page, email = "qa.owner@growpos.test") {
     await expect(page).not.toHaveURL(/\/login$/);
 }
 
+// The till opens a shift from the Shift workspace (or when paying); there is no standalone
+// "Mulai jualan" button on the catalog any more.
+async function ensureShift(page) {
+    await page.goto("/pos?panel=shift");
+    const dialog = page.getByRole("dialog");
+    await expect(dialog).toBeVisible();
+    const openingCash = dialog.getByRole("textbox", {
+        name: "Modal awal (Rp)",
+        exact: true,
+    });
+    if (await openingCash.isVisible()) {
+        await openingCash.fill("0");
+        await dialog
+            .getByRole("button", { name: "Mulai jualan", exact: true })
+            .click();
+        await expect(dialog).not.toBeVisible();
+        return;
+    }
+    // A shift is already open: the panel shows the close-shift form; leave it.
+    await page.goto("/pos");
+}
+
+async function choosePayment(dialog, label) {
+    await dialog.getByText(label, { exact: true }).click();
+}
+
 test("catalog search, pagination and customer detail stay usable", async ({
     page,
 }) => {
@@ -141,7 +167,7 @@ test("manual modals animate on open and close unless reduced motion is requested
     await expect(modal).toBeHidden();
 });
 
-test("returning from kitchen restores every POS catalog card", async ({
+test("returning from another workspace restores every POS catalog card", async ({
     page,
 }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
@@ -153,17 +179,18 @@ test("returning from kitchen restores every POS catalog card", async ({
     const cardCount = await catalogCards.count();
     expect(cardCount).toBeGreaterThan(0);
 
-    await page.evaluate(() => {
-        const link = document.createElement("a");
-        link.href = "/kitchen";
-        link.dataset.turboFrame = "app-content";
-        link.textContent = "Dapur";
-        document.body.append(link);
-        link.click();
-        link.remove();
-    });
-    await expect(page).toHaveURL(/\/kitchen/);
-    await page.goBack();
+    await page
+        .getByRole("navigation", { name: "Navigasi kasir" })
+        .getByRole("link", { name: "Pengerjaan jasa", exact: true })
+        .click();
+    // Cashier workspaces swap inside the frame and keep the /pos address on purpose.
+    await expect(
+        page.getByRole("heading", { name: "Pengerjaan Jasa", exact: true }),
+    ).toBeVisible();
+    await page
+        .getByRole("navigation", { name: "Navigasi kasir" })
+        .getByRole("link", { name: "Jual", exact: true })
+        .click();
     await expect(page).toHaveURL(/\/pos/);
     await expect(catalogCards).toHaveCount(cardCount);
     await expect
@@ -184,29 +211,16 @@ test("cash checkout records fractional quantity and a receipt", async ({
     await expect(
         page.getByRole("heading", { name: "Ada pesanan apa?", exact: true }),
     ).toBeVisible();
-    await page
-        .getByRole("button", { name: "Mulai jualan", exact: true })
-        .click();
-    let dialog = page.getByRole("dialog");
-    await dialog
-        .getByRole("textbox", { name: "Modal awal (Rp)", exact: true })
-        .fill("100000");
-    await dialog
-        .getByRole("button", { name: "Mulai jualan", exact: true })
-        .click();
-    await expect(dialog).not.toBeVisible();
+    await ensureShift(page);
+    const dialog = page.getByRole("dialog");
     await page.getByRole("button", { name: /BE Beras Premium QA/ }).click();
     await dialog
         .getByRole("spinbutton", { name: "Jumlah", exact: true })
         .fill("1.5");
     await dialog.getByRole("button", { name: /^Tambahkan/ }).click();
-    await page
-        .getByRole("button", { name: "Lanjut pembayaran →", exact: true })
-        .click();
+    await page.getByRole("button", { name: /^Lanjut pembayaran/ }).click();
     await dialog.getByRole("button", { name: "Uang pas", exact: true }).click();
-    await dialog
-        .getByRole("button", { name: "Konfirmasi pembayaran", exact: true })
-        .click();
+    await dialog.getByRole("button", { name: /^Konfirmasi / }).click();
     await expect(
         dialog.getByRole("heading", {
             name: "Transaksi berhasil.",
@@ -222,22 +236,7 @@ test("member checkout redeems points and exposes the updated loyalty card", asyn
     page,
 }) => {
     await signIn(page);
-    await page.goto("/pos");
-    const startShift = page.getByRole("button", {
-        name: "Mulai jualan",
-        exact: true,
-    });
-    if (await startShift.count()) {
-        await startShift.click();
-        const shiftDialog = page.getByRole("dialog");
-        await shiftDialog
-            .getByRole("textbox", { name: "Modal awal (Rp)", exact: true })
-            .fill("0");
-        await shiftDialog
-            .getByRole("button", { name: "Mulai jualan", exact: true })
-            .click();
-        await expect(shiftDialog).not.toBeVisible();
-    }
+    await ensureShift(page);
 
     await page.getByRole("button", { name: /BE Beras Premium QA/ }).click();
     const productDialog = page.getByRole("dialog");
@@ -248,9 +247,7 @@ test("member checkout redeems points and exposes the updated loyalty card", asyn
     await page
         .getByLabel("Pelanggan / member")
         .selectOption({ label: "Customer Testing QA · Member · 100 poin" });
-    await page
-        .getByRole("button", { name: "Lanjut pembayaran →", exact: true })
-        .click();
+    await page.getByRole("button", { name: /^Lanjut pembayaran/ }).click();
     const paymentDialog = page.getByRole("dialog");
     await expect(paymentDialog.getByText("Poin member:")).toBeVisible();
     await paymentDialog.getByLabel("Gunakan poin").fill("100");
@@ -258,9 +255,7 @@ test("member checkout redeems points and exposes the updated loyalty card", asyn
     await paymentDialog
         .getByRole("button", { name: "Uang pas", exact: true })
         .click();
-    await paymentDialog
-        .getByRole("button", { name: "Konfirmasi pembayaran", exact: true })
-        .click();
+    await paymentDialog.getByRole("button", { name: /^Konfirmasi / }).click();
 
     await expect(
         paymentDialog.getByRole("heading", {
@@ -293,17 +288,19 @@ test("first business setup stays separate from adding another business", async (
     page.on("pageerror", (error) => errors.push(error.message));
     await signIn(page, "qa.new@growpos.test");
     await expect(
-        page.getByRole("heading", { name: "Siapkan bisnis pertama Anda" }),
+        page.getByRole("heading", { name: "Siapkan tokomu." }),
     ).toBeVisible();
     await expect(
-        page.getByText("LANGKAH 2 DARI 2 · BISNIS PERTAMA", { exact: true }),
+        page.getByText("Langkah 2 dari 2 · Bisnis pertama", { exact: true }),
     ).toBeVisible();
     await page.screenshot({
         path: testInfo.outputPath("setup-first-390.png"),
         fullPage: true,
         animations: "disabled",
     });
-    await page.getByRole("button", { name: "Keluar", exact: true }).click();
+    await page
+        .getByRole("button", { name: "Bukan akunmu? Keluar", exact: true })
+        .click();
     await signIn(page);
     await page.goto("/setup-business");
     await expect(page).toHaveURL(/\/tenants\/create$/);
@@ -341,22 +338,8 @@ test("minimal catalog and verified manual payment work in the browser", async ({
         .getByRole("button", { name: "Simpan katalog", exact: true })
         .click();
     await expect(page).toHaveURL(/\/products$/);
-    await page.goto("/pos");
+    await ensureShift(page);
     const dialog = page.getByRole("dialog");
-    const startShift = page.getByRole("button", {
-        name: "Mulai jualan",
-        exact: true,
-    });
-    if (await startShift.count()) {
-        await startShift.click();
-        await dialog
-            .getByRole("textbox", { name: "Modal awal (Rp)", exact: true })
-            .fill("0");
-        await dialog
-            .getByRole("button", { name: "Mulai jualan", exact: true })
-            .click();
-        await expect(dialog).not.toBeVisible();
-    }
     await page
         .getByRole("searchbox", {
             name: "Cari produk, layanan, atau barcode",
@@ -364,15 +347,9 @@ test("minimal catalog and verified manual payment work in the browser", async ({
         })
         .fill("Teh sederhana QA");
     await page.getByRole("button", { name: /^TE Teh sederhana QA/ }).click();
-    await page
-        .getByRole("button", { name: "Lanjut pembayaran →", exact: true })
-        .click();
-    await dialog
-        .getByRole("button", { name: "Transfer bank", exact: true })
-        .click();
-    await dialog
-        .getByRole("button", { name: "Konfirmasi pembayaran", exact: true })
-        .click();
+    await page.getByRole("button", { name: /^Lanjut pembayaran/ }).click();
+    await choosePayment(dialog, "Transfer bank");
+    await dialog.getByRole("button", { name: /^Konfirmasi / }).click();
     await expect(
         dialog
             .getByRole("alert")
@@ -389,9 +366,7 @@ test("minimal catalog and verified manual payment work in the browser", async ({
         fullPage: true,
         animations: "disabled",
     });
-    await dialog
-        .getByRole("button", { name: "Konfirmasi pembayaran", exact: true })
-        .click();
+    await dialog.getByRole("button", { name: /^Konfirmasi / }).click();
     await expect(
         dialog.getByRole("heading", {
             name: "Transaksi berhasil.",
@@ -489,9 +464,11 @@ test("a checkout appears in history, updates stock, and rolls into reports", asy
         hasText: "Beras Premium QA",
     });
     const stockCell = stockRow.getByRole("cell").nth(1);
+    // The stock cell reads like "20 kg": keep only the number.
     const stockBefore = Number(
         (await stockCell.innerText())
             .trim()
+            .split(/\s+/)[0]
             .replace(/\./g, "")
             .replace(",", "."),
     );
@@ -503,39 +480,25 @@ test("a checkout appears in history, updates stock, and rolls into reports", asy
     });
     const revenueCard = salesSummary.locator("div").nth(0);
     const transactionCard = salesSummary.locator("div").nth(1);
+    // textContent, not innerText: cards still fading in (GSAP) report empty innerText.
     const readAmount = async (locator) =>
-        Number((await locator.innerText()).replace(/\D/g, ""));
+        Number(((await locator.textContent()) || "").replace(/\D/g, ""));
     const revenueBefore = await readAmount(revenueCard.locator("p").nth(0));
     const transactionCountBefore = await readAmount(
         transactionCard.locator("p").nth(0),
     );
 
-    await page.goto("/pos");
+    await ensureShift(page);
     const shiftDialog = page.getByRole("dialog");
-    const startShift = shiftDialog.getByRole("button", {
-        name: "Mulai jualan",
-        exact: true,
-    });
-    if (await startShift.isVisible()) {
-        await shiftDialog
-            .getByRole("textbox", { name: "Modal awal (Rp)", exact: true })
-            .fill("0");
-        await startShift.click();
-        await expect(shiftDialog).not.toBeVisible();
-    }
 
     await page.getByRole("button", { name: /BE Beras Premium QA/ }).click();
     await shiftDialog.getByRole("button", { name: /^Tambahkan/ }).click();
-    await page
-        .getByRole("button", { name: "Lanjut pembayaran →", exact: true })
-        .click();
+    await page.getByRole("button", { name: /^Lanjut pembayaran/ }).click();
     const checkoutDialog = page.getByRole("dialog");
     await checkoutDialog
         .getByRole("button", { name: "Uang pas", exact: true })
         .click();
-    await checkoutDialog
-        .getByRole("button", { name: "Konfirmasi pembayaran", exact: true })
-        .click();
+    await checkoutDialog.getByRole("button", { name: /^Konfirmasi / }).click();
     await expect(
         checkoutDialog.getByRole("heading", {
             name: "Transaksi berhasil.",
@@ -552,8 +515,8 @@ test("a checkout appears in history, updates stock, and rolls into reports", asy
 
     await page.goto("/inventory?search=Beras%20Premium%20QA");
     await expect(stockCell).toHaveText(
-        new Intl.NumberFormat("id-ID", { maximumFractionDigits: 3 }).format(
-            stockBefore - 1,
+        new RegExp(
+            `^\\s*${new Intl.NumberFormat("id-ID", { maximumFractionDigits: 3 }).format(stockBefore - 1)}\\b`,
         ),
     );
 
@@ -569,4 +532,167 @@ test("a checkout appears in history, updates stock, and rolls into reports", asy
         fullPage: true,
         animations: "disabled",
     });
+});
+
+test("store QRIS is uploaded in settings and confirmed at the till with Sudah dibayar", async ({
+    page,
+}, testInfo) => {
+    const errors = [];
+    page.on("pageerror", (error) => errors.push(error.message));
+    await signIn(page);
+    await page.goto("/settings#qris-toko");
+    const section = page.getByTestId("store-qris-settings");
+    await section
+        .locator('input[type="file"][name="qris_image"]')
+        .setInputFiles(
+            new URL("./fixtures/store-qris-sample.png", import.meta.url)
+                .pathname,
+        );
+    await section
+        .getByRole("button", { name: "Simpan QRIS", exact: true })
+        .click();
+    await expect(page.getByTestId("store-qris-preview")).toBeVisible();
+
+    await ensureShift(page);
+    const dialog = page.getByRole("dialog");
+    await page
+        .getByRole("searchbox", {
+            name: "Cari produk, layanan, atau barcode",
+            exact: true,
+        })
+        .fill("Browser fixture 1");
+    await page
+        .getByRole("button", { name: /^BR Browser fixture 1 Rp/ })
+        .click();
+    await page.getByRole("button", { name: /^Lanjut pembayaran/ }).click();
+    await choosePayment(dialog, "QRIS toko (manual)");
+    const qris = dialog.getByRole("img", {
+        name: "QRIS toko untuk dipindai pelanggan",
+    });
+    await expect(qris).toBeVisible();
+    await expect
+        .poll(() => qris.evaluate((img) => img.naturalWidth))
+        .toBeGreaterThan(0);
+    await page.screenshot({
+        path: testInfo.outputPath("store-qris-pay-390.png"),
+        fullPage: true,
+        animations: "disabled",
+    });
+    await dialog
+        .getByRole("button", { name: "Sudah dibayar", exact: true })
+        .click();
+    await expect(
+        dialog.getByRole("heading", {
+            name: "Transaksi berhasil.",
+            exact: true,
+        }),
+    ).toBeVisible();
+    expect(errors).toEqual([]);
+});
+
+test("one invoice can be paid with cash and store QRIS together", async ({
+    page,
+}) => {
+    const errors = [];
+    page.on("pageerror", (error) => errors.push(error.message));
+    await signIn(page);
+    await page.goto("/products/create");
+    await page.locator("#product-name").fill("Kopi bayar gabungan QA");
+    await page.locator("#sell-price").fill("10000");
+    await page.getByLabel("Gunakan stok", { exact: true }).uncheck();
+    await page
+        .getByRole("button", { name: "Simpan katalog", exact: true })
+        .click();
+    await expect(page).toHaveURL(/\/products$/);
+    await ensureShift(page);
+    const dialog = page.getByRole("dialog");
+    await page
+        .getByRole("searchbox", {
+            name: "Cari produk, layanan, atau barcode",
+            exact: true,
+        })
+        .fill("Kopi bayar gabungan QA");
+    await page
+        .getByRole("button", { name: /^KO Kopi bayar gabungan QA/ })
+        .click();
+    await page.getByRole("button", { name: /^Lanjut pembayaran/ }).click();
+    await choosePayment(dialog, "Beberapa metode");
+    const split = dialog.getByTestId("split-payment");
+    await split.getByLabel("Nominal bagian 1").fill("4000");
+    await split.getByRole("button", { name: "Sisa" }).nth(1).click();
+    await expect(split.getByLabel("Nominal bagian 2")).toHaveValue("Rp 6.000");
+    await expect(dialog.getByTestId("store-qris-pay")).toContainText("6.000");
+    const confirm = dialog.getByRole("button", {
+        name: "Konfirmasi pembayaran",
+        exact: true,
+    });
+    await expect(confirm).toBeDisabled();
+    await dialog.getByTestId("split-confirm").check();
+    await confirm.click();
+    await expect(
+        dialog.getByRole("heading", {
+            name: "Transaksi berhasil.",
+            exact: true,
+        }),
+    ).toBeVisible();
+    const parts = dialog.getByTestId("receipt-payment-parts");
+    await expect(parts).toContainText("Tunai");
+    await expect(parts).toContainText("QRIS toko (manual)");
+    expect(errors).toEqual([]);
+});
+
+test("tables are placed on a drawn floor plan and picked from it at the till", async ({
+    page,
+}, testInfo) => {
+    const errors = [];
+    page.on("pageerror", (error) => errors.push(error.message));
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await signIn(page);
+    await page.goto("/business");
+    await page
+        .locator('input[name="business_modules[]"][value="food"]')
+        .check();
+    await page
+        .getByRole("button", { name: "Simpan pengaturan usaha", exact: true })
+        .click();
+    await page.goto("/tables");
+    const bulk = page.getByTestId("table-bulk");
+    await bulk.getByLabel("Jumlah", { exact: true }).fill("3");
+    await bulk.getByRole("button", { name: "Tambah", exact: true }).click();
+    await expect(page.getByTestId("floor-plan-table")).toHaveCount(3);
+
+    await page.getByTestId("plan-edit").click();
+    const first = page.getByRole("button", { name: /^Meja 01/ });
+    const before = await first.boundingBox();
+    await page.mouse.move(before.x + 10, before.y + 10);
+    await page.mouse.down();
+    await page.mouse.move(before.x + 260, before.y + 180, { steps: 8 });
+    await page.mouse.up();
+    const after = await first.boundingBox();
+    expect(after.x - before.x).toBeGreaterThan(150);
+    await page.getByTestId("plan-save").click();
+    await expect(page.getByTestId("plan-edit")).toBeVisible();
+    await page.screenshot({
+        path: testInfo.outputPath("floor-plan-desktop.png"),
+        animations: "disabled",
+    });
+
+    await page.reload();
+    const saved = await page
+        .getByRole("button", { name: /^Meja 01/ })
+        .boundingBox();
+    expect(Math.abs(saved.x - after.x)).toBeLessThan(4);
+
+    await ensureShift(page);
+    await page.getByRole("radio", { name: "Di tempat", exact: true }).click();
+    await page.getByTestId("pos-table").click();
+    const dialog = page.getByRole("dialog");
+    await expect(dialog.getByTestId("floor-plan")).toBeVisible();
+    await page.screenshot({
+        path: testInfo.outputPath("floor-plan-pos.png"),
+        animations: "disabled",
+    });
+    await dialog.getByRole("button", { name: /^Meja 02/ }).click();
+    await expect(page.getByTestId("pos-table")).toContainText("Meja 02");
+    expect(errors).toEqual([]);
 });

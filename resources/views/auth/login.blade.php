@@ -1,11 +1,11 @@
 <x-guest-layout>
     @section('title', 'Masuk ke GrowPOS')
-    <x-auth.shell :showcase="true" heading="Lebih fokus pada bisnis. Lebih sedikit pekerjaan manual."
+    <x-auth.shell :showcase="true" heading="Toko sudah buka. Ayo mulai jualan."
         description="Mulai dari transaksi hingga laporan, semua terhubung dalam satu workspace.">
         <div x-data="{ showPassword: false, submitting: false, capsLock: false }" @keydown.window="capsLock = $event.getModifierState('CapsLock')">
-            <p class="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary-600">SELAMAT DATANG KEMBALI</p>
-            <h1 class="font-heading text-4xl font-semibold tracking-[-0.055em] text-ink-900">Masuk ke akun Anda.</h1>
-            <p class="mt-3 mb-8 text-sm leading-6 text-ink-700">Lanjutkan pekerjaan Anda di GrowPOS.</p>
+            <p class="mb-3 text-sm font-medium text-primary-600">Selamat datang kembali</p>
+            <h1 class="font-heading text-4xl font-semibold tracking-[-0.055em] text-ink-900">Masuk ke tokomu.</h1>
+            <p class="mt-3 mb-8 text-sm leading-6 text-ink-700">Kasir, stok, dan laporanmu sudah menunggu.</p>
             @if (request('expired'))
                 <p role="alert" class="p-3 mb-5 text-sm border rounded-xl border-amber-200 bg-amber-50 text-amber-800">
                     Sesi Anda telah berakhir. Silakan masuk kembali.</p>
@@ -55,7 +55,7 @@
                     perangkat ini</label>
                 <button type="submit" :aria-disabled="submitting.toString()"
                     :class="submitting ? 'cursor-wait opacity-60' : ''"
-                    class="flex w-full items-center justify-center rounded-xl bg-primary-600 px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-primary-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"><span
+                    class="flex w-full items-center justify-center rounded-xl bg-brand-forest px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-brand-forest-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"><span
                         x-text="submitting ? 'Sedang masuk...' : 'Masuk ke GrowPOS'"></span><span class="ml-2"
                         aria-hidden="true">→</span></button>
             </form>

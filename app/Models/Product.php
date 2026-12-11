@@ -14,7 +14,7 @@ class Product extends Model
     use BelongsToTenant, HasFactory;
 
     protected $fillable = [
-        'base_unit', 'allow_fraction', 'price_tiers',
+        'base_unit', 'allow_fraction', 'price_tiers', 'group_prices',
         'requires_preparation',
         'tenant_id',
         'category_id',
@@ -22,6 +22,10 @@ class Product extends Model
         'barcode',
         'product_name',
         'type',
+        'duration_minutes',
+        'commission_percent',
+        'package_service_id',
+        'package_sessions',
         'image',
         'cost_price',
         'sell_price',
@@ -35,6 +39,7 @@ class Product extends Model
     protected $casts = [
         'allow_fraction' => 'boolean',
         'price_tiers' => 'array',
+        'group_prices' => 'array',
         'is_active' => 'boolean',
         'requires_preparation' => 'boolean',
         'manage_stock' => 'boolean',
@@ -59,7 +64,7 @@ class Product extends Model
 
     public function tenant()
     {
-        return $this->belongsTo(Tenant::class);
+        return $this->belongsTo(Tenant::class)->withTrashed();
     }
 
     public function category()
@@ -70,6 +75,17 @@ class Product extends Model
     public function units()
     {
         return $this->hasMany(ProductUnit::class);
+    }
+
+    /** Harga khusus untuk grup pelanggan (mis. Reseller); null bila tidak ada. */
+    public function groupPrice(?string $group): ?int
+    {
+        if (! $group) {
+            return null;
+        }
+        $row = collect($this->group_prices ?? [])->first(fn ($row) => is_array($row) && isset($row['group'], $row['price']) && mb_strtolower(trim($row['group'])) === mb_strtolower(trim($group)));
+
+        return $row ? (int) $row['price'] : null;
     }
 
     public function variants()

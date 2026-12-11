@@ -5,7 +5,7 @@
 
         <!-- Header Halaman -->
         <x-page-header>
-            <h1 class="font-heading font-bold text-2xl md:text-[28px] text-ink-900 leading-tight">
+            <h1 class="tracking-[-0.03em] font-heading font-semibold text-2xl md:text-[28px] text-ink-900 leading-tight">
                 Pajak &amp; loyalitas
             </h1>
             <p class="mt-1 text-xs font-body md:text-sm text-ink-700">
@@ -59,6 +59,36 @@
                         <span class="absolute font-mono text-xs right-3 top-3 text-ink-400">%</span>
                     </div>
                 </div>
+
+                @if (auth()->user()->tenant?->hasModule('food'))
+                    <!-- Service charge (kuliner) -->
+                    <div class="pt-5 mt-6 border-t border-border-200" data-testid="service-charge-settings">
+                        <div class="flex items-center justify-between p-4 mb-4 border rounded-md bg-surface-100 border-border-200">
+                            <div>
+                                <h4 class="text-xs font-semibold font-heading text-ink-900">Service charge</h4>
+                                <p class="font-body text-[11px] text-ink-700 mt-0.5">
+                                    Biaya layanan dari total setelah diskon. Pajak dihitung dari total plus service charge, dan keduanya tampil terpisah di struk.
+                                </p>
+                            </div>
+                            <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                                <input aria-label="Aktifkan service charge" type="checkbox" name="service_charge_active" value="1"
+                                    {{ ($settings['service_charge_active'] ?? '0') == '1' ? 'checked' : '' }} class="sr-only peer">
+                                <div
+                                    class="w-11 h-6 bg-border-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-border-200 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-600">
+                                </div>
+                            </label>
+                        </div>
+                        <label for="field-service_charge_percentage" class="block font-body text-xs font-semibold text-ink-900 mb-1.5">
+                            Tarif service charge (%)
+                        </label>
+                        <div class="relative max-w-xs">
+                            <input id="field-service_charge_percentage" type="number" name="service_charge_percentage" value="{{ $settings['service_charge_percentage'] ?? '5' }}"
+                                min="0" max="30" step="0.1"
+                                class="w-full pl-3 pr-8 font-mono text-xs font-semibold transition-all border rounded-sm outline-none h-11 text-ink-900 bg-surface-0 border-border-200 focus:border-primary-600 focus:ring-2 focus:ring-primary-100">
+                            <span class="absolute font-mono text-xs right-3 top-3 text-ink-400">%</span>
+                        </div>
+                    </div>
+                @endif
             </div>
 
             <!-- Section 2: Poin loyalitas pelanggan -->
@@ -213,12 +243,59 @@
             <!-- Submit Button Bar -->
             <div class="flex items-center justify-end p-4 border rounded-lg shadow-sm bg-surface-0 border-border-200">
                 <button type="submit"
-                    class="inline-flex items-center justify-center gap-2 px-6 text-xs font-semibold text-white transition-colors rounded-md shadow-sm h-11 bg-primary-600 hover:bg-primary-700 active:bg-primary-900 font-body md:text-sm">
+                    class="inline-flex items-center justify-center gap-2 px-6 text-xs font-semibold text-white transition-colors rounded-md shadow-sm h-11 bg-brand-forest hover:bg-brand-forest-hover active:bg-brand-forest-hover font-body md:text-sm">
                     <x-icon class="text-xs fa-solid fa-check" />
                     <span>Simpan Semua Pengaturan</span>
                 </button>
             </div>
         </form>
+
+        <!-- QRIS milik toko -->
+        <section id="qris-toko" class="p-6 mt-4 border rounded-lg shadow-sm bg-surface-0 border-border-200" data-testid="store-qris-settings">
+            <div class="flex items-center gap-2.5 pb-4 mb-5 border-b border-border-200">
+                <div class="flex items-center justify-center w-8 h-8 text-xs font-bold rounded-md bg-primary-50 text-primary-600 font-heading">
+                    <x-icon class="text-xs fa-solid fa-qrcode" />
+                </div>
+                <div>
+                    <h3 class="text-base font-semibold font-heading text-ink-900">QRIS toko</h3>
+                    <p class="text-xs text-ink-700 mt-0.5">Gratis untuk semua paket. Unggah QRIS milik toko (GoPay, ShopeePay, bank, dan lainnya). Uang masuk langsung ke rekening toko, GrowPOS hanya mencatat pembayarannya.</p>
+                </div>
+            </div>
+
+            @error('qris_image')
+                <p class="p-3 mb-4 text-xs rounded-md bg-red-50 text-semantic-danger" role="alert">{{ $message }}</p>
+            @enderror
+
+            <div class="grid gap-5 sm:grid-cols-[180px_1fr] items-start">
+                <div class="flex items-center justify-center w-full p-2 border rounded-md aspect-square border-border-200 bg-surface-100">
+                    @if ($storeQrisUrl)
+                        <img src="{{ $storeQrisUrl }}" alt="QRIS toko saat ini" class="object-contain w-full h-full" data-testid="store-qris-preview">
+                    @else
+                        <p class="px-3 text-xs text-center text-ink-700">Belum ada gambar QRIS.</p>
+                    @endif
+                </div>
+                <div class="space-y-4">
+                    <form action="{{ route('settings.qris.update') }}" method="POST" enctype="multipart/form-data" class="space-y-3">
+                        @csrf
+                        <label for="field-qris_image" class="block text-xs font-semibold text-ink-900">{{ $storeQrisUrl ? 'Ganti gambar QRIS' : 'Unggah gambar QRIS' }}</label>
+                        <input id="field-qris_image" type="file" name="qris_image" accept="image/png,image/jpeg,image/webp" required
+                            class="block w-full text-xs text-ink-700 file:mr-3 file:h-10 file:px-4 file:rounded-md file:border-0 file:bg-surface-100 file:text-ink-900 file:font-semibold">
+                        <p class="text-[11px] text-ink-700">PNG, JPG, atau WEBP, maksimal 2 MB. Foto atau tangkapan layar QRIS yang jelas dan tidak terpotong.</p>
+                        <button type="submit" class="inline-flex items-center justify-center gap-2 px-5 text-xs font-semibold text-white rounded-md h-10 bg-brand-forest hover:bg-brand-forest-hover">
+                            <x-icon class="text-xs fa-solid fa-upload" /> {{ $storeQrisUrl ? 'Ganti QRIS' : 'Simpan QRIS' }}
+                        </button>
+                    </form>
+                    @if ($storeQrisUrl)
+                        <form action="{{ route('settings.qris.destroy') }}" method="POST" onsubmit="return confirm('Hapus gambar QRIS toko? Kasir tidak akan melihat QRIS ini lagi.')">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="text-xs font-semibold text-semantic-danger hover:underline">Hapus gambar QRIS</button>
+                        </form>
+                    @endif
+                    <p class="text-[11px] text-ink-700">QRIS otomatis yang langsung tercatat lunas tetap tersedia di paket Growth.</p>
+                </div>
+            </div>
+        </section>
     </div>
 
     <!-- Script Dynamic Help Label -->

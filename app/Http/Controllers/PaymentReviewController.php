@@ -10,9 +10,7 @@ class PaymentReviewController extends Controller
 {
     public function index()
     {
-        $orders = Order::where('payment_method', 'midtrans')->where('payment_status', 'unpaid')
-            ->where(fn ($query) => $query->where('payment_attention', true)->orWhere('order_status', 'pending'))
-            ->oldest()->paginate(25);
+        $orders = Order::needsPaymentReview()->oldest()->paginate(25);
 
         return view('payments.review', compact('orders'));
     }

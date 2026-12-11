@@ -22,7 +22,7 @@ class WorkspaceNavigationTest extends PosTestCase
 
         $this->assertSame(1, $nav->length);
         $this->assertSame(1, $xpath->query('//header//button[@aria-label="Buka navigasi"][@aria-controls="business-sidebar"]')->length);
-        foreach (['Ringkasan', 'Jualan', 'Kelola usaha', 'Uang', 'Laporan'] as $label) {
+        foreach (['Ringkasan', 'Jualan', 'Pelanggan & promo', 'Katalog & stok', 'Uang', 'Laporan', 'Pengaturan usaha'] as $label) {
             $this->assertStringContainsString($label, $nav->item(0)->textContent);
         }
         foreach (['Riwayat transaksi', 'Promo', 'Shift kasir', 'Katalog', 'Persediaan', 'Pelanggan', 'Dapur', 'Pengerjaan jasa'] as $label) {
@@ -89,7 +89,7 @@ class WorkspaceNavigationTest extends PosTestCase
 
         $this->assertNotNull($nav);
         $this->assertStringContainsString('overflow-y-auto', $nav->getAttribute('class'));
-        $this->assertSame(1, $xpath->query('//nav[@aria-label="Navigasi usaha"]//section[@aria-label="Kelola usaha"]')->length);
+        $this->assertSame(1, $xpath->query('//nav[@aria-label="Navigasi usaha"]//section[@aria-label="Katalog & stok"]')->length);
         $this->assertSame(1, $xpath->query('//nav[@aria-label="Navigasi usaha"]//a[contains(@href, "/inventory")][@aria-current="page"]')->length);
     }
 

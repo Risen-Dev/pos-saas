@@ -16,9 +16,14 @@ class ReconcilePayments extends Command
     public function handle(MidtransGateway $gateway, OrderPaymentService $payments): int
     {
         $limit = max(1, min(500, (int) $this->option('limit')));
+        // Pending or flagged QRIS, plus QRIS cancelled in the last six hours: the customer may still
+        // have paid the code. References older than three days are left to the manual review page,
+        // so one broken reference cannot keep failing the scheduler forever.
         $orders = Order::withoutGlobalScopes()->where('payment_method', 'midtrans')->where('payment_status', 'unpaid')
-            ->where(fn ($query) => $query->where('order_status', 'pending')->orWhere('payment_attention', true))
-            ->where('created_at', '<', now()->subMinute())->orderBy('updated_at')->limit($limit)->get();
+            ->where(fn ($query) => $query->where('order_status', 'pending')->orWhere('payment_attention', true)
+                ->orWhere(fn ($voided) => $voided->where('order_status', 'cancelled')->where('created_at', '>=', now()->subHours(6))->where('updated_at', '<', now()->subMinutes(10))))
+            ->where('created_at', '<', now()->subMinute())->where('created_at', '>=', now()->subDays(3))
+            ->orderBy('updated_at')->limit($limit)->get();
         $errors = 0;
         foreach ($orders as $order) {
             try {

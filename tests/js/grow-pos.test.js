@@ -302,3 +302,32 @@ test("manual payment network failure keeps verified payload for explicit retry o
     assert.equal(pos.queue.length, 0);
     assert.equal(pos.modal, "receipt");
 });
+
+test("store QRIS: pressing Sudah dibayar confirms the exact amount online, never offline", async () => {
+    const pos = terminal();
+    pos.method = "qris_manual";
+    pos.shift = { id: 1 };
+    pos.cart = [
+        { id: 1, quantity: 1, price: 15000, discount: 0, addon_ids: [] },
+    ];
+    let payload;
+    pos.request = async (url, method, data) => {
+        payload = data;
+        return {
+            order_id: 3,
+            payment_method: "qris_manual",
+            payment_status: "paid",
+        };
+    };
+    navigator.onLine = false;
+    await pos.submit();
+    assert.equal(payload, undefined);
+    assert.equal(pos.manualConfirmed, false);
+    navigator.onLine = true;
+    await pos.submit();
+    assert.equal(payload.payment_method, "qris_manual");
+    assert.equal(payload.payment_status, "paid");
+    assert.equal(payload.paid_amount, 15000);
+    assert.equal(payload.manual_confirmed, true);
+    assert.equal(pos.modal, "receipt");
+});

@@ -14,8 +14,8 @@ class CashierWorkspaceTest extends PosTestCase
         $cashier->tenant->update(['business_type' => 'cafe', 'business_modules' => ['goods', 'food', 'services']]);
         $this->actingAs($cashier);
 
-        $expectedLabels = ['Kasir', 'Dapur', 'Riwayat', 'Shift', 'Jasa'];
-        foreach (['/pos' => 'Kasir', '/kitchen' => 'Dapur', '/services' => 'Jasa'] as $url => $activeLabel) {
+        $expectedLabels = ['Jual', 'Riwayat', 'Shift', 'Dapur', 'Meja', 'Pengerjaan jasa', 'Booking'];
+        foreach (['/pos' => 'Jual', '/kitchen' => 'Dapur', '/tables' => 'Meja', '/services' => 'Pengerjaan jasa', '/bookings' => 'Booking'] as $url => $activeLabel) {
             $response = $this->get($url)->assertOk();
             $dom = new DOMDocument;
             @$dom->loadHTML($response->getContent());
@@ -24,12 +24,12 @@ class CashierWorkspaceTest extends PosTestCase
 
             $this->assertSame(1, $navigation->length, $url);
             $nav = $navigation->item(0);
-            $cashierGroup = $xpath->query('.//*[@role="group" and @aria-label="Kasir dan dapur"]', $nav);
-            $operationsGroup = $xpath->query('.//*[@role="group" and @aria-label="Riwayat, shift, dan jasa"]', $nav);
+            $cashierGroup = $xpath->query('.//*[@role="group" and @aria-label="Penjualan dan shift"]', $nav);
+            $operationsGroup = $xpath->query('.//*[@role="group" and @aria-label="Pesanan berjalan"]', $nav);
             $this->assertSame(1, $cashierGroup->length, $url);
             $this->assertSame(1, $operationsGroup->length, $url);
-            $this->assertSame(['Kasir', 'Dapur'], array_map(static fn ($item) => trim($item->textContent), iterator_to_array($xpath->query('.//a | .//span[@aria-disabled="true"]', $cashierGroup->item(0)))), $url);
-            $this->assertSame(['Riwayat', 'Shift', 'Jasa'], array_map(static fn ($item) => trim($item->textContent), iterator_to_array($xpath->query('.//a | .//span[@aria-disabled="true"]', $operationsGroup->item(0)))), $url);
+            $this->assertSame(['Jual', 'Riwayat', 'Shift'], array_map(static fn ($item) => trim($item->textContent), iterator_to_array($xpath->query('.//a | .//span[@aria-disabled="true"]', $cashierGroup->item(0)))), $url);
+            $this->assertSame(['Dapur', 'Meja', 'Pengerjaan jasa', 'Booking'], array_map(static fn ($item) => trim($item->textContent), iterator_to_array($xpath->query('.//a | .//span[@aria-disabled="true"]', $operationsGroup->item(0)))), $url);
             $labels = [];
             foreach ($xpath->query('.//a | .//span[@aria-disabled="true"]', $nav) as $item) {
                 $labels[] = trim($item->textContent);
@@ -43,13 +43,13 @@ class CashierWorkspaceTest extends PosTestCase
         }
     }
 
-    public function test_cashier_navigation_keeps_the_same_disabled_module_items_on_every_page(): void
+    public function test_cashier_navigation_leaves_out_modules_the_business_does_not_use(): void
     {
         $cashier = $this->shop('kasir');
         $cashier->tenant->update(['business_modules' => ['goods']]);
         $this->actingAs($cashier);
 
-        $expectedLabels = ['Kasir', 'Dapur', 'Riwayat', 'Shift', 'Jasa'];
+        $expectedLabels = ['Jual', 'Riwayat', 'Shift'];
         foreach (['/pos', '/kitchen', '/services'] as $url) {
             $response = $this->get($url)->assertOk();
             $dom = new DOMDocument;
@@ -64,7 +64,7 @@ class CashierWorkspaceTest extends PosTestCase
                 $labels[] = trim($item->textContent);
             }
             $this->assertSame($expectedLabels, $labels, $url);
-            $this->assertSame(2, $xpath->query('.//span[@aria-disabled="true"]', $nav)->length, $url);
+            $this->assertSame(0, $xpath->query('.//span[@aria-disabled="true"]', $nav)->length, $url);
             $this->assertSame(0, $xpath->query('.//a[contains(@href, "/kitchen") or contains(@href, "/services")]', $nav)->length, $url);
         }
     }
@@ -83,7 +83,8 @@ class CashierWorkspaceTest extends PosTestCase
             ->assertOk()
             ->assertSee('Pengerjaan Jasa')
             ->assertSee('Navigasi kasir')
-            ->assertSee('Kasir')
+            ->assertSee('Jual')
+            ->assertSee('Pengerjaan jasa')
             ->assertSee('Riwayat')
             ->assertSee('Shift')
             ->assertSee('/pos?panel=history')

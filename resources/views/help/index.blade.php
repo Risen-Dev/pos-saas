@@ -1,14 +1,14 @@
 <x-app-layout>
     @section('title', 'Panduan usaha')
-    <div class="[max-width:1280px] [margin:auto] p-7 [color:#18372d] max-[701px]:[padding:20px_16px]">
+    <div class="[max-width:1280px] [margin:auto] p-7 text-ink-900 max-[701px]:[padding:20px_16px]">
         <x-page-header>
             <div>
-                <div class="[font-size:11px] font-bold [letter-spacing:0.14em] uppercase [color:#647c72]">TEMAN
+                <div class="text-[11px] font-bold tracking-[0.14em] uppercase text-pos-muted">TEMAN
                     OPERASIONALMU</div>
                 <h1
-                    class="[font-size:clamp(24px,_3vw,_34px)] font-bold [letter-spacing:-0.04em] [line-height:1.2] [margin:8px_0]">
+                    class="[font-size:clamp(24px,_3vw,_34px)] font-semibold [letter-spacing:-0.04em] [line-height:1.2] [margin:8px_0]">
                     Panduan singkat GrowPOS.</h1>
-                <p class="[color:#65796f] [font-size:13px] [line-height:1.6]">Jawaban yang bisa langsung dipakai saat
+                <p class="text-pos-muted text-[13px] leading-[1.6]">Jawaban yang bisa langsung dipakai saat
                     usaha sedang beroperasi.</p>
             </div>
         </x-page-header>
@@ -27,21 +27,21 @@
         ['Transfer & QRIS toko', 'Pilih metode manual hanya setelah dana masuk diperiksa di rekening/aplikasi toko. Pembayaran ini tidak menambah uang laci atau saldo pencairan GrowPOS. QRIS otomatis mengikuti konfirmasi provider.'],
         ['Tambah stok cepat', 'Buka Stok, cari barang, lalu isi jumlah masuk dan modal per satuan dasar jika diketahui. Modal diperbarui sebagai rata-rata. Pembayaran pembelian tunai dicatat terpisah di Kas & Pengeluaran.'],
         ['Tutup penjualan', 'Selesaikan sinkronisasi di setiap perangkat terlebih dahulu. Hitung uang fisik, masukkan ke dialog tutup penjualan, dan periksa selisih. Kas shift memperhitungkan penjualan tunai, cicilan yang diterima, refund, dan pengeluaran.'],
-        ['Data dan biaya langganan', 'Katalog dapat diekspor dari Mulai berjualan; laporan tersedia di menu Laporan. Harga, masa berlaku, dan batas paket tercantum pada halaman Langganan. Nilai penjualan QRIS dan saldo pencairan berbeda jika ada komisi platform.'],
+        ['Data dan biaya langganan', 'Katalog dapat diekspor dari Mulai berjualan; laporan tersedia di menu Laporan. Harga, masa berlaku, dan batas paket tercantum pada halaman Langganan. GrowPOS tidak mengambil komisi dari QRIS; saldo pencairan QRIS otomatis hanya dikurangi biaya payment gateway (Midtrans) bila dikenakan.'],
     ] as [$title, $body])
                 <details
                     class="bg-white [border:1px_solid_#e1e9e4] rounded-lg [padding:22px] [box-shadow:0_2px_5px_#17392c03] max-[701px]:[padding:18px]">
                     <summary class="font-semibold cursor-pointer">{{ $title }}</summary>
-                    <p class="[color:#65796f] [font-size:13px] [line-height:1.6] mt-3">{{ $body }}</p>
+                    <p class="text-pos-muted text-[13px] leading-[1.6] mt-3">{{ $body }}</p>
                 </details>
             @endforeach
         </div>
         <div class="flex flex-wrap items-center gap-3 mt-6"><a
-                class="inline-flex items-center justify-center gap-2 min-h-11 [padding:10px_17px] [border:1px_solid_#dae4dd] rounded-md bg-white [color:#234a3b] [font-size:13px] font-semibold cursor-pointer hover:[background:#f1f7f3] disabled:[opacity:0.45] disabled:cursor-wait focus-visible:[outline:3px_solid_#90b9a5] focus-visible:[outline-offset:3px] ![background:#17694d] !text-white ![border-color:#17694d] hover:![background:#12523d]"
+                class="inline-flex items-center justify-center gap-2 min-h-11 [padding:10px_17px] [border:1px_solid_#dae4dd] rounded-md bg-white text-ink-700 text-[13px] font-semibold cursor-pointer hover:bg-primary-50 disabled:[opacity:0.45] disabled:cursor-wait focus-visible:[outline:3px_solid_#90b9a5] focus-visible:[outline-offset:3px] !bg-brand-forest !text-white !border-brand-forest hover:!bg-brand-forest-hover"
                 href="{{ route('getting-started') }}">Mulai berjualan</a><a
-                class="inline-flex items-center justify-center gap-2 min-h-11 [padding:10px_17px] [border:1px_solid_#dae4dd] rounded-md bg-white [color:#234a3b] [font-size:13px] font-semibold cursor-pointer hover:[background:#f1f7f3] disabled:[opacity:0.45] disabled:cursor-wait focus-visible:[outline:3px_solid_#90b9a5] focus-visible:[outline-offset:3px]"
+                class="inline-flex items-center justify-center gap-2 min-h-11 [padding:10px_17px] [border:1px_solid_#dae4dd] rounded-md bg-white text-ink-700 text-[13px] font-semibold cursor-pointer hover:bg-primary-50 disabled:[opacity:0.45] disabled:cursor-wait focus-visible:[outline:3px_solid_#90b9a5] focus-visible:[outline-offset:3px]"
                 href="{{ route('billing.index') }}">Lihat paket & batas penggunaan</a></div>
-        <p class="[color:#65796f] [font-size:13px] [line-height:1.6] mt-6">Butuh bantuan?
+        <p class="text-pos-muted text-[13px] leading-[1.6] mt-6">Butuh bantuan?
             @if (filled(config('launch.support_email')))
                 <a class="app-inline-link"
                     href="mailto:{{ config('launch.support_email') }}">{{ config('launch.support_email') }}</a>.

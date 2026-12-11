@@ -1,0 +1,1 @@
+@include('errors.layout', ['code' => 503, 'title' => 'Sedang ada pembaruan singkat.', 'message' => 'GrowPOS sedang diperbarui dan akan kembali dalam beberapa menit. Muat ulang halaman ini sebentar lagi.', 'retry' => true])

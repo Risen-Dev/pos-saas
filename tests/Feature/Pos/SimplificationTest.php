@@ -22,7 +22,7 @@ class SimplificationTest extends PosTestCase
     public function test_first_setup_and_additional_business_have_distinct_pages_and_safe_entry_points(): void
     {
         $new = User::factory()->create(['role' => 'admin']);
-        $this->actingAs($new)->get('/setup-business')->assertOk()->assertSee('BISNIS PERTAMA')->assertDontSee('Sudah punya akun');
+        $this->actingAs($new)->get('/setup-business')->assertOk()->assertSee('Bisnis pertama')->assertDontSee('Sudah punya akun');
         $this->get('/tenants/create')->assertRedirect(route('tenants.create'));
         $owner = $this->shop();
         $this->actingAs($owner);

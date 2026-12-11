@@ -1,15 +1,15 @@
 <x-guest-layout>
     @section('title', 'Buat Akun GrowPOS')
-    <x-auth.shell :showcase="true" eyebrow="START YOUR JOURNEY" heading="Mulai bisnis lebih teratur, dari hari pertama."
-        description="Buat akun dan siapkan workspace untuk operasional usaha Anda.">
+    <x-auth.shell :showcase="true" eyebrow="Daftar gratis" heading="Dari catatan di buku tulis ke kasir digital, hari ini."
+        description="Tanpa instalasi dan tanpa alat khusus. Cukup browser di perangkat yang sudah kamu punya.">
         <div x-data="{ password: '', confirmation: '', showPassword: false, showConfirmation: false, submitting: false }">
-            <p class="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary-600">MULAI DENGAN GROWPOS</p>
-            <h1 class="font-heading text-4xl font-semibold tracking-[-0.055em]">Buat akun baru.</h1>
-            <p class="mt-3 text-sm mb-7 text-ink-700">Beberapa langkah untuk memulai bisnis yang lebih rapi.</p>
+            <p class="mb-3 text-sm font-medium text-primary-600">Gratis, tanpa kartu kredit</p>
+            <h1 class="font-heading text-4xl font-semibold tracking-[-0.055em]">Buat akun GrowPOS.</h1>
+            <p class="mt-3 text-sm mb-7 text-ink-700">Dua langkah singkat, lalu kasirmu siap dipakai.</p>
             @if (Route::has('auth.google'))
                 <a href="{{ route('auth.google') }}"
                     class="flex items-center justify-center w-full gap-3 px-4 py-3 text-sm font-semibold transition border rounded-xl border-border-200 hover:bg-surface-100"><span
-                        class="font-bold text-[#4285F4]">
+                        class="font-bold text-pos-muted">
                         <svg class="w-5 h-5" viewBox="0 0 48 48" aria-hidden="true">
                             <path fill="#EA4335"
                                 d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" />
@@ -58,7 +58,7 @@
                 </div>
                 <button type="submit"
                     :disabled="submitting || (password.length > 0 && (password.length < 8 || confirmation !== password))"
-                    class="mt-2 w-full rounded-xl bg-primary-600 px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-primary-700 disabled:opacity-60"><span
+                    class="mt-2 w-full rounded-xl bg-brand-forest px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-brand-forest-hover disabled:opacity-60"><span
                         x-text="submitting ? 'Membuat akun...' : 'Buat akun GrowPOS →'"></span></button>
             </form>
             <p class="mt-6 text-sm text-center text-ink-700">Sudah punya akun? <a href="{{ route('login') }}"

@@ -10,12 +10,12 @@ use Illuminate\Validation\ValidationException;
 class RecipeStock
 {
     // Called inside the checkout/settlement transaction; stored quantities are immutable snapshots.
-    public function deduct(int $tenantId, array $quantities, ?Order $order = null): void
+    public function deduct(int $tenantId, array $quantities, ?Order $order = null, bool $allowNegative = false): void
     {
         ksort($quantities);
         foreach ($quantities as $id => $quantity) {
             $material = Material::withoutGlobalScopes()->where('tenant_id', $tenantId)->lockForUpdate()->find($id);
-            if (! $material || $material->stock < $quantity) {
+            if (! $material || (! $allowNegative && $material->stock < $quantity)) {
                 throw ValidationException::withMessages(['items' => 'Bahan baku '.($material?->name ?? 'menu').' tidak mencukupi.']);
             }
             $before = $material->stock;

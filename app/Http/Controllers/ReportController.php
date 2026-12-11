@@ -46,13 +46,11 @@ class ReportController extends Controller
         ];
 
         // 3. Breakdown Metode Pembayaran (Cash vs QRIS) -> Solusi Error $paymentMethods
-        $paymentMethods = Order::select('payment_method', DB::raw('SUM(grand_total) as total_amount'))
-            ->selectRaw("SUM(CASE WHEN payment_method = 'midtrans' THEN ROUND(grand_total * ?, 0) ELSE 0 END) as platform_fee", [config('platform.commission_rate', 0.015)])
+        // Nota beberapa metode dipecah per baris pembayarannya (tunai, transfer, QRIS toko).
+        $paymentMethods = app(\App\Services\PaymentBreakdown::class)->fromOrders(Order::query()
             ->where('tenant_id', $tenantId)
             ->where('payment_status', 'paid')->where('order_status', 'completed')
-            ->whereBetween(DB::raw('COALESCE(sold_at, created_at)'), [$startDate.' 00:00:00', $endDate.' 23:59:59'])
-            ->groupBy('payment_method')
-            ->get();
+            ->whereBetween(DB::raw('COALESCE(sold_at, created_at)'), [$startDate.' 00:00:00', $endDate.' 23:59:59']));
 
         // Unknown historic costs stay unknown; current catalog prices never rewrite history.
         // Join the filtered orders directly. A whereIn(subquery) here can fail on

@@ -2,6 +2,56 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * GrowPOS design tokens: satu-satunya sumber warna.
+ * Nilai berupa kanal RGB agar modifier opacity Tailwind (bg-pos-primary/10) tetap jalan.
+ */
+@layer base {
+    :root {
+        --gp-canvas: 243 242 236;
+        --gp-surface: 255 255 255;
+        --gp-surface-hover: 246 245 240;
+        --gp-forest: 12 42 32;
+        --gp-forest-hover: 22 74 55;
+        --gp-lime: 200 241 105;
+        --gp-lime-soft: 238 246 224;
+        --gp-green-50: 241 245 238;
+        --gp-green-100: 225 236 219;
+        --gp-green-500: 46 138 95;
+        --gp-green-600: 30 107 74;
+        --gp-ink: 16 32 26;
+        --gp-ink-soft: 63 82 73;
+        --gp-muted: 84 101 92;
+        --gp-subtle: 102 115 108;
+        --gp-placeholder: 138 150 143;
+        --gp-line: 226 225 216;
+        --gp-line-strong: 207 206 196;
+        --gp-warning: 240 147 43;
+        --gp-warning-soft: 255 241 218;
+        --gp-warning-ink: 138 75 6;
+        --gp-danger: 196 56 48;
+        --gp-danger-soft: 253 236 234;
+        --gp-danger-ink: 162 50 37;
+        --gp-info: 59 130 196;
+    }
+
+    body {
+        font-feature-settings: "ss01", "cv11";
+        letter-spacing: -0.005em;
+    }
+
+    .font-mono,
+    kbd {
+        font-variant-numeric: tabular-nums;
+    }
+
+    h1,
+    h2,
+    h3 {
+        letter-spacing: -0.02em;
+    }
+}
+
 @layer components {
     .pos-button {
         @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-pos-border bg-white px-4 text-sm font-semibold text-pos-ink transition-colors hover:bg-pos-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pos-focus disabled:cursor-not-allowed disabled:opacity-50;
@@ -11,6 +61,57 @@
 
     .pos-button-primary {
         @apply border-pos-primary bg-pos-primary text-white hover:bg-pos-primary-hover;
+    }
+
+    /* Chip kategori kasir. */
+    .pos-chip {
+        @apply inline-flex h-10 shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-pos-border bg-white px-4 text-sm font-semibold text-pos-ink transition-colors hover:border-pos-border-hover hover:bg-pos-hover;
+    }
+
+    .pos-chip-active {
+        @apply border-brand-forest bg-brand-forest text-white hover:border-brand-forest hover:bg-brand-forest-hover;
+    }
+
+    /* Segmented control (jenis pesanan). */
+    .pos-segment {
+        @apply flex min-h-10 flex-1 items-center justify-center rounded-[9px] px-2 text-[13px] font-semibold text-pos-muted transition-colors hover:text-pos-ink;
+    }
+
+    .pos-segment-active {
+        @apply bg-white text-pos-ink shadow-sm;
+    }
+
+    /* Kartu produk: angkat sedikit saat hover, tekan saat klik. */
+    .pos-product-card {
+        transition:
+            transform 160ms ease,
+            box-shadow 160ms ease,
+            border-color 160ms ease;
+    }
+
+    .pos-product-card:hover {
+        transform: translateY(-2px);
+    }
+
+    .pos-product-card:active {
+        transform: scale(0.98);
+    }
+
+    .pos-tile {
+        @apply flex h-[92px] items-center justify-center overflow-hidden text-[26px] font-semibold tracking-tight;
+    }
+
+    .pos-kbd {
+        @apply rounded-md border px-1.5 py-0.5 font-mono text-[11px] font-medium;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .pos-product-card,
+        .pos-product-card:hover,
+        .pos-product-card:active {
+            transform: none;
+            transition: none;
+        }
     }
 
     .pos-form-label {
@@ -24,11 +125,11 @@
     }
 
     .pos-payment-choice {
-        @apply flex min-h-11 cursor-pointer items-center justify-between gap-2 rounded-lg border border-pos-border bg-white px-3 py-2 text-sm font-semibold text-pos-ink transition-colors;
+        @apply flex min-h-12 cursor-pointer items-center justify-between gap-2 rounded-md border-[1.5px] border-pos-border bg-white px-3 py-2 text-sm font-semibold text-pos-ink transition-colors hover:border-pos-border-hover;
     }
 
     .pos-payment-radio:checked + .pos-payment-choice {
-        @apply border-pos-primary bg-pos-primary-soft text-pos-primary;
+        @apply border-brand-forest bg-brand-lime-soft text-brand-forest;
     }
 
     .pos-payment-radio:focus-visible + .pos-payment-choice {
@@ -50,6 +151,28 @@
     .pos-payment-radio:checked + .pos-payment-choice .pos-payment-check {
         display: inline-flex;
     }
+}
+
+/* Warna tile per kategori (dipilih dinamis lewat Alpine, jadi di luar @layer agar tidak di-purge). */
+.pos-tone-0 {
+    background: #e7efe4;
+    color: #2e6b4c;
+}
+.pos-tone-1 {
+    background: #f5e9da;
+    color: #8a4b06;
+}
+.pos-tone-2 {
+    background: #eee9f5;
+    color: #5b4a8a;
+}
+.pos-tone-3 {
+    background: #e3eef3;
+    color: #2f5e73;
+}
+.pos-tone-4 {
+    background: #f3e6e9;
+    color: #8a3a4d;
 }
 
 .content-card {
@@ -141,13 +264,45 @@
     width: 34%;
     height: 3px;
     content: "";
-    background: linear-gradient(90deg, #12845f, #56c69b);
+    border-radius: 0 999px 999px 0;
+    background: linear-gradient(
+        90deg,
+        rgb(var(--gp-green-500)),
+        rgb(var(--gp-lime))
+    );
+    box-shadow: 0 0 12px rgb(var(--gp-lime) / 0.6);
     transform-origin: left;
     animation: growpos-navigation-progress 1s ease-in-out infinite alternate;
 }
 
+/* Halaman lama meredup selama halaman baru dimuat, jadi perpindahan terasa halus tanpa menunggu. */
 #app-content > [data-page-context] {
-    animation: growpos-content-enter 150ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    transition:
+        opacity 160ms ease,
+        transform 160ms ease;
+    animation: growpos-content-enter 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+#app-content[busy] > [data-page-context] {
+    opacity: 0.55;
+    transform: translateY(2px);
+}
+
+#app-content[data-skeleton] > [data-page-context] {
+    visibility: hidden;
+}
+
+.growpos-page-skeleton {
+    animation: growpos-content-enter 200ms ease both;
+}
+
+.turbo-progress-bar {
+    height: 3px;
+    background: linear-gradient(
+        90deg,
+        rgb(var(--gp-green-500)),
+        rgb(var(--gp-lime))
+    );
 }
 
 @keyframes growpos-navigation-progress {
@@ -161,16 +316,77 @@
 
 @keyframes growpos-content-enter {
     from {
-        opacity: 0.75;
+        opacity: 0;
+        transform: translateY(6px);
     }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* Blok halaman dan kartu muncul bergantian. */
+@keyframes growpos-rise {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.growpos-enter {
+    animation: growpos-rise 460ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: var(--enter-delay, 0ms);
+}
+
+/* Splash screen */
+.growpos-splash {
+    animation: growpos-splash-fallback 1ms 2600ms forwards;
+}
+
+.growpos-splash-seen .growpos-splash {
+    display: none;
+}
+
+.growpos-splash-mark {
+    animation: growpos-rise 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Hero landing disembunyikan dulu lalu dianimasikan GSAP; cadangan jika skrip gagal. */
+.growpos-js [data-hero-enter],
+.growpos-js [data-hero-preview],
+.growpos-js [data-hero-float] {
+    opacity: 0;
+    animation: growpos-reveal-fallback 1ms 3200ms forwards;
+}
+
+@keyframes growpos-reveal-fallback {
     to {
         opacity: 1;
     }
 }
 
-[data-motion-item][data-motion-state="visible"] {
-    animation: growpos-card-enter 260ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
-    animation-delay: var(--motion-delay, 0ms);
+.growpos-splash-bar {
+    animation: growpos-splash-bar 900ms cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@keyframes growpos-splash-bar {
+    from {
+        transform: translateX(-110%);
+    }
+    to {
+        transform: translateX(260%);
+    }
+}
+
+@keyframes growpos-splash-fallback {
+    to {
+        opacity: 0;
+        visibility: hidden;
+    }
 }
 
 [data-dialog],
@@ -206,7 +422,7 @@
     display: block;
     flex: 1 1 260px;
     max-width: 420px;
-    color: #536b5e;
+    color: rgb(var(--gp-muted));
     font-size: 12px;
     font-weight: 600;
 }
@@ -218,11 +434,11 @@
     width: 100%;
     min-height: 48px;
     margin-top: 7px;
-    border: 1px solid #dce5de;
+    border: 1px solid rgb(var(--gp-line));
     border-radius: 11px;
     background: #f8faf8;
     padding: 11px 13px;
-    color: #18372d;
+    color: rgb(var(--gp-ink));
     font: inherit;
     font-size: 14px;
     font-weight: 500;
@@ -234,7 +450,7 @@
 
 .configure-field > input::placeholder,
 .configure-field > textarea::placeholder {
-    color: #8a9a91;
+    color: rgb(var(--gp-muted));
     font-weight: 400;
 }
 
@@ -258,7 +474,7 @@
     width: 100%;
     min-width: 270px;
     border-collapse: collapse;
-    color: #465d51;
+    color: rgb(var(--gp-ink-soft));
     font-size: 12px;
     text-align: left;
 }
@@ -272,7 +488,7 @@
 
 .configure-table th {
     background: #f7faf8;
-    color: #718278;
+    color: rgb(var(--gp-muted));
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 0.04em;
@@ -284,12 +500,12 @@
 }
 
 .configure-table-name {
-    color: #18372d;
+    color: rgb(var(--gp-ink));
     font-weight: 600;
 }
 
 .configure-table-empty {
-    color: #8a9a91;
+    color: rgb(var(--gp-muted));
 }
 
 .configure-delete-button {
@@ -340,7 +556,7 @@
 
 .configure-modal-header h2 {
     margin: 0;
-    color: #18372d;
+    color: rgb(var(--gp-ink));
     font-size: 20px;
     font-weight: 700;
     letter-spacing: -0.025em;
@@ -348,7 +564,7 @@
 
 .configure-modal-header p {
     margin: 5px 0 0;
-    color: #75867b;
+    color: rgb(var(--gp-muted));
     font-size: 13px;
 }
 
@@ -358,10 +574,10 @@
     height: 38px;
     flex: 0 0 auto;
     place-items: center;
-    border: 1px solid #dce5de;
+    border: 1px solid rgb(var(--gp-line));
     border-radius: 10px;
     background: #fff;
-    color: #536b5e;
+    color: rgb(var(--gp-muted));
     font-size: 22px;
     line-height: 1;
 }
@@ -390,14 +606,14 @@
 }
 
 .configure-button-secondary {
-    border: 1px solid #dce5de;
+    border: 1px solid rgb(var(--gp-line));
     background: #fff;
-    color: #40594c;
+    color: rgb(var(--gp-ink-soft));
 }
 
 .configure-button-primary {
-    border: 1px solid #17694d;
-    background: #17694d;
+    border: 1px solid rgb(var(--gp-forest));
+    background: rgb(var(--gp-forest));
     color: #fff;
 }
 
@@ -414,7 +630,12 @@
 .growpos-skeleton {
     display: block;
     border-radius: 0.375rem;
-    background: linear-gradient(100deg, #e8ece9 25%, #f5f7f5 42%, #e8ece9 60%);
+    background: linear-gradient(
+        100deg,
+        rgb(var(--gp-line) / 0.7) 25%,
+        rgb(var(--gp-canvas)) 42%,
+        rgb(var(--gp-line) / 0.7) 60%
+    );
     background-size: 200% 100%;
     animation: growpos-skeleton-shimmer 1.25s ease-in-out infinite;
 }
@@ -434,9 +655,23 @@
         animation: none !important;
     }
 
-    [data-motion-item][data-motion-state="pending"] {
+    [data-motion-item][data-motion-state="pending"],
+    .growpos-motion [data-motion-item][data-motion-state="pending"] {
         opacity: 1;
         transform: none;
+    }
+
+    .growpos-js [data-hero-enter],
+    .growpos-js [data-hero-preview],
+    .growpos-js [data-hero-float] {
+        opacity: 1;
+    }
+
+    .growpos-enter,
+    .growpos-splash-mark,
+    .growpos-splash-bar,
+    #app-content > [data-page-context] {
+        animation: none !important;
     }
 
     [data-motion-item][data-motion-state="visible"],
@@ -559,7 +794,7 @@
 
 .skip-link:focus {
     transform: translateY(0);
-    outline: 3px solid theme("colors.accent.500");
+    outline: 2px solid rgb(var(--gp-lime));
     outline-offset: 2px;
 }
 
@@ -622,8 +857,16 @@ select[size="1"]:not([multiple]) {
 .app-action-link:focus-visible,
 .app-inline-link:focus-visible,
 button:focus-visible {
-    outline: 3px solid theme("colors.accent.500");
+    outline: 2px solid rgb(var(--gp-green-500));
     outline-offset: 2px;
+}
+
+/* Tekan terasa: tombol sedikit mengecil saat diklik. */
+button:not(:disabled):active,
+a.rounded-md:active,
+a.rounded-lg:active,
+a.rounded-xl:active {
+    transform: scale(0.98);
 }
 
 button {

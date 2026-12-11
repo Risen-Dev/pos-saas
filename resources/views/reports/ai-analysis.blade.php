@@ -53,11 +53,11 @@
                 <x-page-header split>
                     <div class="flex items-center gap-3">
                         <div
-                            class="flex items-center justify-center w-10 h-10 text-lg text-white rounded-md shadow-sm bg-primary-600 shrink-0">
+                            class="flex items-center justify-center w-10 h-10 text-lg text-white rounded-md shadow-sm bg-brand-forest shrink-0">
                             <x-icon class="fa-solid fa-brain" />
                         </div>
                         <div>
-                            <h1 class="text-xl font-bold leading-tight font-heading md:text-2xl text-ink-900">
+                            <h1 class="tracking-[-0.03em] text-xl font-semibold leading-tight font-heading md:text-2xl text-ink-900">
                                 Smart AI Advisor & Assistant
                             </h1>
                             <p class="font-body text-xs text-ink-700 mt-0.5">
@@ -70,7 +70,7 @@
                     <div class="flex items-center gap-2 shrink-0">
                         <span
                             class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-primary-100 text-primary-700">
-                            <span class="w-2 h-2 rounded-full bg-primary-600 animate-pulse"></span>
+                            <span class="w-2 h-2 rounded-full bg-brand-forest animate-pulse"></span>
                             AI Engine Active
                         </span>
                     </div>
@@ -80,8 +80,8 @@
                 @isset($dataCukup)
                     @if (!$dataCukup)
                         <div
-                            class="flex items-center gap-2 p-3 mb-6 text-xs text-blue-800 border border-blue-200 rounded-lg bg-blue-50">
-                            <x-icon class="text-blue-500 fa-solid fa-circle-info" />
+                            class="flex items-center gap-2 p-3 mb-6 text-xs text-primary-900 border border-primary-100 rounded-lg bg-primary-50">
+                            <x-icon class="text-primary-500 fa-solid fa-circle-info" />
                             <span>Data transaksi Anda masih terbatas. Insight AI di bawah ini bersifat indikatif dan akan
                                 semakin akurat seiring bertambahnya transaksi.</span>
                         </div>
@@ -165,7 +165,7 @@
                             @isset($growthPercent)
                                 @if ($growthPercent !== null)
                                     <p
-                                        class="mt-1 font-mono text-base font-semibold md:text-lg {{ $growthPercent >= 0 ? 'text-emerald-600' : 'text-red-600' }}">
+                                        class="mt-1 font-mono text-base font-semibold md:text-lg {{ $growthPercent >= 0 ? 'text-primary-600' : 'text-red-600' }}">
                                         {{ $growthPercent >= 0 ? '+' : '' }}{{ $growthPercent }}%
                                     </p>
                                 @else
@@ -176,7 +176,7 @@
                             @endisset
                         </div>
                         <div
-                            class="flex items-center justify-center w-8 h-8 text-xs rounded-md shrink-0 {{ isset($growthPercent) && $growthPercent !== null && $growthPercent < 0 ? 'bg-red-100 text-red-700' : 'bg-emerald-100 text-emerald-700' }}">
+                            class="flex items-center justify-center w-8 h-8 text-xs rounded-md shrink-0 {{ isset($growthPercent) && $growthPercent !== null && $growthPercent < 0 ? 'bg-red-100 text-red-700' : 'bg-primary-100 text-primary-600' }}">
                             <x-icon
                                 class="fa-solid {{ isset($growthPercent) && $growthPercent !== null && $growthPercent < 0 ? 'fa-arrow-trend-down' : 'fa-arrow-trend-up' }}" />
                         </div>
@@ -213,7 +213,7 @@
                     <!-- Left Panel: AI Executive Analysis Report -->
                     <div
                         class="flex flex-col overflow-hidden border rounded-lg shadow-sm lg:col-span-7 bg-surface-0 border-border-200">
-                        <div class="h-1 bg-primary-600"></div>
+                        <div class="h-1 bg-brand-forest"></div>
 
                         <div class="flex-1 p-5 md:p-6">
                             <div class="flex items-center justify-between pb-3 mb-4 border-b border-border-200">
@@ -248,7 +248,7 @@
                         <div class="flex items-center justify-between p-4 border-b bg-surface-100 border-border-200">
                             <div class="flex items-center gap-2.5">
                                 <div
-                                    class="flex items-center justify-center w-8 h-8 text-xs font-bold text-white rounded-full bg-primary-600">
+                                    class="flex items-center justify-center w-8 h-8 text-xs font-bold text-white rounded-full bg-brand-forest">
                                     <x-icon class="fa-solid fa-robot" />
                                 </div>
                                 <div>
@@ -318,7 +318,7 @@
 
                                     <div class="p-3 rounded-lg border text-xs font-body leading-relaxed max-w-[80%] w-fit break-words"
                                         :class="msg.sender === 'user' ?
-                                            'bg-primary-600 text-white border-primary-600 rounded-tr-none' :
+                                            'bg-brand-forest text-white border-brand-forest rounded-tr-none' :
                                             'bg-surface-100 text-ink-900 border-border-200 rounded-tl-none'">
                                         <p x-text="msg.text" class="whitespace-pre-line"></p>
                                         <span class="font-mono text-[9px] mt-1 block"
@@ -361,7 +361,7 @@
                                     class="flex-1 px-3 text-xs transition-all border rounded-sm outline-none h-11 font-body text-ink-900 placeholder-ink-400 bg-surface-0 border-border-200 focus:border-primary-600 focus:ring-2 focus:ring-primary-100">
 
                                 <button type="submit" :disabled="!inputQuery.trim() || isLoading"
-                                    class="flex items-center justify-center text-white transition-colors rounded-md h-11 w-11 bg-primary-600 hover:bg-primary-700 disabled:opacity-50 shrink-0">
+                                    class="flex items-center justify-center text-white transition-colors rounded-md h-11 w-11 bg-brand-forest hover:bg-brand-forest-hover disabled:opacity-50 shrink-0">
                                     <x-icon class="text-xs fa-solid fa-paper-plane" />
                                 </button>
                             </form>

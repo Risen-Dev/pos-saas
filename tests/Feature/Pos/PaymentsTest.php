@@ -36,10 +36,18 @@ class PaymentsTest extends PosTestCase
         $this->postJson('/api/midtrans/callback', $this->payload($order))->assertOk();
         $this->postJson('/midtrans/callback', $this->payload($order))->assertOk();
         $this->getJson('/orders/'.$order->id.'/check-status')->assertOk()->assertJsonPath('status', 'paid');
-        $this->assertEquals(9850, DB::table('tenant_wallets')->value('balance'));
+        $this->assertEquals(10000, DB::table('tenant_wallets')->value('balance'));
         $this->assertEquals(10000, $order->fresh()->paid_amount);
         $this->assertSame('pending', $order->fresh()->withdrawal_status);
         $this->assertEquals(9, $product->fresh()->stock);
+    }
+
+    public function test_wallet_deducts_only_the_configured_gateway_fee_never_a_growpos_commission(): void
+    {
+        config(['platform.qris_gateway_fee_rate' => 0.007]);
+        [$user, $product, $order] = $this->pendingOrder();
+        $this->postJson('/api/midtrans/callback', $this->payload($order))->assertOk();
+        $this->assertEquals(9930, DB::table('tenant_wallets')->value('balance'));
     }
 
     public function test_polling_then_webhook_credits_once(): void
@@ -49,7 +57,7 @@ class PaymentsTest extends PosTestCase
         $this->mock(MidtransGateway::class, fn ($mock) => $mock->shouldReceive('status')->once()->andReturn($payload));
         $this->getJson('/orders/'.$order->id.'/check-status')->assertOk()->assertJsonPath('status', 'paid');
         $this->postJson('/api/midtrans/callback', $payload)->assertOk();
-        $this->assertEquals(9850, DB::table('tenant_wallets')->value('balance'));
+        $this->assertEquals(10000, DB::table('tenant_wallets')->value('balance'));
     }
 
     public function test_repeated_expiry_restores_stock_once_and_never_reverses_paid_order(): void
@@ -118,7 +126,7 @@ class PaymentsTest extends PosTestCase
         });
         $this->actingAs($user)->postJson('/pos', $this->checkout($product, ['payment_method' => 'midtrans']))->assertOk()->assertJsonPath('payment_status', 'paid');
         $this->assertEquals(9, $product->fresh()->stock);
-        $this->assertEquals(9850, DB::table('tenant_wallets')->value('balance'));
+        $this->assertEquals(10000, DB::table('tenant_wallets')->value('balance'));
         $this->assertDatabaseCount('stock_movements', 1);
     }
 

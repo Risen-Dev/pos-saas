@@ -1,0 +1,1 @@
+@include('errors.layout', ['code' => 404, 'title' => 'Halaman tidak ditemukan.', 'message' => 'Tautannya mungkin salah ketik atau halamannya sudah dipindah. Cek lagi alamatnya, atau kembali ke halaman utama.'])

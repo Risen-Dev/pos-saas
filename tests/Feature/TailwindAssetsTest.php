@@ -21,24 +21,41 @@ class TailwindAssetsTest extends TestCase
 
     public function test_repeated_pos_palette_values_have_named_theme_tokens(): void
     {
+        $css = file_get_contents(resource_path('css/app.css'));
         $theme = file_get_contents(base_path('tailwind.config.js'));
         $posView = file_get_contents(resource_path('views/pos/index.blade.php'));
 
+        // Satu sumber warna: CSS variable --gp-* (kanal RGB) di app.css.
         foreach ([
-            'canvas: "#f5f7f3"',
-            'primary: "#17694d"',
-            'ink: "#234a3b"',
-            'muted: "#65796f"',
-            'border: "#dae4dd"',
-            'hover: "#f1f7f3"',
-            'focus: "#90b9a5"',
+            '--gp-canvas: 243 242 236;',
+            '--gp-forest: 12 42 32;',
+            '--gp-ink: 16 32 26;',
+            '--gp-muted: 84 101 92;',
+            '--gp-line: 226 225 216;',
+            '--gp-surface-hover: 246 245 240;',
+            '--gp-green-600: 30 107 74;',
+        ] as $token) {
+            $this->assertStringContainsString($token, $css);
+        }
+
+        // Tailwind hanya merujuk variable tersebut, bukan hex lepas.
+        $this->assertStringContainsString('rgb(var(--gp-${name}) / <alpha-value>)', $theme);
+        foreach ([
+            'canvas: tone("canvas")',
+            'primary: tone("forest")',
+            'ink: tone("ink")',
+            'muted: tone("muted")',
+            'border: tone("line")',
+            'hover: tone("surface-hover")',
+            'focus: tone("green-600")',
         ] as $token) {
             $this->assertStringContainsString($token, $theme);
         }
+        $this->assertDoesNotMatchRegularExpression('/#[0-9a-f]{6}\b/i', $theme);
 
         $this->assertStringContainsString('bg-pos-canvas', $posView);
         $this->assertStringContainsString('text-pos-primary', $posView);
-        $this->assertDoesNotMatchRegularExpression('/\[(?:color|background):#(?:f5f7f3|17694d|12523d|234a3b|18372d|65796f|536b5e|dae4dd|dce5de|f1f7f3|90b9a5)\]/i', $posView);
+        $this->assertDoesNotMatchRegularExpression('/\[(?:color|background):#(?:f3f2ec|0c2a20|164a37|10201a|5e7066|e2e1d8|f6f5f0|1e6b4a|f5f7f3|17694d|12523d|234a3b|18372d|65796f|536b5e|dae4dd|dce5de|f1f7f3|90b9a5)\]/i', $posView);
     }
 
     public function test_every_modal_pattern_has_open_and_close_motion(): void
@@ -81,6 +98,7 @@ class TailwindAssetsTest extends TestCase
             $printLayoutExceptions = [
                 resource_path('views/orders/print.blade.php'),
                 resource_path('views/products/label.blade.php'),
+                resource_path('views/kitchen/ticket.blade.php'),
             ];
 
             if (in_array($file->getPathname(), $printLayoutExceptions, true)) {

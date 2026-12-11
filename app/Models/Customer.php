@@ -22,6 +22,8 @@ class Customer extends Model
         'total_debt', // Pastikan ini ada jika Anda menambahkannya di migrasi
         'loyalty_card_token',
         'loyalty_member_code',
+        'price_group',
+        'credit_limit',
     ];
 
     protected $casts = [
@@ -30,7 +32,7 @@ class Customer extends Model
 
     public function tenant()
     {
-        return $this->belongsTo(Tenant::class);
+        return $this->belongsTo(Tenant::class)->withTrashed();
     }
 
     public function orders()

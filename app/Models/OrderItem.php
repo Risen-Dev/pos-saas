@@ -23,6 +23,8 @@ class OrderItem extends Model
         'note', 'addons', 'reserved_materials', 'unit_cost',
         'price',
         'subtotal',
+        'commission_amount',
+        'customer_package_id',
     ];
 
     protected $casts = ['allow_fraction' => 'boolean', 'requires_preparation' => 'boolean', 'addons' => 'array', 'reserved_materials' => 'array'];

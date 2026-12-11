@@ -66,6 +66,10 @@ Route::get('/loyalty/card/{token}', [LoyaltyCardController::class, 'show'])
     ->middleware('throttle:30,1')
     ->name('loyalty.card');
 
+// Struk digital untuk pelanggan: tautan bertanda tangan dari WhatsApp, tanpa login.
+Route::get('/struk/{order}', [\App\Http\Controllers\PublicReceiptController::class, 'show'])
+    ->middleware(['signed', 'throttle:60,1'])->whereNumber('order')->name('receipts.public');
+
 // Webhook Callback dari Midtrans
 Route::post('/midtrans/callback', [PaymentCallbackController::class, 'handleNotification'])
     ->name('midtrans.callback');
@@ -110,6 +114,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::middleware(['check.tenant', 'admin'])->group(function () {
         Route::get('/business', [BusinessProfileController::class, 'edit'])->name('business.edit');
         Route::put('/business', [BusinessProfileController::class, 'update'])->name('business.update');
+        Route::put('/business/kitchen-printer', [BusinessProfileController::class, 'kitchenPrinter'])->name('business.kitchen-printer');
+        Route::post('/business/kitchen-printer/token', [BusinessProfileController::class, 'kitchenBridgeToken'])->name('business.kitchen-printer.token');
+        Route::get('/business/kitchen-printer/bridge', [BusinessProfileController::class, 'kitchenBridgeScript'])->name('business.kitchen-printer.bridge');
     });
 
     Route::get('/getting-started', [GettingStartedController::class, 'index'])->middleware(['check.tenant', 'admin'])->name('getting-started');
@@ -160,11 +167,28 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::middleware(['check.tenant', EnsureSubscriptionIsActive::class])->group(function () {
 
         Route::view('/help', 'help.index')->name('help');
-        Route::view('/workspace/settings', 'workspace.settings')->middleware('manager')->name('workspace.settings');
+        Route::view('/workspace/settings', 'workspace.settings')->middleware('admin')->name('workspace.settings');
         Route::get('/services', [ServiceJobController::class, 'index'])->name('services.index');
         Route::patch('/services/{order}', [ServiceJobController::class, 'update'])->name('services.update');
+        Route::middleware("can:use-module,'services'")->group(function () {
+            Route::get('/bookings', [\App\Http\Controllers\BookingController::class, 'index'])->name('bookings.index');
+            Route::post('/bookings', [\App\Http\Controllers\BookingController::class, 'store'])->name('bookings.store');
+            Route::patch('/bookings/{booking}', [\App\Http\Controllers\BookingController::class, 'update'])->whereNumber('booking')->name('bookings.update');
+            Route::get('/service-commissions', [\App\Http\Controllers\ServiceCommissionController::class, 'index'])->middleware('manager')->name('services.commissions');
+            Route::patch('/service-commissions/rates', [\App\Http\Controllers\ServiceCommissionController::class, 'rates'])->middleware('manager')->name('services.commissions.rates');
+        });
         Route::get('/kitchen', [KitchenController::class, 'index'])->name('kitchen.index');
         Route::patch('/kitchen/{order}', [KitchenController::class, 'update'])->name('kitchen.update');
+        Route::middleware("can:use-module,'food'")->group(function () {
+            Route::get('/kitchen/{order}/ticket', [KitchenController::class, 'ticket'])->whereNumber('order')->name('kitchen.ticket');
+            Route::post('/kitchen/{order}/print', [KitchenController::class, 'reprint'])->whereNumber('order')->middleware('throttle:30,1')->name('kitchen.reprint');
+            Route::get('/tables', [\App\Http\Controllers\DiningTableController::class, 'index'])->name('tables.index');
+            Route::get('/tables/plan', [\App\Http\Controllers\DiningTableController::class, 'plan'])->name('tables.plan');
+            Route::patch('/tables/layout', [\App\Http\Controllers\DiningTableController::class, 'layout'])->middleware('manager')->name('tables.layout');
+            Route::patch('/tables/{table}/clear', [\App\Http\Controllers\DiningTableController::class, 'clear'])->whereNumber('table')->name('tables.clear');
+            Route::post('/tables', [\App\Http\Controllers\DiningTableController::class, 'store'])->middleware('manager')->name('tables.store');
+            Route::delete('/tables/{table}', [\App\Http\Controllers\DiningTableController::class, 'destroy'])->whereNumber('table')->middleware('manager')->name('tables.destroy');
+        });
         Route::middleware('admin')->group(function () {
             Route::post('/getting-started/sample', [GettingStartedController::class, 'sample'])->name('getting-started.sample');
             Route::post('/getting-started/import', [GettingStartedController::class, 'import'])->name('getting-started.import');
@@ -193,6 +217,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::resource('categories', CategoryController::class)->only(['index', 'store', 'destroy'])->middleware('manager');
         Route::get('/products/{product}/label', [ProductController::class, 'label'])->middleware('manager')->name('products.label');
         Route::resource('products', ProductController::class)->except(['show'])->middleware('manager');
+        Route::middleware(['manager', "can:use-module,'goods'"])->group(function () {
+            Route::get('/products/{product}/variant-matrix', [\App\Http\Controllers\VariantMatrixController::class, 'show'])->name('products.variant-matrix');
+            Route::post('/products/{product}/variant-matrix', [\App\Http\Controllers\VariantMatrixController::class, 'generate'])->name('products.variant-matrix.generate');
+            Route::patch('/products/{product}/variant-matrix', [\App\Http\Controllers\VariantMatrixController::class, 'update'])->name('products.variant-matrix.update');
+            Route::delete('/products/{product}/variant-matrix/{variant}', [\App\Http\Controllers\VariantMatrixController::class, 'destroy'])->name('products.variant-matrix.destroy');
+        });
         Route::resource('products.variants', ProductVariantController::class)->only(['store', 'update', 'destroy'])->middleware('manager');
 
         // --- MASTER DATA: BAHAN BAKU & INVENTORI ---
@@ -210,6 +240,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('/inventory/quick', [InventoryController::class, 'quick'])->middleware('manager')->name('inventory.quick');
         Route::post('/inventory/adjust', [InventoryController::class, 'adjust'])->middleware('manager')->name('inventory.adjust');
         Route::get('/inventory/history', [InventoryController::class, 'history'])->middleware('manager')->name('inventory.history');
+        Route::middleware(['manager', "can:use-module,'goods'"])->group(function () {
+            Route::get('/inventory/expiry', [InventoryController::class, 'expiry'])->name('inventory.expiry');
+            Route::patch('/inventory/batches/{batch}/clear', [InventoryController::class, 'clearBatch'])->whereNumber('batch')->name('inventory.batches.clear');
+        });
         Route::resource('stock-movements', StockMovementController::class)->only(['index'])->middleware('manager');
         Route::middleware('manager')->group(function () {
             Route::get('/purchases', [PurchaseOrderController::class, 'index'])->name('purchases.index');
@@ -225,8 +259,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         // --- CRM & CUSTOMERS (TERPROTEKSI: Khusus Growth & Scale) ---
         Route::middleware('can:feature-crm')->group(function () {
+            Route::get('/customers/debts', [\App\Http\Controllers\CustomerDebtController::class, 'index'])->name('customers.debts');
             Route::resource('customers', CustomerController::class)->only(['index', 'store', 'show', 'destroy']);
             Route::post('/customers/{customer}/loyalty/join', [CustomerController::class, 'joinLoyalty'])->name('customers.loyalty.join');
+            Route::patch('/customers/{customer}/terms', [CustomerController::class, 'terms'])->middleware('manager')->name('customers.terms');
             Route::post('/customers/api', [CustomerController::class, 'storeApi'])->name('customers.storeApi');
         });
 
@@ -235,6 +271,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         // --- KASIR & POS TERMINAL ---
         Route::get('/pos/customers/lookup', [CustomerController::class, 'lookup'])->middleware('throttle:60,1')->name('pos.customers.lookup');
+        Route::get('/pos/customers/{customer}/packages', [CustomerController::class, 'packages'])->whereNumber('customer')->middleware('throttle:120,1')->name('pos.customers.packages');
         Route::resource('pos', PosController::class)->only(['index', 'store']);
         Route::resource('orders', OrderController::class)->only(['index', 'show']);
         Route::resource('service-orders', ServiceOrderController::class)->only(['index', 'store', 'show', 'update', 'destroy'])->middleware('admin');
@@ -263,6 +300,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('/finance/settings', [FinanceController::class, 'updateSettings'])->middleware('can:manage-finance')->name('finance.settings');
 
         // --- LAPORAN OPERASIONAL & EXPORT ---
+        Route::get('/outlets', [\App\Http\Controllers\OutletReportController::class, 'index'])->middleware('admin')->name('outlets.index');
+        Route::post('/outlets/copy-catalog', [\App\Http\Controllers\OutletReportController::class, 'copyCatalog'])->middleware('admin')->name('outlets.copy-catalog');
+        Route::post('/outlets/stock-transfers', [\App\Http\Controllers\StockTransferController::class, 'store'])->middleware(['admin', 'throttle:30,1'])->name('outlets.stock-transfers');
         Route::get('/reports', [ReportController::class, 'index'])->middleware('manager')->name('reports.index');
         Route::get('/reports/export-excel', [ReportController::class, 'exportExcel'])->middleware('manager')->name('reports.export-excel');
         Route::get('/reports/exports', [ReportController::class, 'exportList'])->middleware('manager')->name('reports.exports-list');
@@ -282,6 +322,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
         // --- SISTEM PENGATURAN ---
         Route::resource('settings', SettingController::class)->only(['index', 'store'])->middleware('admin');
         Route::post('/settings/update-points', [SettingController::class, 'updatePoints'])->middleware('admin')->name('settings.update-points');
+        Route::post('/settings/qris', [SettingController::class, 'updateQris'])->middleware(['admin', 'throttle:20,1'])->name('settings.qris.update');
+        Route::delete('/settings/qris', [SettingController::class, 'destroyQris'])->middleware('admin')->name('settings.qris.destroy');
+        Route::get('/store-qris', [SettingController::class, 'showQris'])->name('store-qris.show');
     });
 });
 

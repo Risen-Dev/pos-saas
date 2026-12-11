@@ -16,7 +16,8 @@ class BillingPaymentService
     {
         return DB::transaction(function () use ($invoiceId, $payment) {
             $tenantId = Invoice::whereKey($invoiceId)->value('tenant_id');
-            $tenant = Tenant::whereKey($tenantId)->lockForUpdate()->firstOrFail();
+            // A payment for an archived business must still settle its invoice, not retry forever.
+            $tenant = Tenant::withTrashed()->whereKey($tenantId)->lockForUpdate()->firstOrFail();
             $invoice = Invoice::whereKey($invoiceId)->lockForUpdate()->firstOrFail();
             if (($payment['order_id'] ?? null) !== $invoice->invoice_number
                 || ! is_numeric($payment['gross_amount'] ?? null)

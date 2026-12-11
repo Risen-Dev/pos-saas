@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Order;
 use App\Models\User;
+use App\Services\ServiceCommission;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
@@ -34,6 +35,9 @@ class ServiceJobController extends Controller
             $next = ['queued' => 'working', 'working' => 'ready', 'ready' => 'completed'];
             abort_unless($order->service_status === $data['status'] || ($next[$order->service_status] ?? null) === $data['status'], 409, 'Status pengerjaan sudah berubah atau langkah dilewati.');
             $order->update(['service_status' => $data['status'], 'assigned_user_id' => $data['assigned_user_id'] ?? null, 'service_due_at' => $data['service_due_at'] ?? null]);
+            if ($order->wasChanged('assigned_user_id')) {
+                app(ServiceCommission::class)->apply($order);
+            }
         });
 
         return back()->with('success', 'Pengerjaan diperbarui. Status pembayaran tidak berubah.');

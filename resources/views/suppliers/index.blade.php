@@ -6,7 +6,7 @@
         <!-- Header Halaman & Action Button -->
         <x-page-header split>
             <div>
-                <h1 class="font-heading font-bold text-2xl md:text-[28px] text-ink-900 leading-tight">
+                <h1 class="tracking-[-0.03em] font-heading font-semibold text-2xl md:text-[28px] text-ink-900 leading-tight">
                     Pemasok
                 </h1>
                 <p class="mt-1 text-xs font-body md:text-sm text-ink-700">
@@ -16,7 +16,7 @@
 
             <!-- Button Primary: Height 44px, Radius-md (10px), Emerald Green -->
             <button onclick="openGrowposDialog('addPemasokModal')"
-                class="inline-flex items-center justify-center gap-2 px-5 text-xs font-semibold text-white transition-colors rounded-md shadow-sm h-11 bg-primary-600 hover:bg-primary-700 active:bg-primary-900 font-body md:text-sm shrink-0">
+                class="inline-flex items-center justify-center gap-2 px-5 text-xs font-semibold text-white transition-colors rounded-md shadow-sm h-11 bg-brand-forest hover:bg-brand-forest-hover active:bg-brand-forest-hover font-body md:text-sm shrink-0">
                 <x-icon class="text-xs fa-solid fa-truck-field" />
                 <span>Tambah Pemasok</span>
             </button>
@@ -58,7 +58,7 @@
                 class="flex items-center justify-between p-5 border rounded-lg shadow-sm bg-surface-0 border-border-200">
                 <div>
                     <span class="text-xs font-semibold tracking-wider uppercase font-body text-ink-700">Pemasok dengan tempo</span>
-                    <p class="mt-2 font-mono text-2xl font-semibold md:text-3xl text-accent-500">
+                    <p class="mt-2 font-mono text-2xl font-semibold md:text-3xl text-accent-700">
                         {{ $suppliers->filter(fn($s) => $s->term_of_payment > 0)->count() }}
                     </p>
                 </div>
@@ -124,7 +124,7 @@
                                 <td class="px-5 py-3">
                                     <div class="flex flex-col gap-0.5">
                                         <span class="font-mono text-xs text-ink-900 flex items-center gap-1.5">
-                                            <x-icon class="fa-brands fa-whatsapp text-semantic-success text-[11px]" />
+                                            <x-icon class="fa-brands fa-whatsapp text-primary-600 text-[11px]" />
                                             {{ $item->phone ?? 'Tidak ada WhatsApp' }}
                                         </span>
                                         @if ($item->bank_name)
@@ -249,7 +249,7 @@
                             Batal
                         </button>
                         <button type="submit"
-                            class="flex-1 text-xs font-semibold text-white transition-colors rounded-md shadow-sm h-11 bg-primary-600 hover:bg-primary-700 active:bg-primary-900 font-body">
+                            class="flex-1 text-xs font-semibold text-white transition-colors rounded-md shadow-sm h-11 bg-brand-forest hover:bg-brand-forest-hover active:bg-brand-forest-hover font-body">
                             Simpan Pemasok
                         </button>
                     </div>

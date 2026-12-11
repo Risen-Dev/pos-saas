@@ -6,6 +6,7 @@ use App\Models\Product;
 use App\Models\PurchaseOrder;
 use App\Models\Supplier;
 use App\Models\Tenant;
+use App\Services\ReorderSuggestion;
 use App\Services\RetailQuantity;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
@@ -28,7 +29,12 @@ class PurchaseOrderController extends Controller
         $suppliers = Supplier::where('tenant_id', $tenant)->where('is_active', true)->orderBy('name')->get();
         $products = Product::where('tenant_id', $tenant)->where('type', 'product')->where('manage_stock', true)->where('is_active', true)->orderBy('product_name')->get();
 
-        return view('purchases.create', compact('suppliers', 'products'));
+        // "Pesan ulang" from the stock page: prefill a draft with the low-stock items for one supplier.
+        // Nothing is saved until the owner reviews the form and presses "Simpan pesanan".
+        $reorderKey = $request->validate(['reorder' => ['nullable', 'string', 'regex:/^(none|\d+)$/']])['reorder'] ?? null;
+        $reorder = $reorderKey ? ReorderSuggestion::draft($tenant, $reorderKey) : null;
+
+        return view('purchases.create', compact('suppliers', 'products', 'reorder'));
     }
 
     public function store(Request $request)

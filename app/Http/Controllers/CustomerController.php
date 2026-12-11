@@ -18,13 +18,13 @@ class CustomerController extends Controller
         Gate::authorize('feature-crm');
         $data = $request->validate(['q' => 'nullable|string|max:100', 'selected' => 'nullable|integer|min:1']);
         $customers = Customer::where('tenant_id', auth()->user()->tenant_id)
-            ->select(['id', 'name', 'is_member', 'points', 'loyalty_member_code'])
+            ->select(['id', 'name', 'is_member', 'points', 'loyalty_member_code', 'price_group', 'credit_limit', 'total_debt'])
             ->withSum('loyaltyStampTransactions as stamp_balance', 'stamps_delta')
             ->when($data['q'] ?? '', fn ($query, $term) => $query->where(fn ($query) => $query->where('name', 'like', '%'.$term.'%')->orWhere('phone', 'like', '%'.$term.'%')->orWhere('loyalty_member_code', 'like', '%'.$term.'%')))
             ->orderBy('name')->limit(50)->get();
         if (! empty($data['selected']) && ! $customers->contains('id', (int) $data['selected'])) {
             $selected = Customer::where('tenant_id', auth()->user()->tenant_id)
-                ->select(['id', 'name', 'is_member', 'points', 'loyalty_member_code'])
+                ->select(['id', 'name', 'is_member', 'points', 'loyalty_member_code', 'price_group', 'credit_limit', 'total_debt'])
                 ->withSum('loyaltyStampTransactions as stamp_balance', 'stamps_delta')
                 ->find($data['selected']);
             if ($selected) {
@@ -33,6 +33,17 @@ class CustomerController extends Controller
         }
 
         return response()->json(['customers' => $customers->values()]);
+    }
+
+    /** Paket sesi jasa yang masih aktif milik satu pelanggan, untuk kasir. */
+    public function packages(int $customer)
+    {
+        Gate::authorize('feature-crm');
+        $packages = \App\Models\CustomerPackage::where('tenant_id', auth()->user()->tenant_id)->where('customer_id', $customer)
+            ->where('status', 'active')->where('sessions_left', '>', 0)->orderBy('id')
+            ->get(['id', 'name', 'service_product_id', 'sessions_left', 'sessions_total']);
+
+        return response()->json(['packages' => $packages]);
     }
 
     /**
@@ -168,6 +179,22 @@ class CustomerController extends Controller
             : null;
 
         return view('customers.show', compact('customer', 'orders', 'loyaltyActivity', 'loyaltyCardUrl', 'whatsappShareUrl', 'loyaltyProgramType', 'loyaltyBalance'));
+    }
+
+    /** Grup harga (mis. Reseller) dan batas maksimal bon pelanggan. */
+    public function terms(Request $request, Customer $customer)
+    {
+        abort_unless($customer->tenant_id === $request->user()->tenant_id, 403);
+        $data = $request->validate([
+            'price_group' => 'nullable|string|max:30',
+            'credit_limit' => 'nullable|integer|min:0|max:1000000000',
+        ]);
+        $customer->update([
+            'price_group' => filled($data['price_group'] ?? null) ? trim($data['price_group']) : null,
+            'credit_limit' => ($data['credit_limit'] ?? null) === null ? null : (int) $data['credit_limit'],
+        ]);
+
+        return back()->with('success', 'Grup harga dan batas bon tersimpan.');
     }
 
     public function joinLoyalty(Customer $customer)

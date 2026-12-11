@@ -4,7 +4,7 @@
     @php
         $kindMeta = [
             'sale' => ['label' => 'Penjualan', 'icon' => 'fa-receipt', 'badge' => 'bg-primary-50 text-primary-700'],
-            'payment' => ['label' => 'Pembayaran Bon', 'icon' => 'fa-hand-holding-dollar', 'badge' => 'bg-blue-50 text-blue-700'],
+            'payment' => ['label' => 'Pembayaran Bon', 'icon' => 'fa-hand-holding-dollar', 'badge' => 'bg-primary-50 text-primary-600'],
             'expense' => ['label' => 'Pengeluaran', 'icon' => 'fa-arrow-up-from-bracket', 'badge' => 'bg-red-50 text-semantic-danger'],
             'refund' => ['label' => 'Refund', 'icon' => 'fa-rotate-left', 'badge' => 'bg-accent-100 text-accent-700'],
         ];
@@ -17,7 +17,7 @@
                     <x-icon class="fa-solid fa-book-open" />
                     Operasional Kas
                 </div>
-                <h1 class="font-heading font-bold text-2xl md:text-[28px] text-ink-900 leading-tight">Kas & Pengeluaran</h1>
+                <h1 class="tracking-[-0.03em] font-heading font-semibold text-2xl md:text-[28px] text-ink-900 leading-tight">Kas & Pengeluaran</h1>
                 <p class="max-w-2xl mt-1 text-xs leading-relaxed font-body text-ink-700 md:text-sm">
                     Pantau uang tunai yang benar-benar bergerak pada shift. Penjualan, pembayaran bon, refund, dan pengeluaran tercatat dalam satu riwayat.
                 </p>
@@ -25,7 +25,7 @@
 
             <div class="flex flex-wrap gap-2">
                 <button type="button" onclick="openGrowposDialog('cashExpenseModal')"
-                    class="inline-flex items-center justify-center h-10 gap-2 px-4 text-xs font-semibold text-white transition-colors rounded-md bg-primary-600 hover:bg-primary-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600">
+                    class="inline-flex items-center justify-center h-10 gap-2 px-4 text-xs font-semibold text-white transition-colors rounded-md bg-brand-forest hover:bg-brand-forest-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600">
                     <x-icon class="fa-solid fa-plus" /> Catat pengeluaran
                 </button>
                 <a href="{{ route('shifts.index') }}"
@@ -193,7 +193,7 @@
                         <button type="button" data-dialog-close onclick="closeGrowposDialog('cashExpenseModal')"
                             class="h-10 px-4 text-xs font-semibold border rounded-md border-border-200 text-ink-700 hover:bg-surface-100">Batal</button>
                         <button type="submit" @disabled(!$currentShift)
-                            class="inline-flex items-center justify-center h-10 gap-2 px-4 text-xs font-semibold text-white transition-colors rounded-md bg-primary-600 hover:bg-primary-700 disabled:cursor-not-allowed disabled:opacity-50">
+                            class="inline-flex items-center justify-center h-10 gap-2 px-4 text-xs font-semibold text-white transition-colors rounded-md bg-brand-forest hover:bg-brand-forest-hover disabled:cursor-not-allowed disabled:opacity-50">
                             Simpan pengeluaran
                         </button>
                     </div>

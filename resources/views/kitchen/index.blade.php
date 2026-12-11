@@ -12,7 +12,7 @@
             'preparing' => [
                 'label' => 'Sedang Dibuat',
                 'icon' => 'fa-fire-burner',
-                'tone' => 'bg-blue-50 text-blue-700',
+                'tone' => 'bg-primary-50 text-primary-600',
                 'next' => 'ready',
                 'action' => 'Tandai Siap',
             ],
@@ -33,7 +33,7 @@
                     class="flex items-center gap-2 mb-2 text-[10px] font-bold tracking-widest uppercase text-primary-600">
                     <x-icon class="fa-solid fa-kitchen-set" /> Dapur & Bar
                 </div>
-                <h1 class="font-heading font-bold text-2xl md:text-[28px] text-ink-900">Antrean Produksi</h1>
+                <h1 class="tracking-[-0.03em] font-heading font-semibold text-2xl md:text-[28px] text-ink-900">Antrean Produksi</h1>
                 <p class="max-w-2xl mt-1 text-xs leading-relaxed text-ink-700 md:text-sm">Pesanan lunas yang membutuhkan
                     persiapan. Halaman diperbarui otomatis setiap 20 detik saat tidak sedang mengisi form.</p>
             </div>
@@ -76,13 +76,38 @@
                                                     class="mr-1 fa-regular fa-clock" />{{ $order->created_at->format('H:i') }}
                                                 · {{ $order->created_at->diffForHumans() }}</p>
                                         </div>
+                                        <div class="flex items-center gap-2 shrink-0">
+                                        <a href="{{ route('kitchen.ticket', $order) }}" target="_blank" rel="noopener" aria-label="Cetak tiket dapur #{{ $order->id }}"
+                                            class="inline-flex items-center justify-center w-8 h-8 transition-colors border rounded-md border-border-200 bg-surface-0 text-ink-700 hover:bg-surface-100"><x-icon class="fa-solid fa-print" /></a>
                                         <span
                                             class="px-2.5 py-1 text-[10px] font-semibold rounded-full bg-primary-50 text-primary-700 whitespace-nowrap">
                                             {{ $order->order_type === 'dine_in' ? 'Meja ' . ($order->table_number ?: '—') : ucwords(str_replace('_', ' ', $order->order_type)) }}
                                         </span>
+                                        </div>
                                     </div>
                                 </div>
 
+                                @php($print = $printStatuses[$order->id] ?? null)
+                                @if ($print)
+                                    <div @class(['flex flex-wrap items-center justify-between gap-2 px-4 py-2 text-xs border-b border-border-200',
+                                        'bg-primary-50 text-primary-700' => $print['status'] === 'printed',
+                                        'bg-surface-100 text-ink-700' => $print['status'] === 'waiting',
+                                        'bg-accent-100 text-accent-700' => in_array($print['status'], ['late', 'failed'], true)]) data-testid="kitchen-print-status">
+                                        <span>
+                                            @switch($print['status'])
+                                                @case('printed') Tercetak di printer dapur @break
+                                                @case('waiting') Dikirim ke printer dapur… @break
+                                                @case('late') Belum tercetak. Cek jembatan cetak atau cetak manual. @break
+                                                @default Gagal cetak{{ $print['error'] ? ': '.$print['error'] : '' }}. Cetak manual.
+                                            @endswitch
+                                        </span>
+                                        @if ($print['status'] !== 'waiting')
+                                            <form method="post" action="{{ route('kitchen.reprint', $order) }}">@csrf<button class="font-semibold underline">Kirim ulang</button></form>
+                                        @endif
+                                    </div>
+                                @elseif ($printerSettings['active'] && $printerSettings['host'])
+                                    <form method="post" action="{{ route('kitchen.reprint', $order) }}" class="px-4 py-2 text-xs border-b border-border-200">@csrf<button class="font-semibold underline text-ink-700">Kirim ke printer dapur</button></form>
+                                @endif
                                 <div class="p-4">
                                     <div class="space-y-3">
                                         @foreach ($order->items->filter(fn($item) => $item->requires_preparation !== 0 && $item->requires_preparation !== false) as $item)
@@ -119,7 +144,7 @@
                                         @csrf @method('PATCH')
                                         <input type="hidden" name="status" value="{{ $meta['next'] }}">
                                         <button
-                                            class="inline-flex items-center justify-center w-full h-10 gap-2 text-xs font-semibold text-white transition-colors rounded-md bg-primary-600 hover:bg-primary-700">{{ $meta['action'] }}
+                                            class="inline-flex items-center justify-center w-full h-10 gap-2 text-xs font-semibold text-white transition-colors rounded-md bg-brand-forest hover:bg-brand-forest-hover">{{ $meta['action'] }}
                                             <x-icon class="fa-solid fa-arrow-right" /></button>
                                     </form>
                                 </div>

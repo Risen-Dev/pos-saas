@@ -6,6 +6,7 @@ use App\Models\Product;
 use App\Models\StockMovement;
 use App\Models\Stocktake;
 use App\Models\Tenant;
+use App\Services\AuditTrail;
 use App\Services\RetailQuantity;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
@@ -84,6 +85,8 @@ class StocktakeController extends Controller
                 }
             }
             $stocktake->update(['status' => 'completed', 'completed_at' => now()]);
+            $changed = $stocktake->items->filter(fn ($line) => RetailQuantity::ticks($line->counted_quantity) !== RetailQuantity::ticks($line->system_quantity))->count();
+            app(AuditTrail::class)->record('stock.stocktake', 'Hitung stok #'.$stocktake->id.' selesai: '.$stocktake->items->count().' produk dihitung, '.$changed.' stoknya dikoreksi.', $stocktake->tenant_id);
             Cache::forget('tenant_'.$request->user()->tenant_id.'_products_pos');
         });
 

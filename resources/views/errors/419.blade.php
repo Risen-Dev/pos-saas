@@ -1,0 +1,1 @@
+@include('errors.layout', ['code' => 419, 'title' => 'Sesi sudah habis.', 'message' => 'Halaman ini terbuka terlalu lama sehingga demi keamanan perlu dimuat ulang. Data yang belum terkirim perlu diisi lagi.', 'retry' => true])

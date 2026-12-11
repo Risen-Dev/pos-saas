@@ -39,7 +39,7 @@
         <!-- Header Halaman & Tombol Tambah Bisnis -->
         <x-page-header split>
             <div>
-                <h1 class="font-heading font-bold text-2xl md:text-[28px] text-ink-900 leading-tight">
+                <h1 class="tracking-[-0.03em] font-heading font-semibold text-2xl md:text-[28px] text-ink-900 leading-tight">
                     Bisnis yang dikelola
                 </h1>
                 <p class="mt-1 text-xs font-body md:text-sm text-ink-700">
@@ -55,7 +55,7 @@
                 </button>
             @else
                 <a href="{{ route('tenants.add') }}"
-                    class="inline-flex items-center justify-center gap-2 px-5 text-xs font-semibold text-white transition-colors rounded-md shadow-sm h-11 bg-primary-600 hover:bg-primary-700 active:bg-primary-900 font-body md:text-sm shrink-0">
+                    class="inline-flex items-center justify-center gap-2 px-5 text-xs font-semibold text-white transition-colors rounded-md shadow-sm h-11 bg-brand-forest hover:bg-brand-forest-hover active:bg-brand-forest-hover font-body md:text-sm shrink-0">
                     <x-icon class="text-xs fa-solid fa-plus" />
                     <span>Tambah bisnis</span>
                 </a>
@@ -79,7 +79,7 @@
             <div class="p-5 border rounded-lg shadow-sm bg-surface-0 border-border-200">
                 <p class="text-xs font-semibold tracking-wider uppercase font-body text-ink-700">Pertumbuhan Bulan Ini
                 </p>
-                <p class="mt-2 font-mono text-2xl font-semibold md:text-3xl text-accent-500">
+                <p class="mt-2 font-mono text-2xl font-semibold md:text-3xl text-accent-700">
                     +{{ $tenants->where('created_at', '>=', now()->startOfMonth())->count() }}
                 </p>
             </div>
@@ -142,7 +142,7 @@
                                     @if (auth()->user()->tenant_id == $tenant->id)
                                         <span
                                             class="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-[11px] font-semibold text-primary-700 bg-primary-100 rounded-full">
-                                            <span class="w-1.5 h-1.5 rounded-full bg-primary-600 animate-pulse"></span>
+                                            <span class="w-1.5 h-1.5 rounded-full bg-brand-forest animate-pulse"></span>
                                             Aktif Digunakan
                                         </span>
                                     @else
@@ -173,9 +173,9 @@
                                         </a>
 
                                         <button type="button"
-                                            @click="showDeleteModal = true; deleteUrl = '{{ route('tenants.destroy', $tenant->id) }}'; tenantName = '{{ $tenant->name }}'"
+                                            @click="showDeleteModal = true; deleteUrl = '{{ route('tenants.destroy', $tenant->id) }}'; tenantName = {{ \Illuminate\Support\Js::from($tenant->name) }}"
                                             class="p-2 transition-colors rounded-md text-ink-700 hover:text-semantic-danger bg-surface-100 hover:bg-red-50"
-                                            title="Hapus Bisnis">
+                                            title="Arsipkan Bisnis">
                                             <x-icon class="text-xs fa-solid fa-trash-can" />
                                         </button>
                                     </div>
@@ -213,11 +213,12 @@
                 </div>
 
                 <div class="mb-6 text-center">
-                    <h3 class="text-lg font-semibold font-heading text-ink-900">Hapus bisnis?</h3>
+                    <h3 class="text-lg font-semibold font-heading text-ink-900">Arsipkan bisnis?</h3>
                     <p class="mt-2 text-xs leading-relaxed font-body text-ink-700">
-                        Apakah Anda yakin ingin menghapus <span class="font-semibold text-ink-900"
-                            x-text="tenantName"></span>? Seluruh data produk, kategori, dan histori transaksi bisnis ini
-                        akan terhapus secara permanen.
+                        <span class="font-semibold text-ink-900" x-text="tenantName"></span> tidak akan bisa
+                        dipakai lagi oleh Anda maupun pegawainya. Riwayat transaksi, stok, dan pencairan tetap tersimpan
+                        untuk keperluan laporan dan audit. Bisnis dengan saldo QRIS atau pencairan yang masih diproses
+                        tidak dapat diarsipkan.
                     </p>
                 </div>
 
@@ -232,7 +233,7 @@
                         @method('DELETE')
                         <button type="submit"
                             class="w-full px-4 text-xs font-semibold text-white transition-colors rounded-md h-11 bg-semantic-danger hover:bg-red-700 font-body">
-                            Ya, Hapus
+                            Ya, Arsipkan
                         </button>
                     </form>
                 </div>

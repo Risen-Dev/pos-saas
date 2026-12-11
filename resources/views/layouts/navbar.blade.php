@@ -1,5 +1,5 @@
 <header
-    class="z-30 flex items-center justify-between h-16 px-4 border-b md:px-6 lg:px-8 bg-surface-0 border-border-200 shrink-0">
+    class="z-30 flex items-center justify-between h-16 px-4 border-b md:px-6 lg:px-8 bg-pos-canvas/85 backdrop-blur border-pos-border shrink-0">
     <!-- Left Section: Mobile Menu Trigger & Global Search -->
     <div class="flex items-center flex-1 gap-3">
         <!-- Mobile Sidebar Toggle -->

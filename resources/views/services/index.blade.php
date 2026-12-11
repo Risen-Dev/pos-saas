@@ -9,15 +9,21 @@
         <x-page-header split>
             <div>
                 <div class="flex items-center gap-2 mb-2 text-[10px] font-bold tracking-widest uppercase text-primary-600"><x-icon class="fa-solid fa-screwdriver-wrench" /> Layanan Pelanggan</div>
-                <h1 class="font-heading font-bold text-2xl md:text-[28px] text-ink-900">Pengerjaan Jasa</h1>
+                <h1 class="tracking-[-0.03em] font-heading font-semibold text-2xl md:text-[28px] text-ink-900">Pengerjaan Jasa</h1>
                 <p class="max-w-2xl mt-1 text-xs leading-relaxed text-ink-700 md:text-sm">Tetapkan petugas, estimasi selesai, dan progres setiap order jasa. Status pengerjaan tidak mengubah status pembayaran.</p>
             </div>
-        <a href="{{ route('pos.index') }}" data-turbo-frame="app-content" class="inline-flex items-center justify-center h-10 gap-2 px-4 text-xs font-semibold text-white rounded-md shadow-sm bg-primary-600 hover:bg-primary-700"><x-icon class="fa-solid fa-plus" /> Transaksi Baru</a>
+        <div class="flex flex-wrap gap-2">
+            <a href="{{ route('bookings.index') }}" data-turbo-frame="app-content" class="inline-flex items-center justify-center h-10 gap-2 px-4 text-xs font-semibold border rounded-md border-border-200 bg-surface-0 text-ink-900 hover:bg-surface-100"><x-icon class="fa-solid fa-calendar-check" /> Booking</a>
+            @if (in_array(auth()->user()->role, ['admin', 'manager'], true))
+                <a href="{{ route('services.commissions') }}" data-turbo-frame="app-content" class="inline-flex items-center justify-center h-10 gap-2 px-4 text-xs font-semibold border rounded-md border-border-200 bg-surface-0 text-ink-900 hover:bg-surface-100"><x-icon class="fa-solid fa-hand-holding-dollar" /> Komisi</a>
+            @endif
+            <a href="{{ route('pos.index') }}" data-turbo-frame="app-content" class="inline-flex items-center justify-center h-10 gap-2 px-4 text-xs font-semibold text-white rounded-md shadow-sm bg-brand-forest hover:bg-brand-forest-hover"><x-icon class="fa-solid fa-plus" /> Transaksi Baru</a>
+        </div>
         </x-page-header>
 
         <div class="flex gap-2 pb-2 mb-6 overflow-x-auto">
             @foreach($labels as $key => $label)
-                <a href="{{ route('services.index', ['status' => $key]) }}" class="inline-flex items-center h-9 gap-2 px-3 text-xs font-semibold transition-colors border rounded-md whitespace-nowrap {{ $status === $key ? 'bg-primary-600 border-primary-600 text-white shadow-sm' : 'bg-surface-0 border-border-200 text-ink-700 hover:bg-surface-100' }}"><x-icon class="fa-solid {{ $icons[$key] }}" />{{ $label }}</a>
+                <a href="{{ route('services.index', ['status' => $key]) }}" class="inline-flex items-center h-9 gap-2 px-3 text-xs font-semibold transition-colors border rounded-md whitespace-nowrap {{ $status === $key ? 'bg-brand-forest border-brand-forest text-white shadow-sm' : 'bg-surface-0 border-border-200 text-ink-700 hover:bg-surface-100' }}"><x-icon class="fa-solid {{ $icons[$key] }}" />{{ $label }}</a>
             @endforeach
         </div>
 
@@ -52,7 +58,7 @@
                                 <div><label for="field-assigned_user_id" class="block mb-1 text-[10px] font-bold tracking-wider uppercase text-ink-400">Petugas</label><select id="field-assigned_user_id" name="assigned_user_id" class="w-full h-10 px-3 text-xs border rounded-md border-border-200 focus:border-primary-500 focus:ring-primary-500"><option value="">Belum ditugaskan</option>@foreach($staff as $person)<option value="{{ $person->id }}" @selected($order->assigned_user_id === $person->id)>{{ $person->name }}</option>@endforeach</select></div>
                                 <div><label for="field-status" class="block mb-1 text-[10px] font-bold tracking-wider uppercase text-ink-400">Status</label><select id="field-status" name="status" class="w-full h-10 px-3 text-xs border rounded-md border-border-200 focus:border-primary-500 focus:ring-primary-500"><option value="{{ $status }}">{{ $labels[$status] }}</option>@php($next = ['queued' => 'working', 'working' => 'ready', 'ready' => 'completed'][$status] ?? null)@if($next)<option value="{{ $next }}">{{ $labels[$next] }}</option>@endif</select></div>
                             </div>
-                            <button class="inline-flex items-center justify-center w-full h-10 gap-2 text-xs font-semibold text-white rounded-md bg-primary-600 hover:bg-primary-700"><x-icon class="fa-solid fa-floppy-disk" />Simpan Pengerjaan</button>
+                            <button class="inline-flex items-center justify-center w-full h-10 gap-2 text-xs font-semibold text-white rounded-md bg-brand-forest hover:bg-brand-forest-hover"><x-icon class="fa-solid fa-floppy-disk" />Simpan Pengerjaan</button>
                         </form>
                     </div>
                 </article>
