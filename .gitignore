@@ -37,3 +37,6 @@ Thumbs.db
 # Browser test artifacts
 /test-results/
 /playwright-report/
+
+.env.*
+!.env.example
