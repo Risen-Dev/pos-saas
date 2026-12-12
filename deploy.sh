@@ -3,27 +3,27 @@
 #
 #   ./deploy.sh            deploy origin/main
 #
-# What it does, in order:
-#   1. Refuses to run if the server checkout has local edits (they would be lost on rollback).
-#   2. Remembers the running commit in storage/app/private/deploy/previous-release.
-#   3. Backs up the database (php artisan growpos:backup) BEFORE touching code or schema.
-#   4. Puts the app in maintenance mode (cashiers keep selling offline; the queue syncs later).
-#   5. Pulls, installs, builds, migrates, optimizes, then brings the app back up.
-# If pulling, installing or building fails, the code goes back to the previous commit by itself and
-# the app comes back up. If a migration fails, the app stays in maintenance mode on the new code
-# (whose down() methods are needed to undo it) and the script prints the choices: undo with
-# scripts/rollback.sh --with-migrations, restore the backup from step 3, or fix forward.
-# The database is never rolled back automatically.
+# Order of work:
+#   1. Refuse to run if the checkout has local edits or another deploy is running.
+#   2. Remember the running commit (storage/app/private/deploy/previous-release).
+#   3. Back up the database BEFORE touching code or schema.
+#   4. Enter maintenance mode (cashiers keep selling offline; the queue syncs later).
+#   5. Merge, install, build, migrate, optimize, then bring the app back up.
+#
+# Failure handling:
+#   - Merge, install or build fails: code returns to the previous commit and the app comes back up.
+#   - Migration fails: the app stays in maintenance mode on the NEW code (its down() methods are
+#     needed to undo the migration) and the script lists the choices. The database is never rolled
+#     back automatically.
 set -Eeuo pipefail
 
 APP_DIR="${APP_DIR:-/var/www/pos-saas}"
-cd "$APP_DIR"
-
 STATE_DIR="storage/app/private/deploy"
-mkdir -p "$STATE_DIR"
-PREVIOUS="$(git rev-parse HEAD)"
+PREVIOUS=""
 STAGE="start"
 MIGRATED=0
+
+say() { printf '\n==> %s\n' "$*"; }
 
 rebuild() {
   composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader
@@ -34,18 +34,22 @@ rebuild() {
 }
 
 on_error() {
-  local exit_code=$?
+  local line="$1" exit_code="$2"
   trap - ERR
-  echo "DEPLOY FAILED during '$STAGE' (line $1, exit $exit_code)." >&2
+  echo "DEPLOY FAILED during '$STAGE' (line $line, exit $exit_code)." >&2
+  if [[ "$exit_code" == 137 ]]; then
+    echo "Exit 137 means the command was killed (usually out of memory)." >&2
+    echo "Check: free -h; sudo journalctl -k --since '15 min ago' | grep -i -E 'oom|killed'" >&2
+  fi
+
   if [[ "$STAGE" == "migrate" || "$MIGRATED" == "1" ]]; then
-    # The new release's migrations may be half applied, and their down() methods only exist in the
-    # new code. Stay on the new code, in maintenance mode, and let a person choose.
     echo "The app stays in maintenance mode on the new code. Choose one:" >&2
     echo "  scripts/rollback.sh --with-migrations $PREVIOUS   undo this release's migrations, then the code" >&2
-    echo "  restore the backup taken above (storage/app/private/backups) if a down() would lose data" >&2
-    echo "  or fix forward and run php artisan migrate --force && php artisan up" >&2
+    echo "  restore the backup in storage/app/private/backups if a down() would lose data" >&2
+    echo "  fix forward, then: php artisan migrate --force && php artisan up" >&2
     exit "$exit_code"
   fi
+
   if [[ "$STAGE" == "code" ]]; then
     echo "Returning code to $PREVIOUS ..." >&2
     if git reset --hard "$PREVIOUS" && rebuild; then
@@ -55,49 +59,76 @@ on_error() {
       exit "$exit_code"
     fi
   fi
+
   php artisan up || true
   exit "$exit_code"
 }
-trap 'on_error "$LINENO"' ERR
 
-echo "=== DEPLOY START ($PREVIOUS) ==="
-if [[ -n "$(git status --porcelain --untracked-files=no)" ]]; then
-  echo "Server checkout has local edits. Commit or discard them before deploying." >&2
-  exit 1
-fi
-git fetch origin main
-TARGET="$(git rev-parse origin/main)"
-if [[ "$TARGET" == "$PREVIOUS" ]]; then
-  echo "Already on $TARGET; nothing to deploy."
-  exit 0
-fi
+# Everything runs inside main(), and the file ends with a single call to it. Bash reads a script
+# while it runs, so without this a git merge that rewrites deploy.sh mid-run makes the shell
+# continue from the wrong offset of the new file.
+main() {
+  cd "$APP_DIR"
+  trap 'on_error "$LINENO" "$?"' ERR
 
-mkdir -p storage/logs storage/framework/cache/data storage/framework/sessions storage/framework/views bootstrap/cache
-# fdev and the web server must both be able to write to storage and bootstrap/cache.
-if [[ ! -w storage/logs || ! -w bootstrap/cache ]]; then
-  echo 'Laravel runtime paths are not writable. Fix fdev/www-data permissions before deploying.' >&2
-  exit 1
-fi
+  mkdir -p "$STATE_DIR"
+  exec 9>"$STATE_DIR/deploy.lock"
+  if ! flock -n 9; then
+    echo "Another deploy is already running." >&2
+    exit 1
+  fi
 
-STAGE="backup"
-echo "Backup database..."
-php artisan growpos:backup
-echo "$PREVIOUS" > "$STATE_DIR/previous-release"
+  PREVIOUS="$(git rev-parse HEAD)"
+  say "DEPLOY START ($PREVIOUS)"
 
-STAGE="maintenance"
-php artisan down --retry=15 --refresh=15
+  if [[ -n "$(git status --porcelain --untracked-files=no)" ]]; then
+    echo "Server checkout has local edits. Commit or discard them before deploying." >&2
+    exit 1
+  fi
 
-STAGE="code"
-git merge --ff-only "$TARGET"
-rebuild
+  git fetch origin main
+  local target
+  target="$(git rev-parse origin/main)"
+  if [[ "$target" == "$PREVIOUS" ]]; then
+    echo "Already on $target; nothing to deploy."
+    exit 0
+  fi
 
-STAGE="migrate"
-php artisan migrate --force
-MIGRATED=1
+  mkdir -p storage/logs storage/framework/cache/data storage/framework/sessions \
+           storage/framework/views bootstrap/cache
+  # fdev and the web server must both be able to write to storage and bootstrap/cache.
+  if [[ ! -w storage/logs || ! -w bootstrap/cache ]]; then
+    echo "Laravel runtime paths are not writable. Fix fdev/www-data permissions first." >&2
+    exit 1
+  fi
 
-STAGE="finish"
-php artisan optimize
-php artisan queue:restart
-php artisan up
-echo "$TARGET" > "$STATE_DIR/current-release"
-echo "=== DEPLOY DONE ($PREVIOUS -> $TARGET). Roll back with: scripts/rollback.sh ==="
+  STAGE="backup"
+  say "Backing up database"
+  php artisan growpos:backup
+  echo "$PREVIOUS" > "$STATE_DIR/previous-release"
+
+  STAGE="maintenance"
+  say "Entering maintenance mode"
+  php artisan down --retry=15 --refresh=15
+
+  STAGE="code"
+  say "Updating code to $target"
+  git merge --ff-only "$target"
+  rebuild
+
+  STAGE="migrate"
+  say "Running migrations"
+  php artisan migrate --force
+  MIGRATED=1
+
+  STAGE="finish"
+  say "Finishing"
+  php artisan optimize   # re-cache after migrations
+  php artisan queue:restart
+  php artisan up
+  echo "$target" > "$STATE_DIR/current-release"
+  say "DEPLOY DONE ($PREVIOUS -> $target). Roll back with: scripts/rollback.sh"
+}
+
+main "$@"
+exit 0
