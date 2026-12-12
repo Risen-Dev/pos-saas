@@ -72,7 +72,7 @@ When adding a new icon, register it in `resources/icons/fontawesome.json` (loade
 
 - `App\Http\Controllers\PosController` is the largest controller and the core of the cashier flow: pricing (`App\Services\OrderPricing`), stock (`OrderStock`, `RecipeStock` for food recipes, `RetailQuantity` for fractional/wholesale units), payments (`OrderPaymentService`, `MidtransGateway` for QRIS/Snap), loyalty (`CustomerPoints`, `CustomerStamps`, `LoyaltyProgram`), cash drawer (`CashLedger`), returns/exchanges (`OrderReturnService`, via `orders.exchange_from_order_id`), and service-job commissions (`ServiceCommission`).
 - Offline queue: orders carry a client-side timestamp; `PosController::LATE_SYNC_MINUTES` / `CLOCK_SKEW_MINUTES` / `OFFLINE_PRICE_TOLERANCE*` constants define how much clock drift and price staleness a resynced offline sale is allowed before being rejected. `public/sw.js` is the service worker backing offline capture.
-- Dine-in: `DiningTable::occupyFor()` marks a table occupied when a `dine_in` order is paid; kitchen tickets are printed at `/kitchen/{order}/ticket`. Split-bill is per *item* (each split is its own order) — multi-payment-method on a single order is not supported.
+- Dine-in: `DiningTable::occupyFor()` marks a table occupied when a `dine_in` order is paid; kitchen tickets are printed at `/kitchen/{order}/ticket`. Split-bill is per *item* (each split is its own order). Split *payment* (`payment_method = split`, rows in `payments`) allows one order to be paid with several methods, limited to `PaymentMethod::SPLIT_METHODS` (cash, transfer, QRIS toko); only the cash part goes to `CashLedger`.
 - Service businesses: a staff member is assigned per order (`orders.assigned_user_id`); commission is computed in `ServiceCommission` (the product's `commission_percent` overrides the user's own) and recalculated whenever the assigned staff changes. Service packages (`product.type = package`, `customer_packages`, `App\Services\PackageSessions`) let a customer consume prepaid sessions at zero price in the POS.
 
 ### Frontend
@@ -84,3 +84,17 @@ When adding a new icon, register it in `resources/icons/fontawesome.json` (loade
 ### Deploy
 
 `deploy.sh` is a self-rolling-back deploy script: it refuses to run with local server edits, backs up the DB before touching code (`growpos:backup`), puts the app in maintenance mode, and on any failure before migrations run it resets to the previous commit automatically. If a migration fails partway, it deliberately does **not** auto-rollback the database — it leaves the app on the new code in maintenance mode and prints the choices (`scripts/rollback.sh --with-migrations`, restore the pre-migration backup, or fix forward). Keep this contract in mind when writing migrations: a `down()` method must actually be safe to run against partially-migrated data.
+
+## Rules
+
+- Jangan commit `.env` atau secret apa pun.
+- Abaikan `vendor/`, `node_modules/`, `storage/`, `public/build/` saat menelusuri kode.
+- Jangan ubah migration yang sudah dijalankan; buat migration baru.
+
+## Perawatan Otomatis
+
+- Jika saya mengoreksi kesalahan yang sama dua kali, atau berkata "ingat ini" / "jadikan aturan", tambahkan satu baris ke bagian Rules, lalu sebutkan satu kalimat apa yang ditambahkan.
+- Jika perintah, stack, atau konvensi di file ini tidak lagi sesuai kode, perbaiki barisnya dan beri tahu saya.
+- Kondisi kode adalah sumber kebenaran. Jika file ini berbeda dengan kode, ikuti kode dan perbaiki file ini.
+- Jaga file ini di bawah sekitar 150 baris; jika mendekati, ringkas bagian paling basi sebelum menambah.
+- Jangan pernah menyimpan secret, token, atau isi .env.
