@@ -91,10 +91,3 @@ When adding a new icon, register it in `resources/icons/fontawesome.json` (loade
 - Abaikan `vendor/`, `node_modules/`, `storage/`, `public/build/` saat menelusuri kode.
 - Jangan ubah migration yang sudah dijalankan; buat migration baru.
 
-## Perawatan Otomatis
-
-- Jika saya mengoreksi kesalahan yang sama dua kali, atau berkata "ingat ini" / "jadikan aturan", tambahkan satu baris ke bagian Rules, lalu sebutkan satu kalimat apa yang ditambahkan.
-- Jika perintah, stack, atau konvensi di file ini tidak lagi sesuai kode, perbaiki barisnya dan beri tahu saya.
-- Kondisi kode adalah sumber kebenaran. Jika file ini berbeda dengan kode, ikuti kode dan perbaiki file ini.
-- Jaga file ini di bawah sekitar 150 baris; jika mendekati, ringkas bagian paling basi sebelum menambah.
-- Jangan pernah menyimpan secret, token, atau isi .env.
