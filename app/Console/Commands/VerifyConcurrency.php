@@ -90,7 +90,7 @@ class VerifyConcurrency extends Command
             }
             $pending = Order::create(['tenant_id' => $tenant->id, 'user_id' => $owner->id, 'shift_id' => Shift::where('user_id', $owner->id)->value('id'), 'invoice_number' => 'PROBE-QR', 'subtotal' => 10000, 'grand_total' => 10000, 'payment_method' => 'midtrans', 'payment_status' => 'unpaid', 'order_status' => 'pending']);
             $statuses = $this->race($database, $directory, $product->id, [[$owner->id, 'settle'], [$cashier->id, 'settle']], $pending->id);
-            if ($statuses !== ['200', '200'] || DB::table('tenant_wallets')->sum('balance') != 9850 || $pending->fresh()->payment_status !== 'paid') {
+            if ($statuses !== ['200', '200'] || DB::table('tenant_wallets')->sum('balance') != 10000 - (int) round(10000 * config('platform.qris_gateway_fee_rate', 0)) || $pending->fresh()->payment_status !== 'paid') {
                 throw new \RuntimeException('Duplicate settlement invariant failed');
             }
             $this->info('PASS simultaneous settlement callbacks credit wallet exactly once.');
