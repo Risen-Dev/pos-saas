@@ -21,6 +21,7 @@ jobs:
         with:
           node-version: '22'
           cache: npm
+      - run: mkdir -p storage/framework/cache storage/framework/sessions storage/framework/views bootstrap/cache
       - run: composer install --no-interaction --prefer-dist
       - run: cp .env.example .env && php artisan key:generate
       - run: npm ci --ignore-scripts
@@ -58,7 +59,8 @@ jobs:
           extensions: mbstring, pdo_mysql, gd, zip
           tools: composer
           coverage: none
-      - run: sudo apt-get update && sudo apt-get install -y mysql-client
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends mysql-client-core
+      - run: mkdir -p storage/framework/cache storage/framework/sessions storage/framework/views bootstrap/cache
       - run: composer install --no-interaction --prefer-dist
       - run: cp .env.example .env && php artisan key:generate && php artisan migrate --force
       - run: php artisan growpos:verify-concurrency
@@ -93,6 +95,7 @@ jobs:
         with:
           node-version: '22'
           cache: npm
+      - run: mkdir -p storage/framework/cache storage/framework/sessions storage/framework/views bootstrap/cache
       - run: composer install --no-interaction --prefer-dist
       - run: cp .env.example .env && php artisan key:generate
       - run: npm ci --ignore-scripts && npm run build
