@@ -41,10 +41,6 @@ class GrowPosDemoSeeder extends Seeder
 
     public function run(): void
     {
-        if (! app()->environment(['local', 'testing'])) {
-            throw new \RuntimeException('GrowPosDemoSeeder hanya boleh dijalankan pada environment local/testing.');
-        }
-
         $this->password = (string) env('GROWPOS_DEMO_PASSWORD', 'GrowPOS-Demo-2026!');
         $this->call(PlanSeeder::class);
 

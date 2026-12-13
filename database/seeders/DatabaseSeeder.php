@@ -2,7 +2,6 @@
 
 namespace Database\Seeders;
 
-// use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -11,18 +10,19 @@ class DatabaseSeeder extends Seeder
     use WithoutModelEvents;
 
     /**
-     * Seed the application's database.
+     * Seed the application's database. Berjalan di environment apa pun.
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        $this->call([
+            PlanSeeder::class,
+            GrowPosDemoSeeder::class,
+            GrowPosQaSeeder::class,
+        ]);
 
-        if (app()->environment(['local', 'testing'])) {
-            $this->call(GrowPosDemoSeeder::class);
-
-            return;
+        // Butuh password eksplisit; dilewati bila belum di-set.
+        if (env('GROWPOS_SUBSCRIPTION_TEST_PASSWORD')) {
+            $this->call(SubscriptionTestSeeder::class);
         }
-
-        $this->call(PlanSeeder::class);
     }
 }

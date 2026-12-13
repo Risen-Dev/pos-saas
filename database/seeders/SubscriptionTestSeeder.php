@@ -16,10 +16,6 @@ class SubscriptionTestSeeder extends Seeder
 {
     public function run(): void
     {
-        if (! app()->environment(['local', 'testing'])) {
-            throw new \RuntimeException('SubscriptionTestSeeder hanya boleh dijalankan pada environment local/testing.');
-        }
-
         $password = (string) env('GROWPOS_SUBSCRIPTION_TEST_PASSWORD', '');
         if ($password === '') {
             throw new \RuntimeException('Set GROWPOS_SUBSCRIPTION_TEST_PASSWORD untuk akun uji paket.');

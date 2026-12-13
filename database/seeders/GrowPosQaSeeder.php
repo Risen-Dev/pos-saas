@@ -17,10 +17,6 @@ class GrowPosQaSeeder extends Seeder
 {
     public function run(): void
     {
-        if (! app()->environment(['local', 'testing'])) {
-            throw new \RuntimeException('GrowPosQaSeeder hanya boleh dijalankan pada environment local/testing.');
-        }
-
         $password = env('GROWPOS_QA_PASSWORD', 'GrowPOS-QA-2026!');
 
         $this->call(PlanSeeder::class);
