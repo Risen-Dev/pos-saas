@@ -62,11 +62,19 @@
                     <div
                         class="group relative aspect-video overflow-hidden rounded-2xl bg-white shadow-lg ring-1 ring-pos-border sm:rounded-[1.75rem]">
                         @if ($demoVideoUrl !== '')
-                            <video class="object-cover w-full h-full" controls playsinline preload="none"
-                                poster="{{ asset('img/growpos-retail-1920.webp') }}">
-                                <source src="{{ $demoVideoUrl }}" type="{{ $demoVideoType }}">
-                                Browser Anda tidak mendukung pemutar video.
-                            </video>
+                            <div class="w-full h-full" x-data="{ playing: true }">
+                                <video x-ref="v" class="object-cover w-full h-full" autoplay muted loop playsinline
+                                    preload="metadata" aria-label="Demo alur kerja GrowPOS"
+                                    poster="{{ asset('img/growpos-retail-1920.webp') }}"
+                                    @play="playing = true" @pause="playing = false">
+                                    <source src="{{ $demoVideoUrl }}" type="{{ $demoVideoType }}">
+                                    Browser Anda tidak mendukung pemutar video.
+                                </video>
+                                <button type="button" @click="$refs.v.paused ? $refs.v.play() : $refs.v.pause()"
+                                    :aria-label="playing ? 'Jeda video' : 'Putar video'"
+                                    class="absolute flex items-center justify-center w-10 h-10 text-sm text-white transition rounded-full bottom-4 right-4 bg-brand-forest/80 backdrop-blur hover:bg-brand-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+                                    x-text="playing ? '❚❚' : '▶'"></button>
+                            </div>
                         @else
                             <img src="{{ asset('img/growpos-retail-1920.webp') }}" width="1672" height="941"
                                 alt="Preview GrowPOS untuk membantu operasional toko" loading="lazy" decoding="async"
@@ -97,7 +105,7 @@
                             Video belum dipasang. Tambahkan URL MP4 melalui <code>GROWPOS_DEMO_VIDEO_URL</code> saat
                             aset demo siap.
                         @else
-                            Putar video untuk melihat alur kerja GrowPOS.
+                            Kasir, stok, dan laporan: satu transaksi mengalir ke semuanya.
                         @endif
                     </p>
                 </div>
