@@ -3,24 +3,25 @@
 
 <head>
     <meta charset="utf-8">
-    <script>document.documentElement.classList.add('growpos-js');</script>
+    <script>
+        document.documentElement.classList.add('growpos-js');
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="description"
         content="GrowPOS, aplikasi kasir untuk toko, warung, kafe, salon, dan usaha campuran: catat penjualan, kelola stok, dan pantau bisnis dalam satu tempat.">
-    <title>GrowPOS — Kasir simpel untuk usaha yang terus tumbuh</title>
+    <title>GrowPOS01 — Kasir simpel untuk usaha yang terus tumbuh</title>
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
     <link rel="manifest" href="/site.webmanifest">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
-<body class="font-body antialiased bg-pos-canvas text-ink-900 selection:bg-brand-lime">
+<body class="antialiased font-body bg-pos-canvas text-ink-900 selection:bg-brand-lime">
     <x-splash />
     <a href="#main-content"
         class="sr-only focus:not-sr-only focus:absolute focus:z-[100] focus:bg-white focus:p-3">Lewati navigasi</a>
@@ -35,20 +36,23 @@
         @endphp
         <section id="pengalaman" class="py-20 overflow-hidden bg-pos-canvas scroll-mt-20 sm:py-28">
             <div class="grid items-center gap-10 px-5 mx-auto max-w-7xl sm:px-8 lg:grid-cols-12 lg:gap-16">
-                <div class="rounded-2xl bg-white p-6 ring-1 ring-pos-border md:p-9 lg:col-span-5">
+                <div class="p-6 bg-white rounded-2xl ring-1 ring-pos-border md:p-9 lg:col-span-5">
                     <p class="mb-5 text-sm font-medium text-primary-600">Lihat langsung</p>
-                    <h2 class="font-heading text-3xl font-semibold leading-[1.08] tracking-[-0.045em] text-ink-900 sm:text-4xl md:text-5xl">
+                    <h2
+                        class="font-heading text-3xl font-semibold leading-[1.08] tracking-[-0.045em] text-ink-900 sm:text-4xl md:text-5xl">
                         Satu transaksi, tiga pekerjaan beres.
                     </h2>
-                    <p class="mt-6 max-w-md text-base leading-8 text-pos-muted">
-                        Begitu kasir menekan bayar, stok barang berkurang dan angkanya masuk ke laporan. Sama untuk kaos di
+                    <p class="max-w-md mt-6 text-base leading-8 text-pos-muted">
+                        Begitu kasir menekan bayar, stok barang berkurang dan angkanya masuk ke laporan. Sama untuk kaos
+                        di
                         butik, beras di warung, atau kopi di kafe. Di usaha jasa, komisi petugas ikut tercatat.
                     </p>
-                    <p class="mt-4 max-w-md text-sm leading-7 text-pos-muted">
-                        Jenis usaha yang kamu pilih saat daftar menentukan menu yang tampil, jadi kasir hanya melihat yang
+                    <p class="max-w-md mt-4 text-sm leading-7 text-pos-muted">
+                        Jenis usaha yang kamu pilih saat daftar menentukan menu yang tampil, jadi kasir hanya melihat
+                        yang
                         dipakai.
                     </p>
-                    <div class="mt-7 flex flex-wrap gap-2 text-sm font-medium text-primary-600">
+                    <div class="flex flex-wrap gap-2 text-sm font-medium mt-7 text-primary-600">
                         <span class="rounded-full bg-brand-lime-soft px-3 py-1.5">Kasir</span>
                         <span class="rounded-full bg-brand-lime-soft px-3 py-1.5">Stok</span>
                         <span class="rounded-full bg-brand-lime-soft px-3 py-1.5">Laporan</span>
@@ -65,8 +69,8 @@
                             <div class="w-full h-full" x-data="{ playing: true }">
                                 <video x-ref="v" class="object-cover w-full h-full" autoplay muted loop playsinline
                                     preload="metadata" aria-label="Demo alur kerja GrowPOS"
-                                    poster="{{ asset('img/growpos-retail-1920.webp') }}"
-                                    @play="playing = true" @pause="playing = false">
+                                    poster="{{ asset('img/growpos-retail-1920.webp') }}" @play="playing = true"
+                                    @pause="playing = false">
                                     <source src="{{ $demoVideoUrl }}" type="{{ $demoVideoType }}">
                                     Browser Anda tidak mendukung pemutar video.
                                 </video>
@@ -111,16 +115,18 @@
                 </div>
             </div>
         </section>
-        <section id="fitur" class="overflow-hidden bg-pos-canvas pb-20 pt-4 sm:pb-28">
+        <section id="fitur" class="pt-4 pb-20 overflow-hidden bg-pos-canvas sm:pb-28">
             <div class="px-5 mx-auto max-w-7xl sm:px-8">
-                <div class="mb-4 flex flex-col justify-between gap-5 rounded-2xl bg-white p-6 ring-1 ring-pos-border md:p-9 md:flex-row md:items-end">
+                <div
+                    class="flex flex-col justify-between gap-5 p-6 mb-4 bg-white rounded-2xl ring-1 ring-pos-border md:p-9 md:flex-row md:items-end">
                     <div>
                         <p class="mb-4 text-sm font-medium text-primary-600">Kenapa GrowPOS</p>
                         <h2
                             class="font-heading max-w-2xl text-3xl font-semibold leading-[1.08] tracking-[-0.045em] text-ink-900 sm:text-4xl md:text-5xl">
                             Kerja lebih sedikit.<br><span class="text-pos-muted">Tahu lebih banyak.</span></h2>
                     </div>
-                    <p class="max-w-xs text-sm leading-7 text-pos-muted">Setiap fitur dibuat dari kebiasaan kasir sungguhan:
+                    <p class="max-w-xs text-sm leading-7 text-pos-muted">Setiap fitur dibuat dari kebiasaan kasir
+                        sungguhan:
                         cepat, sedikit klik, dan susah salah.</p>
                 </div>
                 <div class="grid gap-4 lg:grid-cols-12" data-motion-stagger>
@@ -136,9 +142,21 @@
                                     <div class="rounded-xl bg-white/[0.06] p-3 ring-1 ring-white/10">
                                         <div class="flex items-center justify-between text-xs">
                                             <span class="text-white/80">{{ $item }}</span>
-                                            <span @class(['font-medium tabular-nums', 'text-brand-lime' => $low, 'text-white/60' => !$low])>{{ $low ? 'Sisa ' . $left : $left }}</span>
+                                            <span
+                                                @class([
+                                                    'font-medium tabular-nums',
+                                                    'text-brand-lime' => $low,
+                                                    'text-white/60' => !$low,
+                                                ])>{{ $low ? 'Sisa ' . $left : $left }}</span>
                                         </div>
-                                        <div class="mt-2 h-1.5 rounded-full bg-white/10"><div @class(['h-full rounded-full', $width, 'bg-brand-lime' => $low, 'bg-white/40' => !$low])></div></div>
+                                        <div class="mt-2 h-1.5 rounded-full bg-white/10">
+                                            <div @class([
+                                                'h-full rounded-full',
+                                                $width,
+                                                'bg-brand-lime' => $low,
+                                                'bg-white/40' => !$low,
+                                            ])></div>
+                                        </div>
                                     </div>
                                 @endforeach
                             </div>
@@ -146,15 +164,25 @@
                     <div class="lg:col-span-5"><x-landing.feature-card variant="light" eyebrow="03 — Operasional"
                             title="Tim, shift, dan laci kas."
                             desc="Buka dan tutup shift, cek selisih laci, dan beri akses pegawai sesuai perannya tanpa berbagi satu akun.">
-                            <div class="rounded-xl bg-pos-canvas p-4 ring-1 ring-pos-border" aria-hidden="true">
+                            <div class="p-4 rounded-xl bg-pos-canvas ring-1 ring-pos-border" aria-hidden="true">
                                 <div class="flex items-center justify-between">
                                     <p class="text-xs font-medium text-pos-muted">Tutup shift · Rina</p>
-                                    <span class="rounded-full bg-brand-lime-soft px-2 py-0.5 text-[11px] font-medium text-primary-600">Cocok</span>
+                                    <span
+                                        class="rounded-full bg-brand-lime-soft px-2 py-0.5 text-[11px] font-medium text-primary-600">Cocok</span>
                                 </div>
                                 <dl class="mt-3 space-y-2 text-sm">
-                                    <div class="flex justify-between"><dt class="text-pos-muted">Kas di sistem</dt><dd class="font-medium tabular-nums">Rp 1.250.000</dd></div>
-                                    <div class="flex justify-between"><dt class="text-pos-muted">Uang di laci</dt><dd class="font-medium tabular-nums">Rp 1.250.000</dd></div>
-                                    <div class="flex justify-between border-t border-dashed border-pos-border pt-2"><dt class="font-medium">Selisih</dt><dd class="font-semibold tabular-nums text-primary-600">Rp 0</dd></div>
+                                    <div class="flex justify-between">
+                                        <dt class="text-pos-muted">Kas di sistem</dt>
+                                        <dd class="font-medium tabular-nums">Rp 1.250.000</dd>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <dt class="text-pos-muted">Uang di laci</dt>
+                                        <dd class="font-medium tabular-nums">Rp 1.250.000</dd>
+                                    </div>
+                                    <div class="flex justify-between pt-2 border-t border-dashed border-pos-border">
+                                        <dt class="font-medium">Selisih</dt>
+                                        <dd class="font-semibold tabular-nums text-primary-600">Rp 0</dd>
+                                    </div>
                                 </dl>
                             </div>
                         </x-landing.feature-card></div>
@@ -165,11 +193,14 @@
                 </div>
             </div>
         </section>
-        <section id="harga" class="bg-white py-20 sm:py-28" x-data="{ billingPeriod: 'monthly' }">
+        <section id="harga" class="py-20 bg-white sm:py-28" x-data="{ billingPeriod: 'monthly' }">
             <div class="px-5 mx-auto max-w-7xl sm:px-8">
-                <div class="mx-auto mb-10 max-w-3xl text-center rounded-2xl bg-white p-6 ring-1 ring-pos-border md:p-9">
+                <div
+                    class="max-w-3xl p-6 mx-auto mb-10 text-center bg-white rounded-2xl ring-1 ring-pos-border md:p-9">
                     <p class="mb-4 text-sm font-medium text-primary-600">Harga</p>
-                    <h2 class="font-heading text-3xl font-semibold tracking-[-0.045em] text-ink-900 sm:text-4xl md:text-5xl">Mulai gratis. Naik kelas
+                    <h2
+                        class="font-heading text-3xl font-semibold tracking-[-0.045em] text-ink-900 sm:text-4xl md:text-5xl">
+                        Mulai gratis. Naik kelas
                         saat usahamu tumbuh.</h2>
                     <p class="mt-5 text-sm leading-7 text-pos-muted">Tanpa biaya pasang dan tanpa kontrak. Pilih paket
                         yang sesuai ukuran usahamu hari ini.</p>
@@ -177,19 +208,20 @@
                 @if (isset($plans) && $plans->count() > 0)
                     @if ($plans->contains(fn($plan) => (float) $plan->price > 0))
                         <div class="flex flex-col items-center gap-2 mb-8">
-                            <div class="inline-flex gap-1 rounded-xl bg-pos-canvas p-1 ring-1 ring-pos-border"
+                            <div class="inline-flex gap-1 p-1 rounded-xl bg-pos-canvas ring-1 ring-pos-border"
                                 role="group" aria-label="Periode pembayaran">
                                 <button type="button" @click="billingPeriod = 'monthly'"
                                     :aria-pressed="billingPeriod === 'monthly'"
                                     :class="billingPeriod === 'monthly' ? 'bg-brand-forest text-white' :
                                         'text-pos-muted hover:text-ink-900'"
-                                    class="px-4 py-2 text-sm font-medium rounded-lg transition">Bulanan</button>
+                                    class="px-4 py-2 text-sm font-medium transition rounded-lg">Bulanan</button>
                                 <button type="button" @click="billingPeriod = 'yearly'"
                                     :aria-pressed="billingPeriod === 'yearly'"
                                     :class="billingPeriod === 'yearly' ? 'bg-brand-forest text-white' :
                                         'text-pos-muted hover:text-ink-900'"
-                                    class="px-4 py-2 text-sm font-medium rounded-lg transition">Tahunan <span
-                                        class="ml-1 rounded-full bg-brand-lime px-1.5 py-0.5 text-[10px] font-semibold text-brand-forest">Hemat 2 bulan</span></button>
+                                    class="px-4 py-2 text-sm font-medium transition rounded-lg">Tahunan <span
+                                        class="ml-1 rounded-full bg-brand-lime px-1.5 py-0.5 text-[10px] font-semibold text-brand-forest">Hemat
+                                        2 bulan</span></button>
                             </div>
                             <p class="text-xs text-pos-muted">Bayar di muka sesuai periode. Tidak ada perpanjangan
                                 otomatis. Harga belum termasuk PPN.</p>
@@ -215,10 +247,11 @@
                     </div>
                 @else
                     <p
-                        class="mx-auto max-w-xl rounded-2xl bg-pos-canvas p-8 ring-1 ring-pos-border text-center text-sm text-pos-muted">
+                        class="max-w-xl p-8 mx-auto text-sm text-center rounded-2xl bg-pos-canvas ring-1 ring-pos-border text-pos-muted">
                         Paket belum tersedia. Informasi harga akan muncul setelah paket diaktifkan.</p>
                 @endif
-                <p class="mx-auto mt-9 max-w-4xl rounded-2xl bg-white p-5 text-center text-xs leading-6 text-pos-muted ring-1 ring-pos-border md:px-8" data-testid="landing-qris-note">QRIS
+                <p class="max-w-4xl p-5 mx-auto text-xs leading-6 text-center bg-white mt-9 rounded-2xl text-pos-muted ring-1 ring-pos-border md:px-8"
+                    data-testid="landing-qris-note">QRIS
                     milik toko sendiri (GoPay, ShopeePay, bank, dan lainnya) gratis di semua paket, uangnya langsung
                     masuk ke rekening toko. QRIS otomatis yang langsung tercatat lunas tersedia mulai paket Growth,
                     tanpa komisi dari GrowPOS: toko hanya menanggung biaya payment gateway (Midtrans), tanpa markup.

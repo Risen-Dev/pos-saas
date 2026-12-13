@@ -112,6 +112,7 @@ class VerifyConcurrency extends Command
         } catch (\Throwable $exception) {
             report($exception);
             $this->error(get_class($exception));
+            $this->error($exception->getMessage());
             $this->error('Concurrency verification failed; production data was not modified.');
 
             return self::FAILURE;

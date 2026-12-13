@@ -54,7 +54,7 @@ When adding a new icon, register it in `resources/icons/fontawesome.json` (loade
 - `App\Models\Concerns\BelongsToTenant` is the tenant-isolation mechanism for most domain models (Product, Order, Customer, Category, Inventory, Shift, Stocktake, Supplier, Discount, Setting, TenantWallet, etc.): it adds a global scope filtering every query by `auth()->user()->tenant_id`, and auto-fills `tenant_id` on create. Use `scopeWithoutTenantScope()` only for deliberate cross-tenant/admin/job contexts.
 - `User`, `Invoice`, and `ReportExport` deliberately do **not** use the trait and are filtered manually (`where('tenant_id', ...)`) at the call site — when touching those models, or adding a new model that holds tenant data, check whether it needs the trait or manual scoping, and don't assume global scoping is universal.
 - `App\Http\Middleware\CheckTenant` handles the post-login state machine: unverified email → `/verify-email`; verified but no tenant and not an admin (staff whose business was deactivated) → force logout with an error; verified, no tenant, is admin → `/tenants.create`.
-- A tenant can own several outlets (other tenants under the same owner `user_id`); there is no "outlet" concept *inside* a single tenant. `WorkspaceNavigationTest`-style checks forbid outlet UI/language for single-business owners — see `App\Http\Controllers\OutletReportController` and the `feature-multi-outlet` gate.
+- A tenant can own several outlets (other tenants under the same owner `user_id`); there is no "outlet" concept _inside_ a single tenant. `WorkspaceNavigationTest`-style checks forbid outlet UI/language for single-business owners — see `App\Http\Controllers\OutletReportController` and the `feature-multi-outlet` gate.
 
 ### Business types & modules
 
@@ -65,20 +65,20 @@ When adding a new icon, register it in `resources/icons/fontawesome.json` (loade
 ### Plans & feature gating
 
 - `App\Support\PlanCatalog` + the `plans` table (seeded via `PlanSeeder`, see migration `2026_12_10_200000_update_plan_pricing_december_2026`) define the subscription tiers (Starter/Growth/Scale) and their limits (users, products, outlets).
-- `Tenant::currentPlan()` resolves the active `Subscription`; feature gates (`feature-qris`, `feature-crm`, `feature-loyalty`, `feature-multi-outlet`, `feature-ai-analytics`) in `AppServiceProvider` check the plan slug, not the module system — modules decide *what kind of business* this is, plans decide *what tier features* are unlocked.
+- `Tenant::currentPlan()` resolves the active `Subscription`; feature gates (`feature-qris`, `feature-crm`, `feature-loyalty`, `feature-multi-outlet`, `feature-ai-analytics`) in `AppServiceProvider` check the plan slug, not the module system — modules decide _what kind of business_ this is, plans decide _what tier features_ are unlocked.
 - `manage-finance` gate restricts bank account/payout changes to `isTenantOwner()` — staff with the `admin` role run day-to-day operations but must never redirect payouts to themselves. Money- and access-sensitive models (`Product`, `ProductVariant`, `User`, `Subscription`, `WithdrawlRequest`, `Discount`, `Setting`, `Customer`) are observed by `App\Observers\SensitiveChangeObserver` for the audit trail (`activity_logs`, via `App\Services\AuditTrail`); `activity_logs.user_id` is nullable to represent system-initiated changes.
 
 ### POS / checkout
 
 - `App\Http\Controllers\PosController` is the largest controller and the core of the cashier flow: pricing (`App\Services\OrderPricing`), stock (`OrderStock`, `RecipeStock` for food recipes, `RetailQuantity` for fractional/wholesale units), payments (`OrderPaymentService`, `MidtransGateway` for QRIS/Snap), loyalty (`CustomerPoints`, `CustomerStamps`, `LoyaltyProgram`), cash drawer (`CashLedger`), returns/exchanges (`OrderReturnService`, via `orders.exchange_from_order_id`), and service-job commissions (`ServiceCommission`).
 - Offline queue: orders carry a client-side timestamp; `PosController::LATE_SYNC_MINUTES` / `CLOCK_SKEW_MINUTES` / `OFFLINE_PRICE_TOLERANCE*` constants define how much clock drift and price staleness a resynced offline sale is allowed before being rejected. `public/sw.js` is the service worker backing offline capture.
-- Dine-in: `DiningTable::occupyFor()` marks a table occupied when a `dine_in` order is paid; kitchen tickets are printed at `/kitchen/{order}/ticket`. Split-bill is per *item* (each split is its own order). Split *payment* (`payment_method = split`, rows in `payments`) allows one order to be paid with several methods, limited to `PaymentMethod::SPLIT_METHODS` (cash, transfer, QRIS toko); only the cash part goes to `CashLedger`.
+- Dine-in: `DiningTable::occupyFor()` marks a table occupied when a `dine_in` order is paid; kitchen tickets are printed at `/kitchen/{order}/ticket`. Split-bill is per _item_ (each split is its own order). Split _payment_ (`payment_method = split`, rows in `payments`) allows one order to be paid with several methods, limited to `PaymentMethod::SPLIT_METHODS` (cash, transfer, QRIS toko); only the cash part goes to `CashLedger`.
 - Service businesses: a staff member is assigned per order (`orders.assigned_user_id`); commission is computed in `ServiceCommission` (the product's `commission_percent` overrides the user's own) and recalculated whenever the assigned staff changes. Service packages (`product.type = package`, `customer_packages`, `App\Services\PackageSessions`) let a customer consume prepaid sessions at zero price in the POS.
 
 ### Frontend
 
 - Page navigation is Turbo (`@hotwired/turbo`), not an SPA framework; `resources/js/skeleton.js` renders nav skeletons during Turbo visits, `resources/js/motion.js` (GSAP) drives entrance animations — the POS/cashier screen is intentionally excluded from both (keep it instant, no motion/skeleton).
-- `resources/js/pos-state.js` holds client-side POS cart/offline-queue state; `resources/js/dialogs.js` manages Alpine-based modals — dialogs must be mounted *after* Alpine is ready or they silently fail to open (a real bug hit here before: a dialog created as a portal before Alpine init).
+- `resources/js/pos-state.js` holds client-side POS cart/offline-queue state; `resources/js/dialogs.js` manages Alpine-based modals — dialogs must be mounted _after_ Alpine is ready or they silently fail to open (a real bug hit here before: a dialog created as a portal before Alpine init).
 - Color/spacing/typography tokens for the current design direction (forest/lime palette, Geist fonts, tabular numerals for amounts) are documented in `DESIGN.md` — treat it as the source of truth for new UI rather than re-deriving a palette.
 
 ### Deploy
@@ -90,4 +90,3 @@ When adding a new icon, register it in `resources/icons/fontawesome.json` (loade
 - Jangan commit `.env` atau secret apa pun.
 - Abaikan `vendor/`, `node_modules/`, `storage/`, `public/build/` saat menelusuri kode.
 - Jangan ubah migration yang sudah dijalankan; buat migration baru.
-
