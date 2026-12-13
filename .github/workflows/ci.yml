@@ -25,8 +25,9 @@ jobs:
       - run: composer install --no-interaction --prefer-dist
       - run: cp .env.example .env && php artisan key:generate
       - run: npm ci --ignore-scripts
+      - run: npm run build
       - run: php artisan test
-      - run: npm test && npm run format:check && npm run build
+      - run: npm test && npm run format:check
       - run: composer audit --locked && npm audit
   mysql-invariants:
     runs-on: ubuntu-latest
@@ -59,7 +60,7 @@ jobs:
           extensions: mbstring, pdo_mysql, gd, zip
           tools: composer
           coverage: none
-      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends mysql-client-core
+      - run: mysql --version && mysqldump --version # klien MySQL sudah ada di runner; apt install menarik mysql-server yang gagal dikonfigurasi
       - run: mkdir -p storage/framework/cache storage/framework/sessions storage/framework/views bootstrap/cache
       - run: composer install --no-interaction --prefer-dist
       - run: cp .env.example .env && php artisan key:generate && php artisan migrate --force
