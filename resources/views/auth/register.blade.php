@@ -7,7 +7,7 @@
             <h1 class="font-heading text-4xl font-semibold tracking-[-0.055em]">Buat akun GrowPOS.</h1>
             <p class="mt-3 text-sm mb-7 text-ink-700">Dua langkah singkat, lalu kasirmu siap dipakai.</p>
             @if (Route::has('auth.google'))
-                <a href="{{ route('auth.google') }}"
+                <a href="{{ route('auth.google') }}" data-turbo="false"
                     class="flex items-center justify-center w-full gap-3 px-4 py-3 text-sm font-semibold transition border rounded-xl border-border-200 hover:bg-surface-100"><span
                         class="font-bold text-pos-muted">
                         <svg class="w-5 h-5" viewBox="0 0 48 48" aria-hidden="true">

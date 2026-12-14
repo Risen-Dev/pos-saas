@@ -11,7 +11,7 @@
                     Sesi Anda telah berakhir. Silakan masuk kembali.</p>
             @endif
             @if (Route::has('auth.google'))
-                <a href="{{ route('auth.google') }}"
+                <a href="{{ route('auth.google') }}" data-turbo="false"
                     class="flex items-center justify-center w-full gap-3 px-4 py-3 text-sm font-semibold transition border rounded-xl border-border-200 text-ink-900 hover:bg-surface-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-600">
                     <svg class="w-5 h-5" viewBox="0 0 48 48" aria-hidden="true">
                         <path fill="#EA4335"
