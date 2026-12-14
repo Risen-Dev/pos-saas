@@ -1,7 +1,7 @@
 import * as Turbo from "@hotwired/turbo";
 
 window.Turbo = Turbo;
-Turbo.setProgressBarDelay(180);
+Turbo.config.drive.progressBarDelay = 180;
 
 const activeClasses = (element) =>
     (element.dataset.navActiveClass || "bg-primary-50 text-primary-700")
