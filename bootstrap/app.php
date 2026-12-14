@@ -17,6 +17,9 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // shortcut: percaya semua proxy; batasi ke IP Cloudflare/LB bila server bisa diakses langsung.
+        $middleware->trustProxies(at: '*');
+
         $middleware->web(append: [EnsureAccountIsActive::class, PreventBackHistory::class]);
 
         $middleware->alias([
