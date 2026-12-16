@@ -6,7 +6,7 @@
             <div>
                 <a href="{{ route('inventory.index') }}" class="inline-flex items-center gap-2 mb-2 text-xs font-semibold text-primary-600 hover:text-primary-700"><x-icon class="text-xs fa-solid fa-arrow-left" /><span>Kembali ke Stok</span></a>
                 <h1 class="tracking-[-0.03em] font-heading font-semibold text-2xl md:text-[28px] text-ink-900 leading-tight">Kedaluwarsa</h1>
-                <p class="mt-1 text-sm text-ink-700">Batch dicatat saat "Tambah stok" dengan tanggal kedaluwarsa. Sisa per batch diperkirakan dari stok sekarang, dengan anggapan barang lama terjual duluan.</p>
+                <p class="mt-1 text-sm text-ink-700">Dicatat saat "Tambah stok" dengan tanggal kedaluwarsa. Barang lama diasumsikan terjual duluan (FEFO).</p>
             </div>
             <div class="grid grid-cols-2 gap-3 text-right">
                 <div class="px-4 py-3 border rounded-lg bg-surface-0 border-border-200">

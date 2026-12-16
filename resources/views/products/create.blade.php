@@ -40,13 +40,13 @@
             @endif
             @module('services')
                 @php($serviceOptions = \App\Models\Product::where('type', 'service')->orderBy('product_name')->get(['id', 'product_name']))
-                <div x-show="type === 'package'" x-cloak class="grid gap-4 sm:grid-cols-2" data-testid="package-fields">
+                <div x-show="type === 'package'" x-cloak class="grid gap-4 md:grid-cols-2" data-testid="package-fields">
                     <label class="block text-sm font-semibold">Layanan dalam paket<select name="package_service_id" :disabled="type !== 'package'" class="block w-full mt-2 rounded-md border-border-200">
                         @forelse($serviceOptions as $option)<option value="{{ $option->id }}" @selected(old('package_service_id') == $option->id)>{{ $option->product_name }}</option>@empty<option value="">Tambahkan layanan jasa dulu</option>@endforelse
                     </select>@error('package_service_id')<span data-inline-error="package_service_id" class="block mt-1 text-semantic-danger">{{ $message }}</span>@enderror</label>
                     <label class="block text-sm font-semibold">Jumlah sesi<input name="package_sessions" type="number" min="1" max="500" value="{{ old('package_sessions', 10) }}" :disabled="type !== 'package'" class="block w-full mt-2 rounded-md border-border-200"><span class="block mt-1 text-xs font-normal text-ink-700">Harga jual di atas adalah harga satu paket. Sisa sesi tersimpan di data pelanggan.</span>@error('package_sessions')<span data-inline-error="package_sessions" class="block mt-1 text-semantic-danger">{{ $message }}</span>@enderror</label>
                 </div>
-                <div x-show="type === 'service'" x-cloak class="grid gap-4 sm:grid-cols-2" data-testid="service-fields">
+                <div x-show="type === 'service'" x-cloak class="grid gap-4 md:grid-cols-2" data-testid="service-fields">
                     <label class="block text-sm font-semibold">Durasi layanan (menit)<input name="duration_minutes" type="number" min="5" max="1440" step="5" value="{{ old('duration_minutes') }}" :disabled="type !== 'service'" placeholder="Mis. 45" class="block w-full mt-2 rounded-md border-border-200"><span class="block mt-1 text-xs font-normal text-ink-700">Dipakai untuk jam selesai di daftar booking.</span>@error('duration_minutes')<span data-inline-error="duration_minutes" class="block mt-1 text-semantic-danger">{{ $message }}</span>@enderror</label>
                     <label class="block text-sm font-semibold">Komisi petugas (%)<input name="commission_percent" type="number" min="0" max="100" step="0.5" value="{{ old('commission_percent') }}" :disabled="type !== 'service'" placeholder="Ikuti komisi petugas" class="block w-full mt-2 rounded-md border-border-200"><span class="block mt-1 text-xs font-normal text-ink-700">Kosongkan untuk memakai persen komisi masing-masing petugas.</span>@error('commission_percent')<span data-inline-error="commission_percent" class="block mt-1 text-semantic-danger">{{ $message }}</span>@enderror</label>
                 </div>

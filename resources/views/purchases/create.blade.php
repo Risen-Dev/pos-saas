@@ -11,12 +11,12 @@
         @if ($reorder)
             <div class="p-4 text-sm border rounded-lg border-primary-100 bg-primary-50 text-ink-900" data-testid="reorder-draft">
                 <p class="font-semibold">Draf pesan ulang: {{ count($reorder['lines']) }} barang stok menipis{{ $reorder['supplier'] ? ' dari '.$reorder['supplier']->name : '' }}.</p>
-                <p class="mt-1 text-ink-700">Jumlah diisi sampai dua kali batas minimum dan harga dari pembelian terakhir. Periksa dulu, lalu simpan pesanan.</p>
+                <p class="mt-1 text-ink-700">Jumlah dan harga dari pembelian terakhir — periksa dulu sebelum disimpan.</p>
             </div>
         @endif
         <form method="POST" action="{{ route('purchases.store') }}" class="space-y-4" x-data="{ rows: @js(old('items', $draftRows)), get total() { return this.rows.reduce((sum,row) => sum + Number(row.quantity || 0) * Number(row.unit_cost || 0), 0); }, formatRupiah(value) { return 'Rp ' + new Intl.NumberFormat('id-ID', { maximumFractionDigits: 0 }).format(Number(value || 0)); }, setUnitCost(row, event) { const digits = event.target.value.replace(/\D/g, ''); row.unit_cost = digits ? Number(digits) : 0; event.target.value = digits ? this.formatRupiah(row.unit_cost) : ''; } }">
             @csrf
-            <div class="grid gap-4 p-5 bg-white border rounded-lg border-border-200 sm:grid-cols-2">
+            <div class="grid gap-4 p-5 bg-white border rounded-lg border-border-200 md:grid-cols-2">
                 <label class="text-sm font-semibold">Pemasok<select name="supplier_id" class="block w-full mt-1 rounded-md border-border-200"><option value="">Tanpa pemasok</option>@foreach($suppliers as $supplier)<option value="{{ $supplier->id }}" @selected($draftSupplier == $supplier->id)>{{ $supplier->name }}</option>@endforeach</select></label>
                 <label class="text-sm font-semibold">Perkiraan tiba<input type="date" name="expected_at" value="{{ old('expected_at') }}" class="block w-full mt-1 rounded-md border-border-200"></label>
             </div>

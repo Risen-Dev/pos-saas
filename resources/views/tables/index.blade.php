@@ -6,7 +6,7 @@
         <x-page-header split>
             <div>
                 <h1 class="tracking-[-0.03em] font-heading font-semibold text-2xl md:text-[28px] text-ink-900 leading-tight">Meja</h1>
-                <p class="mt-1 text-sm text-ink-700">Meja otomatis terisi saat pesanan "Di tempat" dibayar untuk meja itu. Ketuk meja kosong untuk langsung memesan.</p>
+                <p class="mt-1 text-sm text-ink-700">Terisi otomatis saat pesanan "Di tempat" dibayar. Ketuk meja kosong untuk memesan.</p>
             </div>
             <div class="grid grid-cols-2 gap-3 text-right">
                 <div class="px-4 py-3 border rounded-lg bg-surface-0 border-border-200">

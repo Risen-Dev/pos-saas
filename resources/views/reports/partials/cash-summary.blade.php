@@ -73,7 +73,7 @@
         <p class="text-xs text-ink-700 leading-relaxed flex items-start gap-1.5">
             <x-icon class="fa-solid fa-circle-info text-xs mt-0.5 shrink-0" />
             <span>
-                Mengikuti tanggal transaksi dan belum dikurangi retur. Periksa bon, pajak, refund, dan biaya sebelum menghitung laba bersih.
+                Belum dikurangi retur. Periksa bon, pajak, refund & biaya sebelum hitung laba bersih.
             </span>
         </p>
     </div>

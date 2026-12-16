@@ -21,7 +21,7 @@
                     restock produk terlaris, analisis kombo menu otomatis, berdasarkan data transaksi yang tersedia.
                 </p>
 
-                <div class="grid max-w-xl grid-cols-1 gap-3 mx-auto mb-8 text-left sm:grid-cols-3" data-motion-stagger>
+                <div class="grid max-w-xl grid-cols-1 gap-3 mx-auto mb-8 text-left md:grid-cols-3" data-motion-stagger>
                     <div class="p-3 border border-purple-100 rounded-lg bg-surface-0">
                         <x-icon class="block mb-1 text-sm text-purple-600 fa-solid fa-chart-pie" />
                         <h4 class="text-xs font-bold text-ink-900">Executive Report</h4>

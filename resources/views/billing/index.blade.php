@@ -136,7 +136,7 @@
                         <button type="button" @click="billingPeriod = 'monthly'" :aria-pressed="billingPeriod === 'monthly'" :class="billingPeriod === 'monthly' ? 'bg-brand-forest text-white' : 'text-ink-700 hover:bg-surface-100'" class="px-4 py-2 text-xs font-bold rounded-lg">Bulanan</button>
                         <button type="button" @click="billingPeriod = 'yearly'" :aria-pressed="billingPeriod === 'yearly'" :class="billingPeriod === 'yearly' ? 'bg-brand-forest text-white' : 'text-ink-700 hover:bg-surface-100'" class="px-4 py-2 text-xs font-bold rounded-lg">Tahunan <span class="ml-1 text-[10px]">Hemat 2 bulan</span></button>
                     </div>
-                    <p class="text-xs text-ink-500">Bayar di muka sesuai periode. Tidak ada perpanjangan otomatis. Harga belum termasuk PPN.</p>
+                    <p class="text-xs text-ink-500">Bayar di muka per periode, tanpa perpanjangan otomatis. Belum termasuk PPN.</p>
                 </div>
             @endif
 

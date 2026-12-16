@@ -6,7 +6,7 @@
         <x-page-header split>
             <div>
                 <h1 class="tracking-[-0.03em] font-heading font-semibold text-2xl md:text-[28px] text-ink-900 leading-tight">Semua outlet</h1>
-                <p class="mt-1 text-sm text-ink-700">Setiap bisnis yang kamu miliki dihitung sebagai satu outlet. Stok dan kasir tetap terpisah per outlet, dan halaman ini merangkum semuanya.</p>
+                <p class="mt-1 text-sm text-ink-700">Tiap bisnis yang kamu miliki = satu outlet, dengan stok dan kasir terpisah.</p>
             </div>
             <a href="{{ route('tenants.add') }}" class="inline-flex items-center gap-2 px-4 text-sm font-semibold border rounded-md min-h-11 border-border-200 bg-surface-0 hover:bg-surface-100"><x-icon class="fa-solid fa-plus" /> Tambah outlet</a>
         </x-page-header>
@@ -18,7 +18,7 @@
             <button class="px-4 text-sm font-semibold text-white rounded-md min-h-11 bg-brand-forest hover:bg-brand-forest-hover">Terapkan</button>
         </form>
 
-        <div class="grid gap-3 mt-6 sm:grid-cols-2 lg:grid-cols-4" data-motion-stagger>
+        <div class="grid gap-3 mt-6 md:grid-cols-2 lg:grid-cols-4" data-motion-stagger>
             @foreach ([['Penjualan gabungan', $rp($totals['sales']), $totals['transactions'] . ' transaksi'], ['Retur', $rp($totals['refunds']), 'Uang dikembalikan'], ['Sisa bon pelanggan', $rp($totals['debt']), 'Semua outlet'], ['Nilai stok (modal)', $rp($totals['stock_value']), $totals['low_stock'] . ' barang stok menipis']] as [$label, $value, $hint])
                 <div data-motion-item class="p-5 border rounded-xl bg-surface-0 border-border-200">
                     <p class="text-xs font-semibold text-ink-700">{{ $label }}</p>
@@ -79,7 +79,7 @@
 
             <section class="p-5 border rounded-xl bg-surface-0 border-border-200">
                 <h2 class="text-base font-semibold text-ink-900">Salin katalog ke outlet lain</h2>
-                <p class="mt-1 text-sm text-ink-700">Produk & layanan outlet yang sedang dibuka disalin ke outlet tujuan dengan stok 0. SKU yang sudah ada di tujuan dilewati.</p>
+                <p class="mt-1 text-sm text-ink-700">Disalin ke outlet tujuan dengan stok 0; SKU yang sudah ada dilewati.</p>
                 @if ($outlets->count() > 1)
                     <form method="post" action="{{ route('outlets.copy-catalog') }}" class="flex flex-wrap items-end gap-3 mt-4" data-testid="copy-catalog">
                         @csrf
@@ -98,7 +98,7 @@
             <section class="p-5 mt-6 border rounded-xl bg-surface-0 border-border-200" data-testid="stock-transfer"
                 x-data="{ items: @js($transferItems), lines: [{ item: '', quantity: '' }], stockOf(value) { return this.items.find((i) => i.value === value) } }">
                 <h2 class="text-base font-semibold text-ink-900">Transfer stok ke outlet lain</h2>
-                <p class="mt-1 text-sm text-ink-700">Stok outlet yang sedang dibuka berkurang, stok outlet tujuan bertambah. Barang dicocokkan lewat SKU, jadi pastikan barangnya sudah ada di outlet tujuan (pakai Salin katalog bila belum). Tercatat di riwayat stok dan log aktivitas kedua outlet.</p>
+                <p class="mt-1 text-sm text-ink-700">Dicocokkan lewat SKU — pastikan barang sudah ada di outlet tujuan (pakai Salin katalog bila belum). Tercatat di riwayat & log aktivitas.</p>
                 @if ($transferItems->isEmpty())
                     <p class="mt-3 text-sm text-ink-700">Belum ada barang dengan stok dilacak di outlet ini.</p>
                 @else

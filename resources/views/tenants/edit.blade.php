@@ -82,7 +82,7 @@
                     </div>
 
                     <!-- Email & Phone Grid -->
-                    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
                         <div>
                             <label for="field-email" class="block font-body text-xs font-semibold text-ink-900 mb-1.5">
                                 Email Bisnis <span class="text-semantic-danger">*</span>

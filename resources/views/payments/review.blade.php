@@ -4,7 +4,7 @@
         <x-page-header>
             <div>
                 <h1 class="[font-size:clamp(24px,_3vw,_34px)] font-semibold [letter-spacing:-0.04em] [line-height:1.2] [margin:8px_0]">Cek pembayaran QRIS</h1>
-                <p class="text-pos-muted text-[13px] leading-[1.6]">Pembayaran QRIS yang belum masuk atau statusnya belum jelas. Tombol ini hanya memeriksa referensi lama, tidak membuat tagihan baru.</p>
+                <p class="text-pos-muted text-[13px] leading-[1.6]">QRIS yang belum masuk atau belum jelas statusnya. Hanya memeriksa, tidak membuat tagihan baru.</p>
             </div>
         </x-page-header>
         @forelse($orders as $order)

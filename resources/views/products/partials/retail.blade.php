@@ -6,7 +6,7 @@
 @endphp
 <section class="p-6 my-6 space-y-5 bg-white border rounded-lg border-border-200" x-data="{ units: @js($unitRows), tiers: @js($tierRows), groups: @js($groupRows) }">
     <h2 class="text-lg font-bold text-ink-900">Satuan, kemasan & harga grosir</h2>
-    <p class="text-sm text-ink-700">Stok dan harga modal dicatat dalam satuan dasar. Contoh: pcs, kg, meter, atau jam. Harga grosir berlaku per baris pesanan dalam satuan dasar; kemasan memiliki harga tersendiri.</p>
+    <p class="text-sm text-ink-700">Stok & harga modal dicatat dalam satuan dasar (pcs, kg, meter, jam). Kemasan punya harga sendiri.</p>
     <input type="hidden" name="units_present" value="1">
     <div class="grid gap-4 md:grid-cols-2">
         <label class="text-sm font-semibold">Satuan dasar<input name="base_unit" maxlength="20" required value="{{ old('base_unit', $product->base_unit ?? 'pcs') }}" class="block w-full mt-2 border rounded-md border-border-200"></label>
@@ -14,9 +14,9 @@
     </div>
     <div class="space-y-3">
         <h3 class="font-semibold">Kemasan jual</h3>
-        <p class="text-xs text-ink-700">Contoh: nama Dus, isi 12 pcs, harga Rp110.000. Kemasan dan varian tidak dipilih bersamaan.</p>
+        <p class="text-xs text-ink-700">Contoh: Dus isi 12 pcs. Kemasan dan varian tidak dipilih bersamaan.</p>
         <template x-for="(unit, index) in units" :key="index">
-            <div class="grid items-end gap-3 sm:grid-cols-4">
+            <div class="grid items-end gap-3 md:grid-cols-4">
                 <input type="hidden" :name="`units[${index}][id]`" :value="unit.id || ''">
                 <label class="text-xs">Nama<input class="w-full mt-1 border rounded-md border-border-200" :name="`units[${index}][name]`" x-model="unit.name" maxlength="30" required></label>
                 <label class="text-xs">Isi satuan dasar<input class="w-full mt-1 border rounded-md border-border-200" type="number" min="0.001" max="1000000" step="0.001" :name="`units[${index}][factor]`" x-model="unit.factor" required></label>
@@ -29,7 +29,7 @@
     <div class="space-y-3">
         <h3 class="font-semibold">Harga grosir satuan dasar</h3>
         <template x-for="(tier, index) in tiers" :key="index">
-            <div class="grid items-end gap-3 sm:grid-cols-3">
+            <div class="grid items-end gap-3 md:grid-cols-3">
                 <label class="text-xs">Minimal jumlah<input class="w-full mt-1 border rounded-md border-border-200" type="number" min="0.001" max="100000" step="0.001" :name="`price_tiers[${index}][min_quantity]`" x-model="tier.min_quantity" required></label>
                 <label class="text-xs">Harga per satuan (Rp)<input class="w-full mt-1 border rounded-md border-border-200" type="text" data-rupiah-input :name="`price_tiers[${index}][price]`" x-model="tier.price" required></label>
                 <button type="button" class="px-3 py-2 text-sm text-red-700 border rounded-md" @click="tiers.splice(index, 1)">Hapus harga</button>
@@ -40,9 +40,9 @@
     @module('wholesale')
     <div class="space-y-3" data-testid="group-prices">
         <h3 class="font-semibold">Harga khusus grup pelanggan</h3>
-        <p class="text-xs text-ink-700">Contoh: grup Reseller membayar Rp9.000. Atur grup pelanggan di halaman detail pelanggan. Harga grup tidak digabung dengan promo, dan harga grosir dipakai bila lebih murah.</p>
+        <p class="text-xs text-ink-700">Atur grup di halaman detail pelanggan. Tidak digabung promo; harga grosir dipakai bila lebih murah.</p>
         <template x-for="(row, index) in groups" :key="index">
-            <div class="grid items-end gap-3 sm:grid-cols-3">
+            <div class="grid items-end gap-3 md:grid-cols-3">
                 <label class="text-xs">Grup pelanggan<input class="w-full mt-1 border rounded-md border-border-200" list="price-group-names" :name="`group_prices[${index}][group]`" x-model="row.group" maxlength="30" required></label>
                 <label class="text-xs">Harga per satuan dasar (Rp)<input class="w-full mt-1 border rounded-md border-border-200" type="text" data-rupiah-input :name="`group_prices[${index}][price]`" x-model="row.price" required></label>
                 <button type="button" class="px-3 py-2 text-sm text-red-700 border rounded-md" @click="groups.splice(index, 1)">Hapus harga</button>

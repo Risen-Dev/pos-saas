@@ -65,7 +65,7 @@
         </x-page-header>
 
         <!-- Metric Stat Summary Cards -->
-        <div class="grid grid-cols-1 gap-4 mb-8 sm:grid-cols-3 md:gap-6" data-motion-stagger>
+        <div class="grid grid-cols-1 gap-4 mb-8 md:grid-cols-3 md:gap-6" data-motion-stagger>
             <div
                 class="flex items-center justify-between p-5 border rounded-lg shadow-sm bg-surface-0 border-border-200">
                 <div>
@@ -227,7 +227,7 @@
                         </select>
                     </div>
 
-                    <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
                         <div>
                             <label for="field-password" class="block font-body text-xs font-semibold text-ink-900 mb-1.5">Kata Sandi <span
                                     class="text-semantic-danger">*</span></label>

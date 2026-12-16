@@ -4,7 +4,7 @@
     <x-page-header>
     <a href="{{ route('tenants.index') }}" class="text-sm font-semibold text-primary-600">← Kembali ke bisnis saya</a>
     <h1 class="tracking-[-0.03em] mt-4 text-2xl font-semibold">Tambah bisnis</h1>
-    <p class="mt-2 text-sm text-ink-700">Kelola bisnis lain dari akun yang sama. Setelah disimpan, bisnis baru menjadi bisnis aktif. Katalog, transaksi, dan langganannya terpisah.</p>
+    <p class="mt-2 text-sm text-ink-700">Kelola bisnis lain dari akun yang sama — katalog & langganan tetap terpisah.</p>
     </x-page-header>
     @php($plan = auth()->user()->tenant?->currentPlan())
     <p class="p-4 mt-4 text-sm rounded-md bg-primary-50">{{ auth()->user()->tenants()->count() }} bisnis dikelola oleh akun ini. {{ $plan ? 'Paket aktif mengizinkan maksimal '.$plan->max_outlets.' bisnis per akun. Data tiap bisnis tetap terpisah.' : 'Aktifkan paket untuk menambah bisnis.' }}</p>

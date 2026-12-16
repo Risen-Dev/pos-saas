@@ -5,7 +5,7 @@
         <div>
             <div class="text-[11px] font-bold tracking-[0.14em] uppercase text-pos-muted">GROWPOS UNTUK USAHAMU</div>
             <h1 class="[font-size:clamp(24px,_3vw,_34px)] font-semibold [letter-spacing:-0.04em] [line-height:1.2] [margin:8px_0]">Jenis usaha &amp; fitur</h1>
-            <p class="text-pos-muted text-[13px] leading-[1.6]">Jenis usaha mengatur istilah dan contoh katalog. Pilih fitur operasional secara terpisah; barang dan jasa tetap bisa dijual bersama. Perubahan ini tidak menghapus data lama.</p>
+            <p class="text-pos-muted text-[13px] leading-[1.6]">Jenis usaha mengatur istilah & contoh katalog. Fitur operasional dipilih terpisah; data lama tetap aman.</p>
         </div>
     </x-page-header>
     <form method="post" data-turbo-frame="_top" action="{{ route('business.update') }}" class="bg-white [border:1px_solid_#e1e9e4] rounded-lg [padding:22px] [box-shadow:0_2px_5px_#17392c03] max-[701px]:[padding:18px] mt-6 grid [gap:18px]">
@@ -25,14 +25,14 @@
     @if ($printer)
         <section id="printer-dapur" class="p-6 mt-6 bg-white border rounded-lg border-border-200" data-testid="kitchen-printer">
             <h2 class="text-lg font-semibold text-ink-900">Printer dapur</h2>
-            <p class="mt-1 text-sm text-ink-700">Tiket dapur dikirim otomatis ke printer thermal jaringan di toko (ESC/POS, biasanya port 9100). Karena GrowPOS berjalan di internet, satu komputer di toko menjalankan aplikasi jembatan kecil yang meneruskan tiket ke printer. Bila jembatan atau printer mati, pesanan tetap tercatat dan tiket bisa dicetak manual dari halaman Dapur.</p>
+            <p class="mt-1 text-sm text-ink-700">Tiket dikirim otomatis via aplikasi jembatan di komputer toko ke printer thermal (ESC/POS, port 9100). Jika jembatan/printer mati, pesanan tetap tercatat — cetak manual dari halaman Dapur.</p>
 
             <p class="inline-flex items-center gap-2 px-3 py-1 mt-4 text-sm font-semibold rounded-full {{ $printer['online'] ? 'bg-primary-50 text-primary-700' : 'bg-surface-100 text-ink-700' }}" data-testid="bridge-status">
                 <span class="w-2 h-2 rounded-full {{ $printer['online'] ? 'bg-semantic-success' : 'bg-ink-300' }}"></span>
                 {{ $printer['online'] ? 'Jembatan cetak terhubung' : ($printer['seen_at'] ? 'Jembatan terakhir terhubung '.$printer['seen_at']->timezone(config('app.timezone'))->format('d M H:i') : 'Jembatan cetak belum pernah terhubung') }}
             </p>
 
-            <form method="post" action="{{ route('business.kitchen-printer') }}" class="grid gap-4 mt-5 sm:grid-cols-[auto_1fr_auto_auto] sm:items-end">
+            <form method="post" action="{{ route('business.kitchen-printer') }}" class="grid gap-4 mt-5 md:grid-cols-[auto_1fr_auto_auto] md:items-end">
                 @csrf @method('PUT')
                 <label class="flex items-center gap-2 text-sm font-semibold text-ink-900 min-h-11"><input type="hidden" name="active" value="0"><input type="checkbox" name="active" value="1" @checked(old('active', $printer['active']))> Kirim otomatis</label>
                 <label class="block text-sm font-semibold text-ink-900">Alamat IP/host printer
@@ -47,8 +47,8 @@
                         <option value="80" @selected(old('paper', $printer['paper']) == 80)>80 mm</option>
                     </select>
                 </label>
-                @if ($errors->has('host') || $errors->has('port'))<p class="text-sm sm:col-span-4 text-semantic-danger">{{ $errors->first('host') ?: $errors->first('port') }}</p>@endif
-                <button class="px-4 text-sm font-semibold text-white rounded-md min-h-11 bg-brand-forest hover:bg-brand-forest-hover sm:col-span-4 sm:justify-self-start">Simpan printer</button>
+                @if ($errors->has('host') || $errors->has('port'))<p class="text-sm md:col-span-4 text-semantic-danger">{{ $errors->first('host') ?: $errors->first('port') }}</p>@endif
+                <button class="px-4 text-sm font-semibold text-white rounded-md min-h-11 bg-brand-forest hover:bg-brand-forest-hover md:col-span-4 md:justify-self-start">Simpan printer</button>
             </form>
 
             <div class="pt-5 mt-6 border-t border-border-200">

@@ -7,7 +7,7 @@
                 <x-icon class="text-xs fa-solid fa-arrow-left" /><span>Kembali ke produk</span>
             </a>
             <h1 class="tracking-[-0.03em] font-heading font-semibold text-2xl md:text-[28px] text-ink-900 leading-tight">Varian ukuran & warna</h1>
-            <p class="mt-1 text-sm text-ink-700">{{ $product->product_name }} · setiap kotak punya stok dan harga sendiri. Kasir memilih varian saat menambah barang.</p>
+            <p class="mt-1 text-sm text-ink-700">{{ $product->product_name }} · tiap varian punya stok dan harga sendiri.</p>
         </x-page-header>
 
         <form method="post" action="{{ route('products.variant-matrix.generate', $product) }}" class="p-5 mt-6 border rounded-xl bg-surface-0 border-border-200" data-testid="variant-generate">
@@ -74,7 +74,7 @@
                 @if ($others->isNotEmpty())
                     <div class="p-5 mt-4 border rounded-xl bg-surface-0 border-border-200">
                         <h2 class="text-sm font-semibold text-ink-900">Varian lain</h2>
-                        <div class="grid gap-3 mt-3 sm:grid-cols-2 lg:grid-cols-4">
+                        <div class="grid gap-3 mt-3 md:grid-cols-2 lg:grid-cols-4">
                             @foreach ($others as $variant)
                                 <div class="p-3 border rounded-lg border-border-200">
                                     <p class="text-sm font-semibold text-ink-900">{{ $variant->name }}</p>

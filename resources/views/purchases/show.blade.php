@@ -115,7 +115,7 @@
                             </tbody>
                         </table>
                     </div>
-                    <p class="text-xs leading-relaxed text-ink-700">Estimasi menggunakan stok dan HPP yang tercatat saat halaman dibuka. Saat disimpan, server tetap menjalankan perhitungan HPP yang berlaku.</p>
+                    <p class="text-xs leading-relaxed text-ink-700">Estimasi saat halaman dibuka — HPP final dihitung ulang saat disimpan.</p>
                     <div class="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
                         <button type="button" @click="reviewing=false; confirmed=false" class="min-h-11 px-4 font-semibold rounded-lg border border-border-200 text-ink-700 hover:bg-surface-100">Kembali ke penerimaan</button>
                         <button type="submit" @click="confirmed=true" :disabled="busy" class="min-h-11 px-4 font-semibold text-white rounded-lg bg-primary-700 hover:bg-primary-800 disabled:opacity-60"><span x-text="busy ? 'Mencatat…' : 'Konfirmasi penerimaan stok'"></span></button>

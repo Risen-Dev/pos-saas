@@ -68,7 +68,7 @@
                         </table>
                     </div>
                     <div class="flex flex-col gap-2 p-4 border-t border-border-200 sm:flex-row sm:items-center sm:justify-between">
-                        <p class="text-sm text-ink-700">Jumlah sistem memakai data saat sesi dimulai. Jika stok berubah, sesi ini akan ditolak.</p>
+                        <p class="text-sm text-ink-700">Pakai data stok saat sesi dimulai — berubah berarti sesi ditolak.</p>
                         <button type="button" @click="beginReview()" class="min-h-11 px-4 font-semibold text-white rounded-lg bg-primary-700 hover:bg-primary-800">Tinjau selisih</button>
                     </div>
                 </section>
@@ -76,7 +76,7 @@
                 <section x-show="reviewing" x-cloak class="space-y-4 p-4 sm:p-6" aria-labelledby="stocktake-review-heading">
                     <div>
                         <h2 id="stocktake-review-heading" x-ref="reviewHeading" tabindex="-1" class="text-lg font-bold text-ink-900">Periksa perubahan stok</h2>
-                        <p class="mt-1 text-sm text-ink-700">Belum ada stok yang berubah. Pastikan setiap jumlah dan satuannya benar sebelum membukukan.</p>
+                        <p class="mt-1 text-sm text-ink-700">Periksa jumlah & satuan sebelum membukukan.</p>
                     </div>
                     <div class="overflow-x-auto rounded-lg border border-border-200">
                         <table class="w-full text-sm">

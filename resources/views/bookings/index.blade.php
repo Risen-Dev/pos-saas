@@ -14,7 +14,7 @@
         <x-page-header split>
             <div>
                 <h1 class="tracking-[-0.03em] font-heading font-semibold text-2xl md:text-[28px] text-ink-900 leading-tight">Booking</h1>
-                <p class="mt-1 text-sm text-ink-700">Catat janji pelanggan, lalu ubah jadi transaksi saat layanan dimulai. Petugas, layanan, dan pelanggan langsung terisi di kasir.</p>
+                <p class="mt-1 text-sm text-ink-700">Catat janji, lalu ubah jadi transaksi saat layanan dimulai.</p>
             </div>
             <form method="get" action="{{ route('bookings.index') }}" data-turbo-frame="app-content" class="flex items-end gap-2 shrink-0">
                 <a href="{{ route('bookings.index', ['date' => $date->copy()->subDay()->toDateString()]) }}" data-turbo-frame="app-content" aria-label="Hari sebelumnya" class="inline-flex items-center justify-center border rounded-md min-h-11 w-11 border-border-200 bg-surface-0 text-ink-700 hover:bg-surface-100"><x-icon class="fa-solid fa-chevron-left" /></a>

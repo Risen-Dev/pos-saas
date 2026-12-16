@@ -101,7 +101,7 @@
                 </div>
                 <button type="button" data-dialog-close onclick="closeGrowposDialog('quickStockModal')" aria-label="Tutup" class="inline-flex items-center justify-center w-9 h-9 rounded-md text-ink-500 hover:bg-surface-100">&times;</button>
             </div>
-            <form method="post" action="{{ route('inventory.quick') }}" class="grid gap-4 sm:grid-cols-2" x-data="{ saving: false, unit: 'satuan produk', allowFraction: false, updateProduct(event) { const option = event.target.selectedOptions[0]; this.unit = option?.dataset.unit || 'satuan produk'; this.allowFraction = option?.dataset.fraction === '1'; } }" @submit="saving = true">
+            <form method="post" action="{{ route('inventory.quick') }}" class="grid gap-4 md:grid-cols-2" x-data="{ saving: false, unit: 'satuan produk', allowFraction: false, updateProduct(event) { const option = event.target.selectedOptions[0]; this.unit = option?.dataset.unit || 'satuan produk'; this.allowFraction = option?.dataset.fraction === '1'; } }" @submit="saving = true">
                 @csrf
                 <input type="hidden" name="operation_key" value="{{ old('operation_key', (string) \Illuminate\Support\Str::uuid()) }}">
                 <label class="text-sm">Barang<select name="product_id" required x-init="updateProduct({target: $el})" @change="updateProduct($event)" class="block w-full mt-2 rounded-md border-border-200"><option value="">Pilih barang</option>@foreach($products as $item)@if($item->variants->isEmpty())<option value="{{ $item->id }}" data-unit="{{ $item->base_unit }}" data-fraction="{{ $item->allow_fraction ? '1' : '0' }}" @selected(old('product_id') == $item->id)>{{ $item->product_name }} · {{ $item->base_unit }}</option>@endif
@@ -113,8 +113,8 @@
                 <label class="text-sm">Kedaluwarsa (opsional)<input name="expires_at" type="date" value="{{ old('expires_at') }}" class="block w-full mt-2 rounded-md border-border-200"></label>
                 <label class="text-sm">Kode batch (opsional)<input name="batch_code" maxlength="60" value="{{ old('batch_code') }}" placeholder="Mis. B2412" class="block w-full mt-2 rounded-md border-border-200"></label>
                 @endmodule
-                <p class="text-xs text-ink-700 sm:col-span-2">Untuk produk bervarian, gunakan tombol penyesuaian di tabel.</p>
-                <div class="flex justify-end gap-2 sm:col-span-2">
+                <p class="text-xs text-ink-700 md:col-span-2">Untuk produk bervarian, gunakan tombol penyesuaian di tabel.</p>
+                <div class="flex justify-end gap-2 md:col-span-2">
                     <button type="button" data-dialog-close onclick="closeGrowposDialog('quickStockModal')" class="h-10 px-4 text-sm font-semibold border rounded-md">Batal</button>
                     <button :disabled="saving" class="min-h-10 px-4 text-sm font-semibold text-white rounded-md bg-brand-forest disabled:opacity-50">Simpan stok</button>
                 </div>

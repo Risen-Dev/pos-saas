@@ -10,7 +10,7 @@
             <div>
                 <div class="flex items-center gap-2 mb-2 text-[10px] font-bold tracking-widest uppercase text-primary-600"><x-icon class="fa-solid fa-screwdriver-wrench" /> Layanan Pelanggan</div>
                 <h1 class="tracking-[-0.03em] font-heading font-semibold text-2xl md:text-[28px] text-ink-900">Pengerjaan Jasa</h1>
-                <p class="max-w-2xl mt-1 text-xs leading-relaxed text-ink-700 md:text-sm">Tetapkan petugas, estimasi selesai, dan progres setiap order jasa. Status pengerjaan tidak mengubah status pembayaran.</p>
+                <p class="max-w-2xl mt-1 text-xs leading-relaxed text-ink-700 md:text-sm">Kelola petugas, estimasi selesai & progres order jasa. Status pengerjaan terpisah dari status pembayaran.</p>
             </div>
         <div class="flex flex-wrap gap-2">
             <a href="{{ route('bookings.index') }}" data-turbo-frame="app-content" class="inline-flex items-center justify-center h-10 gap-2 px-4 text-xs font-semibold border rounded-md border-border-200 bg-surface-0 text-ink-900 hover:bg-surface-100"><x-icon class="fa-solid fa-calendar-check" /> Booking</a>
@@ -54,7 +54,7 @@
                         <form action="{{ route('services.update', $order) }}" method="post" class="space-y-3">
                             @csrf @method('PATCH')
                             <div><label for="field-service_due_at" class="block mb-1 text-[10px] font-bold tracking-wider uppercase text-ink-400">Estimasi Selesai</label><input id="field-service_due_at" type="datetime-local" name="service_due_at" value="{{ $order->service_due_at?->format('Y-m-d\TH:i') }}" class="w-full h-10 px-3 text-xs border rounded-md border-border-200 focus:border-primary-500 focus:ring-primary-500"></div>
-                            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                            <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
                                 <div><label for="field-assigned_user_id" class="block mb-1 text-[10px] font-bold tracking-wider uppercase text-ink-400">Petugas</label><select id="field-assigned_user_id" name="assigned_user_id" class="w-full h-10 px-3 text-xs border rounded-md border-border-200 focus:border-primary-500 focus:ring-primary-500"><option value="">Belum ditugaskan</option>@foreach($staff as $person)<option value="{{ $person->id }}" @selected($order->assigned_user_id === $person->id)>{{ $person->name }}</option>@endforeach</select></div>
                                 <div><label for="field-status" class="block mb-1 text-[10px] font-bold tracking-wider uppercase text-ink-400">Status</label><select id="field-status" name="status" class="w-full h-10 px-3 text-xs border rounded-md border-border-200 focus:border-primary-500 focus:ring-primary-500"><option value="{{ $status }}">{{ $labels[$status] }}</option>@php($next = ['queued' => 'working', 'working' => 'ready', 'ready' => 'completed'][$status] ?? null)@if($next)<option value="{{ $next }}">{{ $labels[$next] }}</option>@endif</select></div>
                             </div>

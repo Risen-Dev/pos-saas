@@ -8,7 +8,7 @@
                 <p class="mt-1 text-sm text-ink-700">{{ $customer->phone ?: 'Nomor kontak belum diisi' }}</p>
             </div>
         </x-page-header>
-        <dl class="grid gap-4 sm:grid-cols-3">
+        <dl class="grid gap-4 md:grid-cols-3">
             @can('feature-loyalty')
             <div class="p-5 bg-white border rounded-lg border-border-200"><dt>Status</dt><dd class="mt-2 font-bold">{{ $customer->is_member ? 'Member' : 'Pelanggan umum' }}</dd></div>
             <div class="p-5 bg-white border rounded-lg border-border-200"><dt>{{ $loyaltyProgramType === 'stamps' ? 'Stamp loyalitas' : 'Poin loyalitas' }}</dt><dd class="mt-2 font-bold">{{ number_format($loyaltyBalance,0,',','.') }} {{ $loyaltyProgramType === 'stamps' ? 'stamp' : 'poin' }}</dd></div>
@@ -19,7 +19,7 @@
             <form method="post" action="{{ route('customers.terms', $customer) }}" class="p-5 bg-white border rounded-lg border-border-200" data-testid="customer-terms">
                 @csrf @method('PATCH')
                 <h2 class="font-semibold">Harga & batas bon</h2>
-                <p class="mt-1 text-sm text-ink-700">Grup harga memakai harga khusus produk (mis. Reseller). Batas bon menolak transaksi bon baru bila sisa bon melebihi batas. Kosongkan bila tidak dipakai.</p>
+                <p class="mt-1 text-sm text-ink-700">Batas bon menolak transaksi baru jika terlampaui. Kosongkan jika tidak dipakai.</p>
                 <div class="flex flex-wrap items-end gap-3 mt-4">
                     @module('wholesale')
                     <label class="text-sm font-semibold text-ink-900">Grup harga<input name="price_group" list="customer-price-groups" maxlength="30" value="{{ old('price_group', $customer->price_group) }}" placeholder="Mis. Reseller" class="block w-48 mt-1 rounded-md min-h-11 border-border-200"></label>
@@ -53,7 +53,7 @@
                         @endif
                         <a href="{{ $loyaltyCardUrl }}" target="_blank" rel="noopener noreferrer" class="app-action-link text-sm text-ink-900">Lihat kartu</a>
                     </div>
-                    <p class="text-xs text-ink-700">Admin meninjau pesan di WhatsApp lalu mengirimkannya. Tautan ini tetap sama untuk pembelian berikutnya.</p>
+                    <p class="text-xs text-ink-700">Tautan sama dipakai untuk pembelian berikutnya.</p>
                 </section>
             @elseif ($customer->phone)
                 <form method="POST" action="{{ route('customers.loyalty.join', $customer) }}" class="flex flex-wrap items-center justify-between gap-3 p-5 bg-white border rounded-lg border-border-200">

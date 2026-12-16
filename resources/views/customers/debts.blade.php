@@ -8,7 +8,7 @@
                     <x-icon class="fa-solid fa-arrow-left" /> Pelanggan & bon
                 </a>
                 <h1 class="mt-2 tracking-[-0.03em] font-heading font-semibold text-2xl md:text-[28px] text-ink-900 leading-tight">Pengingat bon</h1>
-                <p class="mt-1 text-sm text-ink-700">Yang lewat jatuh tempo ada di paling atas. Satu ketukan membuka WhatsApp dengan pesan pengingat yang sudah terisi.</p>
+                <p class="mt-1 text-sm text-ink-700">Yang lewat jatuh tempo di paling atas. Ketuk untuk buka WhatsApp dengan pesan siap kirim.</p>
             </div>
             <div class="grid grid-cols-2 gap-3 text-right">
                 <div class="px-4 py-3 border rounded-lg bg-surface-0 border-border-200">
@@ -60,7 +60,7 @@
                     </li>
                 @endforeach
             </ul>
-            <p class="mt-4 text-xs text-ink-700">Tanpa nomor, WhatsApp tetap terbuka dan kamu bisa memilih kontaknya sendiri. GrowPOS tidak mengirim pesan otomatis.</p>
+            <p class="mt-4 text-xs text-ink-700">Tanpa nomor, pilih kontak manual — GrowPOS tidak mengirim pesan otomatis.</p>
         @endif
     </div>
 </x-app-layout>

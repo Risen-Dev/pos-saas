@@ -62,7 +62,7 @@
                         Pengaturan Waktu Aktif (Opsional)
                     </h3>
 
-                    <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                    <div class="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-4">
                         <div>
                             <label for="field-start_date" class="block font-body text-[11px] font-medium text-ink-700 mb-1">Tanggal
                                 Mulai</label>
@@ -105,7 +105,7 @@
                     </div>
 
                     <div
-                        class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 p-3 bg-surface-100 border border-border-200 rounded-md max-h-56 overflow-y-auto [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar-track]:bg-surface-100 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-ink-400">
+                        class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5 p-3 bg-surface-100 border border-border-200 rounded-md max-h-56 overflow-y-auto [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar-track]:bg-surface-100 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-ink-400">
                         @foreach ($products as $product)
                             <label
                                 class="flex items-center gap-2.5 p-2.5 bg-surface-0 border border-border-200 rounded-sm cursor-pointer hover:border-primary-600 transition-colors">

@@ -15,7 +15,7 @@
         </x-page-header>
 
         <form method="GET" action="{{ route('reports.index') }}"
-            class="grid grid-cols-1 gap-3 py-4 border-b border-border-200 sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] lg:items-end">
+            class="grid grid-cols-1 gap-3 py-4 border-b border-border-200 md:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] lg:items-end">
                 <label class="block min-w-0 text-xs font-semibold text-ink-700" for="report-start-date">
                     Mulai
                     <input id="report-start-date" type="date" name="start_date" value="{{ $startDate }}"
@@ -62,8 +62,8 @@
         @endphp
 
         <p class="mt-3 text-sm text-ink-700">Periode laporan: {{ \Carbon\Carbon::parse($startDate)->translatedFormat('d M Y') }} – {{ \Carbon\Carbon::parse($endDate)->translatedFormat('d M Y') }}</p>
-        <section class="grid gap-5 mt-4 sm:grid-cols-2" aria-label="Ringkasan penjualan" data-motion-stagger>
-            <div data-motion-item class="content-card p-4"><h2 class="text-sm font-semibold text-ink-700">Penjualan lunas</h2><p class="mt-1 text-2xl font-bold text-ink-900">Rp {{ number_format($salesSummary->total_net, 0, ',', '.') }}</p><p class="mt-1 text-sm text-ink-700">Termasuk pajak, sebelum retur. Mengikuti tanggal transaksi.</p></div>
+        <section class="grid gap-5 mt-4 md:grid-cols-2" aria-label="Ringkasan penjualan" data-motion-stagger>
+            <div data-motion-item class="content-card p-4"><h2 class="text-sm font-semibold text-ink-700">Penjualan lunas</h2><p class="mt-1 text-2xl font-bold text-ink-900">Rp {{ number_format($salesSummary->total_net, 0, ',', '.') }}</p><p class="mt-1 text-sm text-ink-700">Termasuk pajak, sebelum retur.</p></div>
             <div data-motion-item class="content-card p-4"><h2 class="text-sm font-semibold text-ink-700">Transaksi lunas</h2><p class="mt-1 text-2xl font-bold text-ink-900">{{ number_format($salesSummary->total_transactions, 0, ',', '.') }}</p><p class="mt-1 text-sm text-ink-700">Bon belum dihitung sebagai penjualan.</p></div>
         </section>
         <x-business-overview :overview="$overview" />
@@ -71,7 +71,7 @@
         <details class="my-5 border-y border-border-200 py-4">
             <summary class="font-semibold cursor-pointer text-ink-900">Rincian modal, estimasi laba & biaya</summary>
         <!-- Stat Summary Cards Grid (Ringkasan Keuangan & Laba Bersih) -->
-        <div class="grid grid-cols-1 gap-4 mb-8 sm:grid-cols-2 lg:grid-cols-3 md:gap-6" data-motion-stagger>
+        <div class="grid grid-cols-1 gap-4 mb-8 md:grid-cols-2 lg:grid-cols-3 md:gap-6" data-motion-stagger>
 
             <!-- Card 1: Pendapatan Bersih (Omzet Net) -->
             <div class="content-card flex flex-col justify-between p-4">

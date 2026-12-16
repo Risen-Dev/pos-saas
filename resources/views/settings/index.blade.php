@@ -121,7 +121,7 @@
                             <option value="points" @selected(old('loyalty_program_type', $loyaltyProgramType) === 'points')>Poin berdasarkan transaksi</option>
                             <option value="stamps" @selected(old('loyalty_program_type', $loyaltyProgramType) === 'stamps')>Stamp per transaksi</option>
                         </select>
-                        <p class="mt-2 text-[11px] text-ink-700">Pilih satu program untuk pelanggan. Saldo poin lama tetap disimpan dan tidak dikonversi saat beralih ke stamp.</p>
+                        <p class="mt-2 text-[11px] text-ink-700">Pilih satu program. Saldo poin lama tetap tersimpan, tidak dikonversi ke stamp.</p>
                     </div>
 
                     <div id="points-program-fields" class="mt-5 {{ old('loyalty_program_type', $loyaltyProgramType) !== 'points' ? 'hidden' : '' }}">
@@ -176,7 +176,7 @@
                             <input id="point_redemption_value" type="text" inputmode="numeric" data-rupiah-input min="1" name="point_redemption_value" value="{{ $settings['point_redemption_value'] ?? 10000 }}" class="w-full px-3 text-xs border rounded-sm h-11 border-border-200">
                         </div>
                     </div>
-                    <p class="mt-2 text-[11px] text-ink-700">Contoh: 100 poin ditukar dengan potongan Rp10.000. Penukaran berlaku dalam kelipatan ini.</p>
+                    <p class="mt-2 text-[11px] text-ink-700">Contoh: 100 poin = potongan Rp10.000, berlaku kelipatan.</p>
                     </div>
 
                     <div id="stamps-program-fields" class="mt-5 {{ old('loyalty_program_type', $loyaltyProgramType) !== 'stamps' ? 'hidden' : '' }}">
@@ -258,7 +258,7 @@
                 </div>
                 <div>
                     <h3 class="text-base font-semibold font-heading text-ink-900">QRIS toko</h3>
-                    <p class="text-xs text-ink-700 mt-0.5">Gratis untuk semua paket. Unggah QRIS milik toko (GoPay, ShopeePay, bank, dan lainnya). Uang masuk langsung ke rekening toko, GrowPOS hanya mencatat pembayarannya.</p>
+                    <p class="text-xs text-ink-700 mt-0.5">Gratis semua paket. Unggah QRIS toko sendiri — uang masuk langsung ke rekening, GrowPOS hanya mencatat.</p>
                 </div>
             </div>
 
@@ -280,7 +280,7 @@
                         <label for="field-qris_image" class="block text-xs font-semibold text-ink-900">{{ $storeQrisUrl ? 'Ganti gambar QRIS' : 'Unggah gambar QRIS' }}</label>
                         <input id="field-qris_image" type="file" name="qris_image" accept="image/png,image/jpeg,image/webp" required
                             class="block w-full text-xs text-ink-700 file:mr-3 file:h-10 file:px-4 file:rounded-md file:border-0 file:bg-surface-100 file:text-ink-900 file:font-semibold">
-                        <p class="text-[11px] text-ink-700">PNG, JPG, atau WEBP, maksimal 2 MB. Foto atau tangkapan layar QRIS yang jelas dan tidak terpotong.</p>
+                        <p class="text-[11px] text-ink-700">PNG/JPG/WEBP, maks 2 MB. Pastikan gambar jelas dan tidak terpotong.</p>
                         <button type="submit" class="inline-flex items-center justify-center gap-2 px-5 text-xs font-semibold text-white rounded-md h-10 bg-brand-forest hover:bg-brand-forest-hover">
                             <x-icon class="text-xs fa-solid fa-upload" /> {{ $storeQrisUrl ? 'Ganti QRIS' : 'Simpan QRIS' }}
                         </button>

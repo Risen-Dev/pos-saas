@@ -303,7 +303,7 @@
                     </label>
                     <input type="password" id="current_password" required autocomplete="current-password"
                         class="w-full px-3 text-xs transition-all border rounded-sm outline-none h-11 font-body text-ink-900 bg-surface-0 border-border-200 focus:border-primary-600">
-                    <p class="mt-1.5 text-xs text-ink-700">Demi keamanan, mengganti rekening yang sudah ada menahan penarikan selama 24 jam dan pemberitahuan dikirim ke email pemilik.</p>
+                    <p class="mt-1.5 text-xs text-ink-700">Keamanan: penarikan ditahan 24 jam & email pemilik diberi tahu.</p>
                 </div>
 
                 <div class="flex items-center gap-3 pt-3">

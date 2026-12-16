@@ -44,7 +44,7 @@
             </div>
         @endif
 
-        <div class="grid grid-cols-1 gap-4 mb-6 sm:grid-cols-2 xl:grid-cols-4" data-motion-stagger>
+        <div class="grid grid-cols-1 gap-4 mb-6 md:grid-cols-2 xl:grid-cols-4" data-motion-stagger>
             <div class="p-5 border rounded-lg shadow-sm bg-surface-0 border-border-200">
                 <div class="flex items-center justify-between mb-3">
                     <span class="text-[10px] font-bold tracking-widest uppercase text-ink-400">Kas Shift Saat Ini</span>

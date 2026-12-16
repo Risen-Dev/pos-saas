@@ -19,7 +19,7 @@
             <div>
                 <p class="text-[13px] text-pos-muted">{{ $greeting }} · {{ $start->translatedFormat('d M Y') }}{{ $start->isSameDay($end) ? '' : ' — ' . $end->translatedFormat('d M Y') }}</p>
                 <h1 class="mt-1 text-[32px] font-semibold leading-tight tracking-[-0.035em] text-ink-900 md:text-[40px]">Ringkasan usaha <span class="block text-primary-600 md:inline">{{ auth()->user()->tenant->name }}.</span></h1>
-                <p class="mt-2 text-sm text-ink-700">Transaksi lunas untuk rentang tanggal terpilih, diperbarui saat halaman dibuka.</p>
+                <p class="mt-2 text-sm text-ink-700">Transaksi lunas pada rentang terpilih.</p>
             </div>
             <div class="flex flex-wrap items-center gap-2" x-data="{ custom: {{ $activePreset === false ? 'true' : 'false' }} }">
                 <nav aria-label="Rentang waktu" class="flex gap-1 p-1 rounded-md bg-border-200/70">
@@ -53,9 +53,9 @@
         <x-payment-review-alert :count="$paymentReviewCount ?? 0" />
 
         <!-- Key Metrics Cards -->
-        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5" data-motion-stagger>
+        <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-5" data-motion-stagger>
             <!-- Metric 1: Revenue -->
-            <div data-motion-item class="flex flex-col justify-between p-6 text-white shadow-md sm:col-span-2 bg-brand-forest rounded-2xl">
+            <div data-motion-item class="flex flex-col justify-between p-6 text-white shadow-md md:col-span-2 bg-brand-forest rounded-2xl">
                 <div>
                     <div class="flex items-center justify-between">
                         <span class="text-[13px] font-medium text-white/70">Penjualan lunas</span>

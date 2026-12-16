@@ -6,7 +6,7 @@
     <section aria-labelledby="reorder-heading" data-testid="reorder-panel" {{ $attributes->merge(['class' => 'p-4 space-y-3 border rounded-lg border-accent-100 bg-accent-100/50']) }}>
         <div>
             <h2 id="reorder-heading" class="text-sm font-semibold text-ink-900"><x-icon class="mr-1 text-accent-700 fa-solid fa-circle-exclamation" /> {{ $total }} barang stok menipis</h2>
-            <p class="mt-1 text-xs text-ink-700">Buat draf belanja stok sekali klik. Barang dikelompokkan ke pemasok tempat terakhir dibeli; draf baru tersimpan setelah Anda periksa.</p>
+            <p class="mt-1 text-xs text-ink-700">Buat draf belanja sekali klik, dikelompokkan per pemasok terakhir.</p>
         </div>
         <ul class="space-y-2">
             @foreach ($groups as $group)

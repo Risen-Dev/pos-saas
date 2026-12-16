@@ -882,7 +882,7 @@
                     <p id="payment-offline-hint" x-show="!online" class="mt-2 text-sm text-ink-700">QRIS dan transfer memerlukan koneksi. Antrean pembayaran tunai tetap tersedia.</p>
                 </fieldset>
                 <div x-show="method==='split'" x-cloak class="p-4 mt-4 space-y-3 border rounded-md border-border-200" data-testid="split-payment">
-                    <p class="text-sm text-ink-700">Satu nota, dibayar sebagian tunai dan sebagian transfer/QRIS toko. Hanya bagian tunai yang masuk laci kas.</p>
+                    <p class="text-sm text-ink-700">Satu nota, dibayar sebagian tunai & sebagian transfer/QRIS. Hanya tunai masuk laci kas.</p>
                     <template x-for="(part, index) in splitParts" :key="index">
                         <div class="flex items-end gap-2">
                             <label class="block text-xs font-semibold text-ink-900 shrink-0">Metode
@@ -945,7 +945,7 @@
                 <div x-show="canUseStampReward" x-cloak class="p-4 mt-4 border rounded-md border-border-200 bg-primary-50">
                     <p class="text-sm font-semibold text-primary-900">Stamp member: <span x-text="formatQuantity(selectedCustomer?.stamp_balance || 0)"></span> / <span x-text="formatQuantity(config.stampRewardGoal)"></span></p>
                     <label class="flex items-start gap-2 mt-3 text-sm text-ink-900"><input type="checkbox" x-model="useStampReward" class="mt-1"><span>Gunakan reward potongan <strong x-text="money(config.stampRewardValue)"></strong></span></label>
-                    <p class="mt-2 text-xs text-ink-700">Reward ditahan saat pembayaran diproses. Jika pembayaran QRIS gagal atau dibatalkan, stamp dikembalikan. Transaksi tetap bisa mendapat 1 stamp jika nilai belanja setelah potongan memenuhi minimum.</p>
+                    <p class="mt-2 text-xs text-ink-700">Ditahan saat diproses; dikembalikan jika QRIS gagal/dibatalkan. Tetap dapat 1 stamp jika belanja setelah potongan capai minimum.</p>
                 </div>
                 <form @submit.prevent="submit()">
                     <div x-show="method==='cash'"><label
@@ -1098,7 +1098,7 @@
                         <a :href="receiptWhatsAppUrl" target="_blank" rel="noopener noreferrer"
                             class="inline-flex items-center justify-center w-full gap-2 mt-2 text-sm font-semibold text-white rounded-md min-h-11 bg-primary-700 hover:bg-brand-forest">
                             <x-icon class="fa-brands fa-whatsapp" /> Kirim struk via WhatsApp</a>
-                        <p class="mt-2 text-xs text-ink-700">WhatsApp di perangkat ini akan terbuka dengan isi struk dan tautan struk digital. Tanpa nomor, pilih kontak di WhatsApp.</p>
+                        <p class="mt-2 text-xs text-ink-700">Membuka WhatsApp dengan isi struk & tautan digital. Tanpa nomor, pilih kontak sendiri.</p>
                     </div>
                     <p x-show="receipt.loyalty_discount && receipt.loyalty_program_type==='points'" class="mt-3 text-xs text-ink-700">Potongan poin: <strong x-text="money(receipt.loyalty_discount)"></strong> · <span x-text="formatQuantity(receipt.points_redeemed)"></span> poin digunakan</p>
                     <p x-show="receipt.loyalty_discount && receipt.loyalty_program_type==='stamps'" class="mt-3 text-xs text-ink-700">Reward stamp digunakan: <strong x-text="money(receipt.loyalty_discount)"></strong> · <span x-text="formatQuantity(receipt.stamps_redeemed)"></span> stamp</p>

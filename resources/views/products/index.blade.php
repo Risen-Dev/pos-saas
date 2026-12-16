@@ -206,7 +206,7 @@
 
         <section class="content-card mt-8 p-4 sm:p-5" aria-labelledby="catalog-summary-heading">
             <h2 id="catalog-summary-heading" class="text-sm font-semibold text-ink-900">Ringkasan katalog</h2>
-            <dl class="grid grid-cols-1 gap-4 mt-3 sm:grid-cols-3">
+            <dl class="grid grid-cols-1 gap-4 mt-3 md:grid-cols-3">
                 <div class="py-2 border-l-2 pl-3 border-border-200"><dt class="text-xs font-medium text-ink-700">Total produk & layanan</dt><dd class="mt-1 text-xl font-semibold text-ink-900">{{ number_format($catalogTotal, 0, ',', '.') }}</dd></div>
                 <div class="py-2 border-l-2 pl-3 border-border-200"><dt class="text-xs font-medium text-ink-700">Stok aman / tanpa pelacakan</dt><dd class="mt-1 text-xl font-semibold text-primary-700">{{ number_format($safeCount, 0, ',', '.') }}</dd></div>
                 <div class="py-2 border-l-2 pl-3 border-border-200"><dt class="text-xs font-medium text-ink-700">Stok menipis / habis</dt><dd class="mt-1 text-xl font-semibold text-semantic-danger">{{ number_format($lowCount, 0, ',', '.') }}</dd></div>
