@@ -112,7 +112,22 @@ document.addEventListener("turbo:frame-missing", (event) => {
     event.detail.visit(event.detail.response.url);
 });
 
+// Form di dalam frame yang redirect (mis. retur tukar barang -> kasir) dipromosikan Turbo
+// menjadi visit halaman tepat setelah frame dirender. Isi frame itu baru; membersihkannya
+// di sini membuang dialog kasir dan membuat katalog kosong.
+document.addEventListener("turbo:frame-render", (event) => {
+    if (event.target.id !== "app-content") return;
+    // Hanya kasir: halaman lain bergantung pada cleanup ini (mis. fokus error form).
+    if (!event.target.querySelector('[x-data="growPos"]')) return;
+    window.growposFramePromotion = true;
+    setTimeout(() => (window.growposFramePromotion = false), 1000);
+});
+document.addEventListener("turbo:load", () => {
+    window.growposFramePromotion = false;
+});
+
 document.addEventListener("turbo:before-visit", () => {
+    if (window.growposFramePromotion) return;
     window.growposPageCleanup?.();
 });
 

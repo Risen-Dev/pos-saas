@@ -38,6 +38,14 @@ async function ensureShift(page) {
     await page.goto("/pos");
 }
 
+// The recent-orders list also contains INV- text; read the number from the receipt itself.
+async function receiptInvoice(dialog) {
+    return dialog
+        .getByRole("heading", { name: "Transaksi berhasil.", exact: true })
+        .locator("xpath=following-sibling::p[2]")
+        .innerText();
+}
+
 async function choosePayment(dialog, label) {
     await dialog.getByText(label, { exact: true }).click();
 }
@@ -505,7 +513,7 @@ test("a checkout appears in history, updates stock, and rolls into reports", asy
             exact: true,
         }),
     ).toBeVisible();
-    const invoice = await checkoutDialog.getByText(/INV-/).last().innerText();
+    const invoice = await receiptInvoice(checkoutDialog);
 
     await page.goto("/orders");
     await expect(page.getByText(invoice, { exact: true })).toBeVisible();
@@ -695,4 +703,180 @@ test("tables are placed on a drawn floor plan and picked from it at the till", a
     await dialog.getByRole("button", { name: /^Meja 02/ }).click();
     await expect(page.getByTestId("pos-table")).toContainText("Meja 02");
     expect(errors).toEqual([]);
+});
+
+test("a service booking is recorded then cancelled from the schedule", async ({
+    page,
+}) => {
+    await signIn(page);
+    await page.goto("/bookings");
+    const form = page.getByTestId("booking-form");
+    await form.getByLabel("Jam", { exact: true }).fill("10:00");
+    await form.getByLabel("Nama pelanggan").fill("Pelanggan Booking QA");
+    await form.getByRole("button", { name: "Simpan booking" }).click();
+
+    const card = page
+        .getByTestId("booking-list")
+        .getByRole("listitem")
+        .filter({ hasText: "Pelanggan Booking QA" });
+    await expect(card).toContainText("Jasa Cuci Sepatu QA");
+    await expect(card).toContainText("Terjadwal");
+
+    await card.getByRole("button", { name: "Batal", exact: true }).click();
+    await expect(
+        page
+            .getByTestId("booking-list")
+            .getByRole("listitem")
+            .filter({ hasText: "Pelanggan Booking QA" }),
+    ).toContainText("Jadwalkan lagi");
+});
+
+test("a paid sale can be returned for a cash refund and restocked", async ({
+    page,
+}) => {
+    await signIn(page);
+    const stockCell = () =>
+        page
+            .getByRole("row")
+            .filter({ hasText: "Beras Premium QA" })
+            .getByRole("cell")
+            .nth(1);
+    const readStock = async () => {
+        await page.goto("/inventory?search=Beras%20Premium%20QA");
+        return Number(
+            (await stockCell().innerText())
+                .trim()
+                .split(/\s+/)[0]
+                .replace(/\./g, "")
+                .replace(",", "."),
+        );
+    };
+    const stockBefore = await readStock();
+
+    await ensureShift(page);
+    await page.getByRole("button", { name: /BE Beras Premium QA/ }).click();
+    await page
+        .getByRole("dialog")
+        .getByRole("button", { name: /^Tambahkan/ })
+        .click();
+    await page.getByRole("button", { name: /^Lanjut pembayaran/ }).click();
+    const checkout = page.getByRole("dialog");
+    await checkout
+        .getByRole("button", { name: "Uang pas", exact: true })
+        .click();
+    await checkout.getByRole("button", { name: /^Konfirmasi / }).click();
+    await expect(
+        checkout.getByRole("heading", {
+            name: "Transaksi berhasil.",
+            exact: true,
+        }),
+    ).toBeVisible();
+    const invoice = await receiptInvoice(checkout);
+    expect(await readStock()).toBe(stockBefore - 1);
+
+    await page.goto("/orders");
+    await page
+        .getByRole("row")
+        .filter({ hasText: invoice })
+        .getByRole("link")
+        .first()
+        .click();
+    await page.getByText("Retur & Refund Tunai").click();
+    await page.getByLabel("Jumlah Retur").fill("1");
+    await page.getByLabel("Alasan Retur").fill("Kemasan rusak QA");
+    await page.getByLabel("Kembalikan ke stok").check();
+    await page.getByRole("button", { name: "Proses Retur" }).click();
+
+    await expect(
+        page.getByText("Retur dan pengembalian uang tunai tercatat."),
+    ).toBeVisible();
+    await expect(page.getByText("Riwayat Retur")).toBeVisible();
+    expect(await readStock()).toBe(stockBefore);
+});
+
+async function bookFor(page, name, time) {
+    await page.goto("/bookings");
+    const form = page.getByTestId("booking-form");
+    await form.getByLabel("Jam", { exact: true }).fill(time);
+    await form.getByLabel("Nama pelanggan").fill(name);
+    await form.getByRole("button", { name: "Simpan booking" }).click();
+    return page
+        .getByTestId("booking-list")
+        .getByRole("listitem")
+        .filter({ hasText: name });
+}
+
+test("a booking can be marked no-show and rescheduled", async ({ page }) => {
+    await signIn(page);
+    const card = await bookFor(page, "Pelanggan NoShow QA", "11:00");
+    await card.getByRole("button", { name: "Tidak datang" }).click();
+    await expect(card).toContainText("Tidak datang");
+    await card.getByRole("button", { name: "Jadwalkan lagi" }).click();
+    await expect(card).toContainText("Terjadwal");
+});
+
+test("a booking opens the till prefilled with the service", async ({
+    page,
+}) => {
+    await signIn(page);
+    const card = await bookFor(page, "Pelanggan Kasir QA", "12:00");
+    await card.getByRole("link", { name: "Jadikan transaksi" }).click();
+    await expect(page.getByTestId("pos-booking")).toContainText(
+        "Pelanggan Kasir QA",
+    );
+});
+
+test("an exchange refunds the return and pays the replacement sale", async ({
+    page,
+}) => {
+    await signIn(page);
+    const sell = async () => {
+        await ensureShift(page);
+        await page.getByRole("button", { name: /BE Beras Premium QA/ }).click();
+        await page
+            .getByRole("dialog")
+            .getByRole("button", { name: /^Tambahkan/ })
+            .click();
+        await page.getByRole("button", { name: /^Lanjut pembayaran/ }).click();
+        return page.getByRole("dialog");
+    };
+    const first = await sell();
+    await first.getByRole("button", { name: "Uang pas", exact: true }).click();
+    await first.getByRole("button", { name: /^Konfirmasi / }).click();
+    const invoice = await receiptInvoice(first);
+
+    await page.goto("/orders");
+    await page
+        .getByRole("row")
+        .filter({ hasText: invoice })
+        .getByRole("link")
+        .first()
+        .click();
+    await page.getByText("Retur & Refund Tunai").click();
+    await page.getByLabel("Jumlah Retur").fill("1");
+    await page.getByLabel("Alasan Retur").fill("Tukar QA");
+    // Restock so the replacement item is back on the till.
+    await page.getByLabel("Kembalikan ke stok").check();
+    await page.getByTestId("return-exchange").check();
+    await page.getByRole("button", { name: "Proses Retur" }).click();
+
+    await expect(page.getByTestId("pos-exchange")).toContainText(
+        "Tukar barang",
+    );
+    await page.getByRole("button", { name: /BE Beras Premium QA/ }).click();
+    await page
+        .getByRole("dialog")
+        .getByRole("button", { name: /^Tambahkan/ })
+        .click();
+    await page.getByRole("button", { name: /^Lanjut pembayaran/ }).click();
+    const second = page.getByRole("dialog");
+    await expect(second.getByTestId("exchange-credit")).toBeVisible();
+    await second.getByRole("button", { name: "Uang pas", exact: true }).click();
+    await second.getByRole("button", { name: /^Konfirmasi / }).click();
+    await expect(
+        second.getByRole("heading", {
+            name: "Transaksi berhasil.",
+            exact: true,
+        }),
+    ).toBeVisible();
 });

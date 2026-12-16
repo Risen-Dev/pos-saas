@@ -77,6 +77,8 @@ document.addEventListener("turbo:before-frame-render", (event) => {
 // Alpine serializes x-for output into Turbo snapshots. Tear down the POS tree
 // before snapshotting so restored catalog cards are not rendered twice.
 document.addEventListener("turbo:before-cache", () => {
+    // Visit hasil promosi frame membawa isi yang baru dirender: jangan dihancurkan.
+    if (window.growposFramePromotion) return;
     resetMotion();
     const pos = document.querySelector('[x-data="growPos"]');
     if (pos) window.Alpine?.destroyTree(pos);
