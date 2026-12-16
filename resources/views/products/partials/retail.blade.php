@@ -6,7 +6,7 @@
 @endphp
 <section class="p-6 my-6 space-y-5 bg-white border rounded-lg border-border-200" x-data="{ units: @js($unitRows), tiers: @js($tierRows), groups: @js($groupRows) }">
     <h2 class="text-lg font-bold text-ink-900">Satuan, kemasan & harga grosir</h2>
-    <p class="text-sm text-ink-700">Stok & harga modal dicatat dalam satuan dasar (pcs, kg, meter, jam). Kemasan punya harga sendiri.</p>
+    <p class="text-sm text-ink-700">Stok & modal dicatat dalam satuan dasar (pcs/kg/meter/jam); kemasan punya harga sendiri.</p>
     <input type="hidden" name="units_present" value="1">
     <div class="grid gap-4 md:grid-cols-2">
         <label class="text-sm font-semibold">Satuan dasar<input name="base_unit" maxlength="20" required value="{{ old('base_unit', $product->base_unit ?? 'pcs') }}" class="block w-full mt-2 border rounded-md border-border-200"></label>
@@ -40,7 +40,7 @@
     @module('wholesale')
     <div class="space-y-3" data-testid="group-prices">
         <h3 class="font-semibold">Harga khusus grup pelanggan</h3>
-        <p class="text-xs text-ink-700">Atur grup di halaman detail pelanggan. Tidak digabung promo; harga grosir dipakai bila lebih murah.</p>
+        <p class="text-xs text-ink-700">Diatur di halaman pelanggan. Tak gabung promo; kalah oleh grosir jika lebih murah.</p>
         <template x-for="(row, index) in groups" :key="index">
             <div class="grid items-end gap-3 md:grid-cols-3">
                 <label class="text-xs">Grup pelanggan<input class="w-full mt-1 border rounded-md border-border-200" list="price-group-names" :name="`group_prices[${index}][group]`" x-model="row.group" maxlength="30" required></label>

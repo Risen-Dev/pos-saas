@@ -945,7 +945,7 @@
                 <div x-show="canUseStampReward" x-cloak class="p-4 mt-4 border rounded-md border-border-200 bg-primary-50">
                     <p class="text-sm font-semibold text-primary-900">Stamp member: <span x-text="formatQuantity(selectedCustomer?.stamp_balance || 0)"></span> / <span x-text="formatQuantity(config.stampRewardGoal)"></span></p>
                     <label class="flex items-start gap-2 mt-3 text-sm text-ink-900"><input type="checkbox" x-model="useStampReward" class="mt-1"><span>Gunakan reward potongan <strong x-text="money(config.stampRewardValue)"></strong></span></label>
-                    <p class="mt-2 text-xs text-ink-700">Ditahan saat diproses; dikembalikan jika QRIS gagal/dibatalkan. Tetap dapat 1 stamp jika belanja setelah potongan capai minimum.</p>
+                    <p class="mt-2 text-xs text-ink-700">Ditahan saat proses, balik jika QRIS gagal. Tetap dapat 1 stamp jika capai minimum setelah potongan.</p>
                 </div>
                 <form @submit.prevent="submit()">
                     <div x-show="method==='cash'"><label

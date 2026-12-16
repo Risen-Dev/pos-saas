@@ -258,7 +258,7 @@
                 </div>
                 <div>
                     <h3 class="text-base font-semibold font-heading text-ink-900">QRIS toko</h3>
-                    <p class="text-xs text-ink-700 mt-0.5">Gratis semua paket. Unggah QRIS toko sendiri — uang masuk langsung ke rekening, GrowPOS hanya mencatat.</p>
+                    <p class="text-xs text-ink-700 mt-0.5">Gratis semua paket — uang QRIS langsung ke rekening toko, GrowPOS hanya mencatat.</p>
                 </div>
             </div>
 

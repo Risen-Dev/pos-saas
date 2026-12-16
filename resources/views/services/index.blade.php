@@ -10,7 +10,7 @@
             <div>
                 <div class="flex items-center gap-2 mb-2 text-[10px] font-bold tracking-widest uppercase text-primary-600"><x-icon class="fa-solid fa-screwdriver-wrench" /> Layanan Pelanggan</div>
                 <h1 class="tracking-[-0.03em] font-heading font-semibold text-2xl md:text-[28px] text-ink-900">Pengerjaan Jasa</h1>
-                <p class="max-w-2xl mt-1 text-xs leading-relaxed text-ink-700 md:text-sm">Kelola petugas, estimasi selesai & progres order jasa. Status pengerjaan terpisah dari status pembayaran.</p>
+                <p class="max-w-2xl mt-1 text-xs leading-relaxed text-ink-700 md:text-sm">Kelola petugas, estimasi & progres order jasa — terpisah dari status pembayaran.</p>
             </div>
         <div class="flex flex-wrap gap-2">
             <a href="{{ route('bookings.index') }}" data-turbo-frame="app-content" class="inline-flex items-center justify-center h-10 gap-2 px-4 text-xs font-semibold border rounded-md border-border-200 bg-surface-0 text-ink-900 hover:bg-surface-100"><x-icon class="fa-solid fa-calendar-check" /> Booking</a>

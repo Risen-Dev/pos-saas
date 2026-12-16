@@ -98,7 +98,7 @@
             <section class="p-5 mt-6 border rounded-xl bg-surface-0 border-border-200" data-testid="stock-transfer"
                 x-data="{ items: @js($transferItems), lines: [{ item: '', quantity: '' }], stockOf(value) { return this.items.find((i) => i.value === value) } }">
                 <h2 class="text-base font-semibold text-ink-900">Transfer stok ke outlet lain</h2>
-                <p class="mt-1 text-sm text-ink-700">Dicocokkan lewat SKU — pastikan barang sudah ada di outlet tujuan (pakai Salin katalog bila belum). Tercatat di riwayat & log aktivitas.</p>
+                <p class="mt-1 text-sm text-ink-700">Dicocokkan lewat SKU — pastikan ada di outlet tujuan (lihat Salin katalog). Tercatat di riwayat & log.</p>
                 @if ($transferItems->isEmpty())
                     <p class="mt-3 text-sm text-ink-700">Belum ada barang dengan stok dilacak di outlet ini.</p>
                 @else

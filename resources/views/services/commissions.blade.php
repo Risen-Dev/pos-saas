@@ -6,7 +6,7 @@
         <x-page-header split>
             <div>
                 <h1 class="tracking-[-0.03em] font-heading font-semibold text-2xl md:text-[28px] text-ink-900 leading-tight">Komisi petugas</h1>
-                <p class="mt-1 text-sm text-ink-700">Dari transaksi jasa lunas per petugas. Persen layanan dipakai lebih dulu, lalu persen petugas.</p>
+                <p class="mt-1 text-sm text-ink-700">Dari transaksi jasa lunas per petugas — persen layanan diutamakan, lalu persen petugas.</p>
             </div>
             <form method="get" action="{{ route('services.commissions') }}" data-turbo-frame="app-content" class="flex items-end gap-2 shrink-0">
                 <label class="text-xs font-semibold text-ink-700">Dari<input type="date" name="from" value="{{ $from->toDateString() }}" class="block mt-1 rounded-md min-h-11 border-border-200"></label>

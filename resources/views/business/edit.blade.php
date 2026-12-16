@@ -5,7 +5,7 @@
         <div>
             <div class="text-[11px] font-bold tracking-[0.14em] uppercase text-pos-muted">GROWPOS UNTUK USAHAMU</div>
             <h1 class="[font-size:clamp(24px,_3vw,_34px)] font-semibold [letter-spacing:-0.04em] [line-height:1.2] [margin:8px_0]">Jenis usaha &amp; fitur</h1>
-            <p class="text-pos-muted text-[13px] leading-[1.6]">Jenis usaha mengatur istilah & contoh katalog. Fitur operasional dipilih terpisah; data lama tetap aman.</p>
+            <p class="text-pos-muted text-[13px] leading-[1.6]">Jenis usaha mengatur istilah & contoh katalog; fitur dipilih terpisah, data lama aman.</p>
         </div>
     </x-page-header>
     <form method="post" data-turbo-frame="_top" action="{{ route('business.update') }}" class="bg-white [border:1px_solid_#e1e9e4] rounded-lg [padding:22px] [box-shadow:0_2px_5px_#17392c03] max-[701px]:[padding:18px] mt-6 grid [gap:18px]">
@@ -25,7 +25,7 @@
     @if ($printer)
         <section id="printer-dapur" class="p-6 mt-6 bg-white border rounded-lg border-border-200" data-testid="kitchen-printer">
             <h2 class="text-lg font-semibold text-ink-900">Printer dapur</h2>
-            <p class="mt-1 text-sm text-ink-700">Tiket dikirim otomatis via aplikasi jembatan di komputer toko ke printer thermal (ESC/POS, port 9100). Jika jembatan/printer mati, pesanan tetap tercatat — cetak manual dari halaman Dapur.</p>
+            <p class="mt-1 text-sm text-ink-700">Dikirim lewat aplikasi jembatan (port 9100) di toko. Kalau mati, pesanan tetap tercatat — cetak manual di Dapur.</p>
 
             <p class="inline-flex items-center gap-2 px-3 py-1 mt-4 text-sm font-semibold rounded-full {{ $printer['online'] ? 'bg-primary-50 text-primary-700' : 'bg-surface-100 text-ink-700' }}" data-testid="bridge-status">
                 <span class="w-2 h-2 rounded-full {{ $printer['online'] ? 'bg-semantic-success' : 'bg-ink-300' }}"></span>
