@@ -22,9 +22,11 @@ class WorkspaceNavigationTest extends PosTestCase
 
         $this->assertSame(1, $nav->length);
         $this->assertSame(1, $xpath->query('//header//button[@aria-label="Buka navigasi"][@aria-controls="business-sidebar"]')->length);
-        foreach (['Ringkasan', 'Jualan', 'Pelanggan & promo', 'Katalog & stok', 'Uang', 'Laporan', 'Pengaturan usaha'] as $label) {
+        foreach (['Ringkasan', 'Jualan', 'Pelanggan & promo', 'Katalog & stok', 'Uang', 'Laporan'] as $label) {
             $this->assertStringContainsString($label, $nav->item(0)->textContent);
         }
+        $this->assertStringNotContainsString('Pengaturan usaha', $nav->item(0)->textContent);
+        $this->assertSame(1, $xpath->query('//nav[@aria-label="Menu akun"]//a[contains(@href, "/workspace/settings")]')->length);
         foreach (['Riwayat transaksi', 'Promo', 'Shift kasir', 'Katalog', 'Persediaan', 'Pelanggan', 'Dapur', 'Pengerjaan jasa'] as $label) {
             $this->assertStringContainsString($label, $nav->item(0)->textContent);
         }

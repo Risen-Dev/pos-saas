@@ -83,14 +83,6 @@
                 ['route' => 'reports.ai', 'label' => 'Tanya AI', 'icon' => 'fa-wand-magic-sparkles', 'patterns' => ['reports.ai*'], 'visible' => \Illuminate\Support\Facades\Gate::allows('feature-ai-analytics')],
             ],
         ],
-        [
-            // One destination needs no group heading; a divider separates it from the groups above.
-            'label' => null,
-            'name' => 'Pengaturan',
-            'items' => [
-                ['route' => 'workspace.settings', 'label' => 'Pengaturan usaha', 'icon' => 'fa-gears', 'patterns' => ['workspace.settings', 'business.*', 'employees.*', 'settings.*', 'tenants.*', 'billing.*', 'activity-logs.*'], 'visible' => $isAdmin],
-            ],
-        ],
     ];
 @endphp
 

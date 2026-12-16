@@ -10,7 +10,7 @@
         </x-page-header>
 
         {{-- Admin only, same as the route: every page linked here is admin-only. --}}
-            <div class="mt-4 space-y-4" data-motion-stagger>
+            <div class="grid items-start gap-4 mt-4 md:grid-cols-2" data-motion-stagger>
                 <section aria-labelledby="business-access-heading" class="content-card p-4 sm:p-5">
                     <h2 id="business-access-heading" class="text-base font-semibold text-ink-900">Bisnis &amp; akses</h2>
                     <ul class="mt-3 divide-y divide-border-200">

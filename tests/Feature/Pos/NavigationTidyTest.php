@@ -66,16 +66,18 @@ class NavigationTidyTest extends PosTestCase
         $this->assertSame($expected, $links);
     }
 
-    public function test_settings_are_admin_only_in_both_route_and_sidebar(): void
+    public function test_settings_are_admin_only_in_both_route_and_account_menu(): void
     {
         $manager = $this->shop('manager');
         $html = $this->actingAs($manager)->get('/dashboard')->assertOk()->getContent();
         $this->assertSame(0, $this->xpath($html)->query('//nav[@aria-label="Navigasi usaha"]//a[contains(@href, "/workspace/settings")]')->length);
+        $this->assertSame(0, $this->xpath($html)->query('//nav[@aria-label="Menu akun"]//a[contains(@href, "/workspace/settings")]')->length);
         $this->get('/workspace/settings')->assertRedirect('/pos');
 
         $owner = $this->shop();
         $html = $this->actingAs($owner)->get('/dashboard')->assertOk()->getContent();
-        $this->assertSame(1, $this->xpath($html)->query('//nav[@aria-label="Navigasi usaha"]//a[contains(@href, "/workspace/settings")]')->length);
+        $this->assertSame(0, $this->xpath($html)->query('//nav[@aria-label="Navigasi usaha"]//a[contains(@href, "/workspace/settings")]')->length);
+        $this->assertSame(1, $this->xpath($html)->query('//nav[@aria-label="Menu akun"]//a[contains(@href, "/workspace/settings")]')->length);
         $this->get('/workspace/settings')->assertOk();
     }
 
@@ -93,13 +95,7 @@ class NavigationTidyTest extends PosTestCase
         foreach ($xpath->query('//nav[@aria-label="Navigasi usaha"]/section') as $section) {
             $sections[] = $section->getAttribute('aria-label');
         }
-        $this->assertSame(['Jualan', 'Pelanggan & promo', 'Katalog & stok', 'Uang', 'Laporan', 'Pengaturan'], $sections);
-
-        // The lone settings link has no heading of its own, only a divider.
-        $settings = $xpath->query('//nav[@aria-label="Navigasi usaha"]/section[@aria-label="Pengaturan"]')->item(0);
-        $this->assertSame(0, $xpath->query('.//h2', $settings)->length);
-        $this->assertStringContainsString('border-t', $settings->getAttribute('class'));
-        $this->assertStringContainsString('lg:border-t', $xpath->query('//nav[@aria-label="Navigasi usaha"]/section[@aria-label="Jualan"]')->item(0)->getAttribute(':class'));
+        $this->assertSame(['Jualan', 'Pelanggan & promo', 'Katalog & stok', 'Uang', 'Laporan'], $sections);
 
         foreach ($xpath->query('//nav[@aria-label="Navigasi usaha"]//button[@aria-controls]') as $toggle) {
             $chevron = $xpath->query('.//*[local-name()="svg"][last()]', $toggle)->item(0);
