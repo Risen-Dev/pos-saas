@@ -415,131 +415,14 @@
 
     </div>
 
-
-
-    <script>
-        (() => {
-        const controller = new AbortController();
-        const charts = [];
-        window.registerGrowposPageCleanup?.(() => {
-            controller.abort();
-            charts.forEach((chart) => chart.destroy());
-        });
-        window.addEventListener("growpos:charts-ready", function() {
-            const trendCanvas = document.getElementById('trendChart');
-            const paymentCanvas = document.getElementById('paymentChart');
-            if (!trendCanvas || !paymentCanvas || !window.Chart) return;
-            // 1. Chart Omzet Penjualan (GrowPOS Colors: Emerald Green #16805F)
-            const ctxTrend = trendCanvas.getContext('2d');
-            const trendLabels = {!! json_encode($chartLabels) !!};
-            const trendData = {!! json_encode($chartValues) !!};
-
-            charts.push(new Chart(ctxTrend, {
-                type: 'bar',
-                data: {
-                    labels: trendLabels.length > 0 ? trendLabels : ['Tidak Ada Data'],
-                    datasets: [{
-                        label: 'Omzet (Rp)',
-                        data: trendData.length > 0 ? trendData : [0],
-                        backgroundColor: 'rgba(22, 128, 95, 0.15)',
-                        borderColor: '#16805F',
-                        borderWidth: 2,
-                        borderRadius: 6,
-                        barPercentage: 0.55
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: {
-                        legend: {
-                            display: false
-                        }
-                    },
-                    scales: {
-                        y: {
-                            beginAtZero: true,
-                            grid: {
-                                color: '#E2E8F0'
-                            },
-                            ticks: {
-                                callback: function(value) {
-                                    return 'Rp ' + new Intl.NumberFormat('id-ID').format(value);
-                                },
-                                font: {
-                                    family: 'Geist',
-                                    size: 10
-                                }
-                            }
-                        },
-                        x: {
-                            grid: {
-                                display: false
-                            },
-                            ticks: {
-                                font: {
-                                    family: 'Geist',
-                                    size: 11
-                                }
-                            }
-                        }
-                    }
-                }
-            }));
-
-            // 2. Chart Proporsi Pembayaran
-            const ctxPayment = paymentCanvas.getContext('2d');
-            let pmLabels = [];
-            let pmValues = [];
-            @foreach ($paymentMethods as $pm)
-                pmLabels.push("{{ \App\Support\PaymentMethod::label($pm->payment_method) }}");
-                pmValues.push({{ $pm->total_amount }});
-            @endforeach
-
-            charts.push(new Chart(ctxPayment, {
-                type: 'doughnut',
-                data: {
-                    labels: pmLabels.length > 0 ? pmLabels : ['Belum Ada Transaksi'],
-                    datasets: [{
-                        data: pmValues.length > 0 ? pmValues : [1],
-                        backgroundColor: pmValues.length > 0 ? ['#16805F', '#F0932B'] : ['#E2E8F0'],
-                        borderWidth: 3,
-                        borderColor: '#FFFFFF'
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: {
-                        legend: {
-                            position: 'bottom',
-                            labels: {
-                                font: {
-                                    family: 'Geist',
-                                    size: 11,
-                                    weight: '600'
-                                },
-                                boxWidth: 10
-                            }
-                        }
-                    },
-                    cutout: '70%'
-                }
-            }));
-
-            document.querySelectorAll('[data-chart-state]').forEach(state => {
-                state.setAttribute('aria-busy', 'false');
-                state.querySelector('[data-chart-skeleton]').hidden = true;
-            });
-        }, { signal: controller.signal });
-
-        window.addEventListener('growpos:charts-error', function() {
-            document.querySelectorAll('[data-chart-state]').forEach(state => {
-                state.setAttribute('aria-busy', 'false');
-                state.querySelector('[data-chart-skeleton]').hidden = true;
-                state.querySelector('[data-chart-error]').hidden = false;
-            });
-        }, { signal: controller.signal });
-        })();
-    </script>
+    {{--
+        Data only, not logic: Turbo Frames do not execute <script> elements in
+        swapped-in content, so chart-building JS used to silently never run on
+        the first frame visit (only after a full reload). resources/js/app.js
+        reads this JSON (it always lands in the DOM, executed or not) and
+        builds the charts itself inside initializePage(), which already reruns
+        on every turbo:frame-load.
+    --}}
+    <script type="application/json" id="trendChart-data">{!! json_encode(['labels' => $chartLabels, 'values' => $chartValues]) !!}</script>
+    <script type="application/json" id="paymentChart-data">{!! json_encode(['labels' => $paymentMethods->map(fn ($pm) => \App\Support\PaymentMethod::label($pm->payment_method))->values(), 'values' => $paymentMethods->pluck('total_amount')->values()]) !!}</script>
 </x-app-layout>

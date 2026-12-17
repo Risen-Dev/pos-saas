@@ -183,27 +183,143 @@ function initializePage(root) {
     );
 
     const trendChart = root.querySelector("#trendChart");
-    if (trendChart) {
+    const paymentChart = root.querySelector("#paymentChart");
+    if (trendChart && paymentChart) {
         const version = ++chartLoadVersion;
-        import("chart.js/auto")
-            .then(({ default: Chart }) => {
+        const readJson = (id) => {
+            try {
+                return JSON.parse(root.querySelector(id)?.textContent || "{}");
+            } catch {
+                return {};
+            }
+        };
+        (async () => {
+            try {
+                const { default: Chart } = await import("chart.js/auto");
                 if (version !== chartLoadVersion || !trendChart.isConnected)
                     return;
-                window.Chart = Chart;
-                window.dispatchEvent(new Event("growpos:charts-ready"));
-            })
-            .catch(() => {
+                // Chart.js sizes itself from its own ResizeObserver callback,
+                // which on a warm (cached) import can fire too late or not at
+                // all right after a Turbo frame swap, leaving the canvas at
+                // its default 300x150. Resize explicitly from a rect we
+                // measure ourselves, which always forces a synchronous
+                // layout, instead of trusting that callback to land in time.
+                const sizeOf = (canvas) =>
+                    canvas
+                        .closest("[data-chart-state]")
+                        ?.getBoundingClientRect();
+                const trend = readJson("#trendChart-data");
+                const payment = readJson("#paymentChart-data");
+                const charts = [
+                    new Chart(trendChart.getContext("2d"), {
+                        type: "bar",
+                        data: {
+                            labels: trend.labels?.length
+                                ? trend.labels
+                                : ["Tidak Ada Data"],
+                            datasets: [
+                                {
+                                    label: "Omzet (Rp)",
+                                    data: trend.values?.length
+                                        ? trend.values
+                                        : [0],
+                                    backgroundColor: "rgba(22, 128, 95, 0.15)",
+                                    borderColor: "#16805F",
+                                    borderWidth: 2,
+                                    borderRadius: 6,
+                                    barPercentage: 0.55,
+                                },
+                            ],
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: { legend: { display: false } },
+                            scales: {
+                                y: {
+                                    beginAtZero: true,
+                                    grid: { color: "#E2E8F0" },
+                                    ticks: {
+                                        callback: (value) =>
+                                            "Rp " +
+                                            new Intl.NumberFormat(
+                                                "id-ID",
+                                            ).format(value),
+                                        font: { family: "Geist", size: 10 },
+                                    },
+                                },
+                                x: {
+                                    grid: { display: false },
+                                    ticks: {
+                                        font: { family: "Geist", size: 11 },
+                                    },
+                                },
+                            },
+                        },
+                    }),
+                    new Chart(paymentChart.getContext("2d"), {
+                        type: "doughnut",
+                        data: {
+                            labels: payment.labels?.length
+                                ? payment.labels
+                                : ["Belum Ada Transaksi"],
+                            datasets: [
+                                {
+                                    data: payment.values?.length
+                                        ? payment.values
+                                        : [1],
+                                    backgroundColor: payment.values?.length
+                                        ? ["#16805F", "#F0932B"]
+                                        : ["#E2E8F0"],
+                                    borderWidth: 3,
+                                    borderColor: "#FFFFFF",
+                                },
+                            ],
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: {
+                                legend: {
+                                    position: "bottom",
+                                    labels: {
+                                        font: {
+                                            family: "Geist",
+                                            size: 11,
+                                            weight: "600",
+                                        },
+                                        boxWidth: 10,
+                                    },
+                                },
+                            },
+                            cutout: "70%",
+                        },
+                    }),
+                ];
+                charts.forEach((chart) => {
+                    const rect = sizeOf(chart.canvas);
+                    if (rect?.width && rect?.height)
+                        chart.resize(rect.width, rect.height);
+                });
+                pageCleanups.push(() =>
+                    charts.forEach((chart) => chart.destroy()),
+                );
+                root.querySelectorAll("[data-chart-state]").forEach((state) => {
+                    state.setAttribute("aria-busy", "false");
+                    state.querySelector("[data-chart-skeleton]").hidden = true;
+                });
+            } catch {
                 if (version !== chartLoadVersion || !trendChart.isConnected)
                     return;
                 // The numeric report remains available when the optional chart fails.
-                root.querySelectorAll("canvas").forEach((canvas) => {
-                    canvas.setAttribute(
-                        "aria-label",
-                        "Grafik belum dapat dimuat. Ringkasan angka tetap tersedia.",
-                    );
+                root.querySelectorAll("[data-chart-state]").forEach((state) => {
+                    state.setAttribute("aria-busy", "false");
+                    state.querySelector("[data-chart-skeleton]").hidden = true;
+                    const error = state.querySelector("[data-chart-error]");
+                    if (error) error.hidden = false;
                 });
-                window.dispatchEvent(new Event("growpos:charts-error"));
-            });
+            }
+        })();
     }
 }
 
