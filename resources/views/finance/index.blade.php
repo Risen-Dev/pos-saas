@@ -322,8 +322,8 @@
 
     <!-- Script Handling Modals & AJAX Actions -->
     <script>
-        const withdrawalStorageKey = 'growpos:withdrawal:{{ auth()->user()->tenant_id }}:{{ auth()->id() }}';
-        let withdrawalKey = sessionStorage.getItem(withdrawalStorageKey) || crypto.randomUUID();
+        var withdrawalStorageKey = 'growpos:withdrawal:{{ auth()->user()->tenant_id }}:{{ auth()->id() }}';
+        var withdrawalKey = sessionStorage.getItem(withdrawalStorageKey) || crypto.randomUUID();
         sessionStorage.setItem(withdrawalStorageKey, withdrawalKey);
         function openWithdrawModal() {
             openGrowposDialog('withdrawModal');

@@ -172,6 +172,7 @@
     </div>
 
     <script>
+        (() => {
         const kitchenRefreshInterval = setInterval(() => {
             if (!document.hidden && !document.activeElement?.closest('form')) {
                 window.Turbo?.visit(window.location.href, {
@@ -181,5 +182,6 @@
             }
         }, 20000);
         window.registerGrowposPageCleanup?.(() => clearInterval(kitchenRefreshInterval));
+        })();
     </script>
 </x-app-layout>

@@ -263,6 +263,7 @@
     <iframe id="printFrame" class="hidden"></iframe>
 
     <script>
+        (() => {
         const btnPrint = document.getElementById('btnPrintReceipt');
 
         btnPrint.onclick = function() {
@@ -278,5 +279,6 @@
                 btnPrint.innerHTML = `<x-icon class="fa-solid fa-print" /> Cetak Struk Belanja`;
             }, 1800);
         };
+        })();
     </script>
 </x-app-layout>

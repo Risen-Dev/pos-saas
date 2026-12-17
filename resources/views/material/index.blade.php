@@ -364,7 +364,7 @@
 
     <!-- Script Handling Mutasi & Fetch History -->
     <script>
-        const formatRupiah = (number) => {
+        var formatRupiah = (number) => {
             return new Intl.NumberFormat('id-ID', {
                 style: 'currency',
                 currency: 'IDR',
